@@ -60,6 +60,26 @@
   ],
   "rewrites": [
     {
+      "source": "/g20",
+      "destination": "/g20/index.html"
+    },
+    {
+      "source": "/g20/",
+      "destination": "/g20/index.html"
+    },
+    {
+      "source": "/g20-yea",
+      "destination": "/g20/index.html"
+    },
+    {
+      "source": "/g20-yea/",
+      "destination": "/g20/index.html"
+    },
+    {
+      "source": "/g20/:path*",
+      "destination": "/g20/:path*"
+    },
+    {
       "source": "/bora",
       "destination": "/bora/index.html"
     },
