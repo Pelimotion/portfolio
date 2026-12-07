@@ -1,7 +1,7 @@
 {
   "meta": {
     "version": "1.0",
-    "updated": "2026-05-16",
+    "updated": "2026-12-06",
     "description": "Design tokens globais da marca Pelimotion. Usar em todos os subprojetos."
   },
   "colors": {
@@ -78,5 +78,32 @@
     "name": "Pelimotion",
     "tagline": "Motion Branding & Creative Direction",
     "locale": "pt-BR"
+  },
+  "motion": {
+    "_note": "Sistema de movimento v1 da Pelimotion — usado na landing (assets/js/motion.js + CSS vars em index.html).",
+    "unit": "120ms",
+    "curves": {
+      "enter": {
+        "name": "Arranque",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "use": "entradas, reveals, hover"
+      },
+      "exit": {
+        "name": "Saída",
+        "value": "cubic-bezier(0.7, 0, 0.84, 0)",
+        "use": "saídas e cortes"
+      },
+      "move": {
+        "name": "Travessia",
+        "value": "cubic-bezier(0.65, 0, 0.35, 1)",
+        "use": "transições entre estados, morph de formato"
+      }
+    },
+    "durations": {
+      "micro": "120ms",
+      "base": "480ms",
+      "scene": "960ms"
+    },
+    "stagger": "60ms"
   }
 }

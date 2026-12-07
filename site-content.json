@@ -105,7 +105,7 @@
       ],
       "since": "2025",
       "externalUrl": "https://gigantera.xyz/",
-      "status": "public",
+      "status": "private",
       "order": 0,
       "mosaicAssets": [],
       "seo": {
@@ -3802,7 +3802,7 @@
       "services": [],
       "since": "",
       "externalUrl": "",
-      "status": "public",
+      "status": "private",
       "order": 999,
       "mosaicAssets": [],
       "seo": {
@@ -3829,7 +3829,7 @@
       "services": [],
       "since": "",
       "externalUrl": "",
-      "status": "public",
+      "status": "private",
       "order": 999,
       "mosaicAssets": [],
       "seo": {
@@ -4018,7 +4018,7 @@
       "services": [],
       "since": "2025",
       "externalUrl": "",
-      "status": "public",
+      "status": "private",
       "order": 4,
       "mosaicAssets": [],
       "seo": {
@@ -5901,7 +5901,6 @@
   ],
   "lastSync": "2026-05-15T04:54:26Z",
   "clientOrder": [
-    "GIGANTERA",
     "UNIBRASIL",
     "BMW",
     "FUNKY ROOM",

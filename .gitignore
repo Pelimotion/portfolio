@@ -59,6 +59,7 @@ package-lock.json
 # Branding patterns and symbols
 !assets/patterns/*
 !assets/avatar*
+!assets/og-pelimotion.jpg
 !PLM_SIMBOLO*.png
 !LOGO.ico
 !logo.ico

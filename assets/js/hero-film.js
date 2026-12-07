@@ -1,0 +1,126 @@
+/**
+ * Hero — "O filme". Cola entre a home e o estúdio 3D (assets/js/film/*):
+ * monta o motor, liga a rolagem à agulha, e cuida da camada HTML (título, legendas, capítulos,
+ * temperamento, som, "pular filme"), do idioma e do tema. Sem WebGL2 (ou com GPU por software)
+ * a home mostra o hero estático e nada do filme é baixado.
+ */
+import { ease, seg, prefersReducedMotion, lang } from './motion.js';
+
+const root = document.documentElement;
+const pad = (n) => String(n).padStart(2, '0');
+const SHOT_NAMES = [
+  { pt: 'Abertura', en: 'Opening' }, { pt: 'Posição', en: 'Position' }, { pt: 'Ideia', en: 'Idea' },
+  { pt: 'Ritmo', en: 'Rhythm' }, { pt: 'Presença', en: 'Presence' },
+];
+
+export async function initHero() {
+  const pin = document.getElementById('hero-pin');
+  const stage = document.getElementById('top');
+  const canvas = document.getElementById('hf-canvas');
+  if (!pin || !stage || !canvas) return;
+
+  const reduced = prefersReducedMotion();
+  if (reduced) root.classList.add('reduced-motion');
+
+  const [{ detectTier, createEngine }, studio, { createSound }] = await Promise.all([
+    import('./film/engine.js'), import('./film/hero-studio.js'), import('./film/sound.js'),
+  ]).catch((err) => { console.error('[hero] módulos do filme falharam', err); return []; });
+  const tier = studio ? detectTier() : 0;
+  if (!tier) { root.classList.add('no-film'); return; }
+  const { createHeroFilm, HERO_SHOTS, FILM_SECONDS } = studio;
+
+  const title = document.getElementById('hf-title');
+  const subs = [...stage.querySelectorAll('.hf-sub-item')];
+  const chs = [...stage.querySelectorAll('.hf-ch')];
+  const hudSc = document.getElementById('hf-sc');
+  const hudTc = document.getElementById('hf-tc');
+  const hudTemp = document.getElementById('hf-temp');
+  const tags = {};
+  stage.querySelectorAll('[data-tag]').forEach((el) => { tags[el.dataset.tag] = el; });
+
+  const timecode = (T) => {
+    const f = Math.floor(T * FILM_SECONDS * 24);
+    return `00:${pad(Math.floor(f / 1440))}:${pad(Math.floor(f / 24) % 60)}:${pad(f % 24)}`;
+  };
+  const filmTop = () => pin.getBoundingClientRect().top + window.scrollY;
+  const scrollToT = (T) => {
+    const range = pin.offsetHeight - window.innerHeight;
+    window.scrollTo({ top: filmTop() + range * T, behavior: reduced ? 'auto' : 'smooth' });
+  };
+  // "Pular filme" e links para os Trabalhos: salto direto (rolagem suave atravessaria o filme inteiro)
+  const jumpToWork = (e) => {
+    const target = document.getElementById('trabalhos');
+    if (!target) return;
+    e.preventDefault();
+    target.scrollIntoView({ behavior: 'instant', block: 'start' });
+    history.replaceState(null, '', '#trabalhos');
+  };
+  stage.querySelectorAll('a[href="#trabalhos"]').forEach((a) => a.addEventListener('click', jumpToWork));
+
+  let lastSub = -2, lastShot = -1;
+  const setShotUi = (shot) => {
+    lastShot = shot;
+    const L = lang();
+    hudSc.textContent = `SC ${pad(shot + 1)} · ${SHOT_NAMES[shot][L]}`;
+    chs.forEach((c) => { if (+c.dataset.shot === shot) c.setAttribute('aria-current', 'step'); else c.removeAttribute('aria-current'); });
+  };
+  document.addEventListener('plm:lang', () => { if (lastShot >= 0) setShotUi(lastShot); });
+
+  function ui({ T, shot }) {
+    const out = ease.move(seg(T, 0.012, 0.05));
+    stage.style.setProperty('--out', out.toFixed(4));
+    title.classList.toggle('is-gone', out > 0.98);
+    stage.style.setProperty('--fade', ease.move(seg(T, 0.925, 0.04)).toFixed(4));
+    stage.style.setProperty('--veil', ease.move(seg(T, 0.965, 0.035)).toFixed(4));
+    const sub = T < 0.04 ? -1 : shot;
+    if (sub !== lastSub) { lastSub = sub; subs.forEach((s, k) => s.classList.toggle('is-on', k === sub)); }
+    if (shot !== lastShot) setShotUi(shot);
+    hudTc.textContent = timecode(T);
+    chs.forEach((c) => {
+      const s = HERO_SHOTS[+c.dataset.shot];
+      c.style.setProperty('--p', seg(T, s.start, s.end - s.start).toFixed(3));
+    });
+  }
+
+  chs.forEach((c) => c.addEventListener('click', () => scrollToT(HERO_SHOTS[+c.dataset.shot].start + 0.02)));
+
+  const sound = createSound();
+  let engine, hero;
+  try {
+    engine = await createEngine({ canvas, stage, pin, tier });
+    hero = createHeroFilm(engine, { sound, onTick: ui, tags });
+  } catch (err) {
+    console.error('[hero] filme indisponível, mantendo hero estático', err);
+    root.classList.add('no-film');
+    return;
+  }
+  engine.canvas = canvas;
+  canvas.addEventListener('webglcontextlost', (e) => { e.preventDefault(); root.classList.add('no-film'); engine.stop(); });
+
+  /* temperamento + som */
+  const chips = [...stage.querySelectorAll('[data-temp]')];
+  const pick = (b) => {
+    chips.forEach((c) => { const on = c === b; c.setAttribute('aria-checked', String(on)); c.tabIndex = on ? 0 : -1; });
+    hero.setTemp(b.dataset.temp);
+    hudTemp.dataset.pt = b.dataset.pt; hudTemp.dataset.en = b.dataset.en;
+    hudTemp.innerHTML = b.dataset[lang()];
+    hero.beat();
+    sound.tick();
+  };
+  chips.forEach((b, i) => {
+    b.addEventListener('click', () => pick(b));
+    b.addEventListener('keydown', (e) => {
+      const d = e.key === 'ArrowRight' || e.key === 'ArrowDown' ? 1 : e.key === 'ArrowLeft' || e.key === 'ArrowUp' ? -1 : 0;
+      if (!d) return;
+      e.preventDefault();
+      const n = chips[(i + d + chips.length) % chips.length];
+      n.focus(); pick(n);
+    });
+  });
+  const snd = document.getElementById('hf-snd');
+  snd?.addEventListener('click', () => snd.setAttribute('aria-pressed', String(sound.toggle())));
+
+  engine.start();
+  root.classList.add('film-ready');
+  window.__plmFilm = engine;   // inspeção e testes
+}

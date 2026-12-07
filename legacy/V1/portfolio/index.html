@@ -649,6 +649,7 @@
         @media (max-width: 767px) { .exit-link { bottom: 4rem; right: 1rem; } }
 
     </style>
+<style>@view-transition { navigation: auto; } ::view-transition-old(root) { animation: 480ms cubic-bezier(.7,0,.84,0) both plm-vt-out; } ::view-transition-new(root) { animation: 960ms cubic-bezier(.16,1,.3,1) both plm-vt-in; } @keyframes plm-vt-out { to { opacity: 0; } } @keyframes plm-vt-in { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0); } } @media (prefers-reduced-motion: reduce) { ::view-transition-old(root), ::view-transition-new(root) { animation: none; } }</style>
 </head>
 <body>
     <div id="plm-cursor"></div>
@@ -691,18 +692,18 @@
             </div>
 
             <div class="mosaic-grid" id="hero-mosaic-grid">
-                <!-- Tile 1: GIGANTERA (Widescreen Monumental) -->
+                <!-- Tile 1: UNIBRASIL — FILME MASTER (Widescreen) -->
                 <div class="mosaic-tile m-tile-1" onclick="openExpandedMosaic(0)" onmouseenter="focusMosaicTile(0)" onmouseleave="unfocusMosaicTile()">
-                    <video autoplay loop muted playsinline poster="https://pelimotion-portfolio.b-cdn.net/gigantera/stills/espinhaco-descida-crepuscular.jpg">
-                        <source src="https://pelimotion-portfolio.b-cdn.net/gigantera/videos/video-01-kinetic-spine.mp4" type="video/mp4">
+                    <video autoplay loop muted playsinline preload="metadata" poster="https://pelimotion-portfolio.b-cdn.net/UniBrasil/unibrasil_master_1080p.jpg">
+                        <source src="https://pelimotion-portfolio.b-cdn.net/UniBrasil/unibrasil_master_1080p.mp4" type="video/mp4">
                     </video>
                     <div class="tile-overlay">
                         <div class="tile-content">
                             <div class="tile-pill-row">
-                                <span class="tile-format-pill">FLAGSHIP</span>
-                                <span class="tile-tag">21:9 • 50K GPU PARTICLES</span>
+                                <span class="tile-format-pill">MOTION SYSTEM</span>
+                                <span class="tile-tag">16:9 • FILME MASTER</span>
                             </div>
-                            <div class="tile-name">Gigantera <span class="tile-expand-icon">↗</span></div>
+                            <div class="tile-name">UniBrasil // Master <span class="tile-expand-icon">↗</span></div>
                         </div>
                     </div>
                 </div>
@@ -793,10 +794,10 @@
                 <div class="expanded-top-bar">
                     <div class="expanded-meta">
                         <div class="expanded-pill-row">
-                            <span class="expanded-pill" id="exp-pill">FLAGSHIP</span>
-                            <span class="expanded-discipline" id="exp-disc">BIOMECHANICAL 3D • SPATIAL AUDIO</span>
+                            <span class="expanded-pill" id="exp-pill">MOTION SYSTEM</span>
+                            <span class="expanded-discipline" id="exp-disc">FILME MASTER • KINETIC TYPE</span>
                         </div>
-                        <h2 class="expanded-title" id="exp-title">GIGANTERA // ESPINHAÇO</h2>
+                        <h2 class="expanded-title" id="exp-title">UNIBRASIL // UM SISTEMA, 15 FORMATOS</h2>
                         <p class="expanded-desc" id="exp-desc">Descrição do projeto expandido.</p>
                     </div>
                     <div class="expanded-actions">
@@ -904,13 +905,13 @@
         // ─── HERO MOSAIC CONTROLLER (Interleaving Beacons & In-Place Expansion) ───
         const MOSAIC_DATA = [
             {
-                client: "GIGANTERA",
-                pill: "FLAGSHIP • ARTISTIC DIRECTION",
-                discipline: "VIRTUAL PAVILION • BIOMECHANICAL 3D • SPATIAL SOUND",
-                title: "GIGANTERA // ESCULTURA BIOMECÂNICA ESPINHAÇO",
-                desc: "Monumental digital pavilion featuring the real-time hydrodynamic spine 'Espinhaço' (50k GPU points WebGL) and an autoral 17-track modular synthesis electronic album.",
-                desc_pt: "Pavilhão digital colossal apresentando a escultura hidrodinâmica 'Espinhaço' (50k pontos GPU WebGL em tempo real) e álbum autoral com 17 faixas de música eletrônica modular.",
-                video: "https://pelimotion-portfolio.b-cdn.net/gigantera/videos/video-01-kinetic-spine.mp4"
+                client: "UNIBRASIL",
+                pill: "MOTION SYSTEM • FLAGSHIP",
+                discipline: "FILME MASTER • KINETIC TYPE • 15 FORMATOS",
+                title: "UNIBRASIL // UM SISTEMA, 15 FORMATOS",
+                desc: "Admissions campaign built as a motion system — kinetic type, rhythm and transitions — unfolded into a TV master film, stories, totems and 15 urban LED layouts.",
+                desc_pt: "Campanha de vestibular construída como um sistema de movimento — tipografia cinética, ritmo e transições — desdobrada em filme master de TV, stories, totens e 15 formatos de LED urbano.",
+                video: "https://pelimotion-portfolio.b-cdn.net/UniBrasil/unibrasil_master_1080p.mp4"
             },
             {
                 client: "UNIBRASIL",
@@ -919,7 +920,7 @@
                 title: "UNIBRASIL // CIRCUITO DOOH & VESTIBULAR 2026",
                 desc: "Comprehensive 360° DOOH and digital admissions campaign adapted across 15 urban LED topologies, TV master film, and kinetic social media with Bad TV signal distortion.",
                 desc_pt: "Campanha 360° de vestibular e DOOH desdobrada em 15 topologias de mídia exterior urbana, filme master de TV e social media cinético com intervenções analógicas de Bad TV.",
-                video: "https://pelimotion-portfolio.b-cdn.net/UniBrasil/unibrasil_master_1080p.mp4"
+                video: "https://pelimotion-portfolio.b-cdn.net/UniBrasil/unibrasil_vertical_stories.mp4"
             },
             {
                 client: "BMW",
@@ -1678,7 +1679,7 @@
             document.getElementById('view-gallery').classList.remove('active');
             document.getElementById('view-home').style.display = 'block';
             if (!arguments[0]) {
-                history.pushState({view: 'home'}, '', '/');
+                history.pushState({view: 'home'}, '', '/portfolio');
             }
         }
 

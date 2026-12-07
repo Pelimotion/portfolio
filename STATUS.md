@@ -5,10 +5,10 @@
 
 ## 📊 SNAPSHOT ATUAL
 
-**Data:** 2026-10-22 (noite)
+**Data:** 2026-12-07
 **Projeto:** Pelimotion (Landing page + /bora + Admin + Ecossistema Global)
-**Status:** 🏆 PADRÃO OURO MUNDIAL & PRODUÇÃO-READY — Roster de Clientes Atualizado (SPFW, Unibrasil, Shell) + Bio/Formação de Felipe Conceição em Produção Audiovisual + Arquitetura e Pastas Padronizadas com Zero-Junk + Cabeçalhos de Segurança HTTP e Cache Edge no `vercel.json` + CI Automatizado com `.github/workflows/ci.yml` + Build Estático em 550ms + Documentação Master Completa.
-**Próxima Ação:** Monitoramento de tráfego e operação contínua via Vercel Edge.
+**Status:** 🎬 Fase "Filme" concluída e publicada: hero "O palco" (estúdio 3D real) + Processo "sala de montagem" (plano-sequência por 4 sets) na home.
+**Próxima Ação:** Felipe revisar os textos marcados abaixo (frases por tipo de cliente, papéis do time, legendas do hero) e medir em GPU Windows/Android.
 **Bloqueadores:** Nenhum.
 **Auth:** ✅ Unificado — Supabase Auth + `/shared/auth.js` + roles
 
@@ -33,6 +33,121 @@
 ---
 
 ## 📝 HISTÓRICO DE SESSÕES
+
+### 2026-12-07 (madrugada) — Fase "Filme" concluída: hero na home + Processo "sala de montagem" + publicação
+**O que foi feito:**
+- [x] **Hero (home):** estúdio 3D guiado pela rolagem e pelo mouse (SC01 Abertura → SC05 Presença) com as peças reais (TV 16:9, stories, feed, UI, LED 21:9) em vídeo/poster da CDN; passagem para Trabalhos; capítulos clicáveis; temperamento (Precisa/Fluida/Enérgica) + som opcional; tema claro (cyc branco, objeto laqueado) e escuro; PT/EN; "Pular filme".
+- [x] **Processo (`#processo`):** o mesmo estúdio em plano-sequência com 4 sets (Pesquisa e testes · Pré-produção · Time sob medida · Produção e entrega). A rolagem pelos passos é a agulha; configurador "Quem chega × Escala" refaz o set ao vivo (anel do time abre, LED + refletores entram, entregas acendem); trilho de 4 clipes na base é a linha do tempo clicável; rótulos HTML projetados do 3D.
+- [x] **Movimento reduzido (macOS do Felipe tem Reduzir movimento ligado):** o filme continua guiado por rolagem/mouse; saem só respiro de câmera, poeira, grão e autoplay (vídeos passam a ser "scrubados" pela rolagem).
+- [x] **Fallbacks:** sem WebGL2 / GPU por software / `?q=off` → hero estático e Processo vira lista editorial; Three.js (vendorizado, ~800 KB) só baixa quando o filme inicia (hero) ou a 900 px do Processo.
+- [x] **Limpeza:** removidos `assets/js/{hero-rhythm,hero-formats,hero3d,intro,principles3d}.js` e `lab/filme` (prova de conceito).
+**Arquivos:** `index.html`, `assets/js/{site,hero-film,process}.js`, `assets/js/film/{engine,studio,hero-studio,process-sets,targets,sound}.js`, `assets/vendor/three.*`, `STATUS.md`.
+**Revisar textos (inventados a partir do método real — confirmar):** frases de entrada por tipo de cliente; papéis do time (lean/grande); mapeamento cliente → entregas; legendas do hero ("Toda marca começa num palco vazio.").
+**Limites conhecidos:** medido só em GPU Apple (Chromium/WebKit/Firefox); falta Windows/Android médio. Em celular o hero e o Processo usam o nível médio (sem sombras de 2048).
+
+---
+
+### 2026-12-07 (noite, rev. 2) — Passo 1 refeito: "O palco" (estúdio 3D real, minimalista)
+**Feedback do Felipe:** a versão de partículas ficou "brega e over"; pediu minimalismo, ambiente 3D real, bom gosto de design premiado. Disse também que nada animava.
+**Causa do "nada anima":** o macOS dele está com **Reduzir movimento ligado** (`defaults read com.apple.universalaccess reduceMotion` = 1); a página mostrava de propósito um quadro parado. O hero antigo provavelmente também ficava quase parado para ele.
+**Decisão:** com movimento reduzido o filme continua guiado pela rolagem e pelo mouse; só saem câmera respirando, poeira e grão animado, e o metrônomo cai para 45% de amplitude.
+**O que foi feito:**
+- [x] Removidos `assets/js/film/{particles,post,type,hero-shots}.js` (versão rejeitada). `targets.js` enxugado (contorno + Shape).
+- [x] `engine.js` reescrito: render direto com antialias, AgX, sombras VSM, névoa, ambiente de softboxes neutro, cursor projetado no chão.
+- [x] `hero-studio.js` (novo): ciclorama de estúdio; SC01 palco no escuro, luzes sobem, cursor = lanterna no piso; SC02 grua + fita vermelha marca o lugar (marcação de cena, único vermelho do filme); SC03 o contorno é riscado no chão; SC04 o corpo sobe do risco (varredura), se levanta e marca o compasso como metrônomo (Precisa/Fluida/Enérgica); o cursor gira o refletor e a sombra varre o piso; clique = tempo forte. Câmera numa curva Catmull-Rom amarrada à rolagem.
+- [x] `lab/filme/index.html`: sem letterbox/REC/palavra gigante; vinheta + grão em CSS; legenda de abertura nova: "Toda marca começa num palco vazio." (confirmar).
+**Testes:** pixels mudam com rolagem, tempo real e mouse em modo normal e reduzido; Chromium/WebKit/Firefox 60 qps sem erros; rolagem contínua p95 16,7 ms; axe 0; build ok.
+**Pendências:** composição no celular em retrato (símbolo pequeno, controles ocupam metade da tela) → Passo 4. Medir em GPU Windows/Android.
+
+---
+
+### 2026-12-07 (noite) — Fase "Filme", Passo 1 [SUBSTITUÍDO pela rev. 2]: motor + prova visual do hero (`/lab/filme`)
+**Plano aprovado (4 passos):** 1 motor + prova isolada · 2 hero completo na home (Presença + corte casado para Trabalhos) · 3 Processo como "sala de montagem" (timeline de NLE + claquete) · 4 polimento, mobile, testes, preview.
+**Decisões assumidas (Felipe não respondeu, seguiu a recomendação):** um filme único (as mesmas partículas atravessam hero e Processo); rolagem longa com "Pular filme"; no hero só Temperamento + Som ("Ver o sistema" sai do hero). O filme é sempre escuro (cinema), mesmo no tema claro.
+**O que foi feito:**
+- [x] `assets/js/film/` (novo, ~76 KB sem minificar, Three.js vendorizado):
+  - `engine.js` — renderer WebGL2, níveis de qualidade (alto 65k partículas · médio 16k · desligado sem WebGL2/float ou com GPU por software), DPR adaptativo, rolagem → linha do tempo com inércia, cursor (posição, velocidade, presença), ambiente de estúdio procedural (softboxes p/ reflexos).
+  - `particles.js` — GPGPU (posição/velocidade em texturas float): alvos campo/traço/contorno/volume, curl noise, mola criticamente amortecida, cursor (lanterna na estática, repulsão + redemoinho + arrasto), ondas de choque; desenho com profundidade de campo (bokeh por círculo de confusão).
+  - `post.js` — Echo (feedback máx. + zoom), bloom dual filter, streak anamórfico, aberração cromática radial, halation, granulação, gate weave, ACES.
+  - `type.js` — palavra do capítulo numa placa 3D com entrada/saída em slit-scan e RGB split; a velocidade da rolagem rasga as faixas.
+  - `hero-shots.js` — decupagem (SC01 Abertura: estática + timecode; SC02 Posição: fluxo, dolly, rack focus, traço vermelho acha direção; SC03 Ideia: o traço escreve o PLM e o campo se prende atrás da cabeça; SC04 Ritmo: volume + cromo negro com luz no cursor, batida por temperamento, Enérgica anima "em dois"/12 qps). Pré-compila shaders.
+  - `sound.js` — trilha sintetizada opcional (drone que abre com o filme, whoosh pela velocidade da rolagem, kick no tempo forte).
+- [x] `lab/filme/index.html` (novo, `noindex`): H1 em máscara, letterbox 2.39, HUD com cena e timecode, legendas de filme (sem sobreposição), trilho de capítulos clicável, Pular filme, fallback estático e quadro único em movimento reduzido. `?q=high|mid|off`, `?debug`.
+**Testes:** Chromium/WebKit/Firefox 60 qps sem erros; rolagem contínua pelo filme p50/p95/máx 16,7/16,8/16,8 ms (após pré-compilação; antes havia pico de 667 ms); mobile 390 sem overflow; axe 0 (normal e reduzido); `npm run build` ok. Medido numa GPU Apple — falta medir em notebook Windows/Android médio.
+**Ajustes a decidir no teste:** intensidade do salto de rolagem rápida (rastros/CA), densidade da estática inicial, legibilidade da palavra gigante atrás da marca, duração (560vh desktop / 480vh mobile).
+**Arquivos:** `assets/js/film/{engine,particles,post,type,hero-shots,sound,targets}.js` (novos), `lab/filme/index.html` (novo), `STATUS.md`. Home, `hero-rhythm.js` e `process.js` não foram tocados.
+
+---
+
+### 2026-12-07 (tarde) — Hero guiado por rolagem + Processo interativo
+**Hero (`assets/js/hero-rhythm.js`):**
+- [x] Três motores sobre a mesma linha do tempo: corre sozinho (tempo real); no desktop o hero fica fixo por ~1,7 tela e a rolagem adianta/rebobina os 4 atos (o tempo real nunca fica para trás dela); clique no capítulo rola até ele.
+- [x] Passagem no fim da rolagem: texto e controles saem, janelas se abrem para fora, campo escorre para cima e a marca 3D vem ao centro grande — último plano antes da próxima seção.
+- [x] Tipografia: palavra do capítulo gigante em contorno desenhada como trim path (entra/sai por traço), pulsa no Ritmo; profundidade pelo mouse (palavra recua, janelas avançam, 3D inclina).
+- [x] Clique em área vazia = tempo forte manual (onda que empurra as partículas do campo + som se ligado).
+- [x] Mobile (<900px), movimento reduzido e telas baixas (<620px): sem fixação; hero segue autônomo.
+**Processo (`assets/js/process.js`, novo; seção `#processo` reescrita):**
+- [x] Instrumento fixo ao lado dos passos (no mobile, fixo no topo): ~140 partículas que se reorganizam a cada etapa — 01 lente de pesquisa → 3 hipóteses (A/B/C, a mesma marca em 3 curvas) → direção escolhida; 02 storyboard de 6 quadros com a marca em trim path + trilhas de roteiro/direção de arte/cronograma/tecnologia com cabeça de leitura; 03 direção criativa no centro e o time em volta (remoto = órbita aberta, linhas tracejadas; no local = perímetro do espaço, equipe grande); 04 leque de entregas do sistema à experiência no local, colunas acesas conforme o cenário.
+- [x] Configurador "Quem chega" (Marca · House · Agência · Produtora) × "Escala" (Remoto e enxuto · Grande, no local): muda o texto de entrada, o time e as entregas, ao vivo. Partículas desviam do cursor; rolagem controla etapa e avanço.
+- [x] CTA "Desenhar o meu projeto" → /bora.
+**Testes:** Chromium/WebKit/Firefox sem erros (desktop, 390px, movimento reduzido), axe 0 (claro/escuro), 60fps (p95 17,6ms), sem overflow, build ok.
+**Revisar textos (inventados a partir do método real — confirmar):** frases de entrada por tipo de cliente; papéis do time (lean: motion, 3D/CGI, edição, som; grande: produção, captação, fotografia, cenografia, técnica LED, operação ao vivo, pós); mapeamento cliente → entregas.
+**Ideias para a próxima sessão:** repetir o seletor de escala dentro do instrumento (hoje fica acima dos passos); dar ao Processo uma passagem de saída como a do hero; ajustar o tempo de rolagem do hero após o teste (hoje 170vh).
+**Arquivos:** `index.html`, `assets/js/hero-rhythm.js`, `assets/js/process.js` (novo), `assets/js/site.js` (initProcess antigo removido).
+
+---
+
+### 2026-12-07 — Hero "Do ruído ao ritmo"
+**O que foi feito:**
+- [x] Hero reescrito em torno de ritmo: campo de traços sem compasso → um traço acha direção (Posição) → desenha o símbolo (Ideia) → ganha volume 3D e pulso (Ritmo) → janelas por formato (filme 16:9, stories, feed, UI, LED 21:9) batem no mesmo tempo forte (Presença). Linha do tempo funcional: capítulos clicáveis, rebobinar grátis.
+- [x] Interação: cursor abre clareiras e injeta energia; temperamento (Precisa · Fluida · Enérgica) muda cadência, curva e espessura de tudo; som opcional desligado por padrão; hover numa janela mostra área segura/spec. Miniaturas Suzano/BMW/Funky Room acendem por compasso (vídeo só toca aceso; sem vídeo em Save-Data/2G/movimento reduzido).
+- [x] Testes: Chromium/WebKit/Firefox sem erros em desktop, mobile 390 e movimento reduzido; axe 0 (claro/escuro); 60fps (p95 17,6ms); build ok.
+**Pendências:** revisar textos (lead, legendas, nomes dos temperamentos); decidir apagar `hero-formats.js`, `intro.js`, `principles3d.js`.
+**Arquivos:** `index.html`, `assets/js/hero-rhythm.js` (novo), `assets/js/site.js`.
+
+---
+
+### 2026-12-06 (madrugada) — Revisão de design: menos seções, cada uma com propósito
+**Diagnóstico (com o Felipe):** a seção 3D "Método" parecia travada (loop com corte, marca espelhada, rolagem longa) e falsa (curvas de easing não são o método real); repetia o hero; o símbolo aparecia 5×; a faixa repetia o conceito de formatos; itálico serifado virou tique.
+**O que foi feito:**
+- [x] Removidos: seção Método 3D, faixa cinética, símbolo gigante do encerramento e intro (o hero é a abertura).
+- [x] **Hero:** palco alterna o ident (traço → forma → volume 3D, sem cortes nem espelhamento, reage ao cursor, reorganiza em qualquer proporção pela alça) e as 4 peças reais da UniBrasil no formato veiculado (TV 16:9, stories 9:16, DOOH 2:1, totem 9:16) com timecode real. 3D (`assets/js/hero3d.js`) carrega após o load, em idle; sem WebGL/movimento reduzido/economia de dados → 2D. Link "Case UniBrasil".
+- [x] Case UniBrasil saiu de Trabalhos (agora está no hero). Cards mantidos em 3 colunas: prévias 16:9 são 480×270 (ampliar borraria).
+- [x] **Serviços (5):** motion system e motion kit · campanhas (com captação) · CGI e filme · **eventos e experiências** (cobertura, telões, live display, salas imersivas) · parceria com agências e produtoras.
+- [x] **Nova seção "Como trabalhamos"** com o processo real do Felipe (pesquisa e testes → pré-produção → time e estrutura sob medida → produção e entrega) e tipos de cliente; linha avança com a rolagem e acende cada etapa. Nav ganhou "Processo".
+- [x] Itálico só no H1 e no "Bora conversar.".
+- [x] Testes: Chromium/WebKit/Firefox sem erros (vídeos tocam no WebKit/Firefox; o Chromium de teste não tem H.264), 55/55 revelações, axe 0 (claro/escuro), html-validate ok, movimento reduzido ok, 60fps (p95 ~18,7ms), build ok.
+**Pendências:** revisar textos de Serviços/Processo; prévias 720p dos cards 16:9; reel novo; horário 9h–19h; link Gigantera.
+**Arquivos:** `index.html`, `assets/js/{hero-formats,site,kinetic}.js`, `assets/js/hero3d.js` (novo). Sem uso (apagar após aprovação): `assets/js/{intro,principles3d}.js`.
+
+---
+
+### 2026-12-06 (noite) — Rodada de movimento: intro, Método 3D, cinética e encerramento
+**O que foi feito:**
+- [x] **Intro (1×/sessão, ~1,3s, pulável):** o símbolo PLM se desenha no centro e voa (FLIP) até o logo do nav; a página revela por baixo da cortina. Desligada com movimento reduzido ou link com âncora; failsafe em CSS.
+- [x] **Seção "Método" (3D, entre Trabalhos e Serviços):** seção fixa guiada pela rolagem com as 3 curvas do sistema (Arranque · Travessia · Saída) aplicadas ao PLM extrudado em Three.js, cronofotografia em contornos (9 cópias a cada 180ms = a curva visível), gráfico sincronizado e inclinação pelo cursor. Three.js (vendorizado, MIT, r187) só baixa perto da seção; sem WebGL → fallback SVG.
+- [x] **Cinética:** títulos entram palavra por palavra em máscara (e reentram ao trocar idioma); letras do H1 e do "Bora conversar." reagem ao cursor com mola; odômetro no relógio do Rio e no readout de formatos; seletor de formato deslizante; linhas das seções se desenhando; mídia dos trabalhos desmascara com escala; 4 formatos do case chegam em sequência; coreografia de hover nos serviços.
+- [x] **Faixa cinética** de formatos/mídias (velocidade e inclinação reagem à rolagem) e **encerramento** com o símbolo se desenhando pela rolagem antes do rodapé.
+- [x] Testes: Chromium/WebKit/Firefox (54/54 revelações, 3D ativo, idioma, tema, sem erros), axe 0 violações (claro/escuro), html-validate (standard) ok, movimento reduzido ok, mobile 390px sem overflow, 60fps (p95 ~17ms) no hero/3D/faixa, 1ª tela ~231 KB, `npm run build` ok.
+**Arquivos:** `index.html`, `assets/js/{mark,kinetic,intro,principles3d}.js` (novos), `assets/js/{hero-formats,motion,site}.js`, `assets/vendor/three.{module.min,core}.js` (novos).
+
+---
+
+### 2026-12-06 — Reposicionamento da landing: motion branding, sistema de movimento e hero de formatos
+**Contexto:** Pelimotion ≠ Gigantera (projeto autoral separado). Tese aprovada: "Como sua marca se move" — o site é a prova do serviço.
+**O que foi feito:**
+- [x] `index.html` reescrito: H1 real, hero com palco de formatos (16:9 · 9:16 · 21:9 · 1:1 · 4:5 · livre arrastável) onde o símbolo PLM (vetorizado do PNG) é desenhado em trim-path e se reorganiza ao vivo; case UniBrasil "Um sistema. 15 formatos." com 4 formatos reais; grade de trabalhos no formato real de cada peça (skim no hover + player in-place com View Transition); Serviços (4 modelos, incl. parceria com agências); Estúdio (bio humana, números, roster com prévia); Contato (CTA único /bora, relógio do Rio ao vivo + status do estúdio, mapa mantido).
+- [x] Sistema de movimento v1: unidade 120ms, curvas enter/exit/move, durações 120/480/960ms — em `assets/js/motion.js`, CSS vars e `design-tokens.json` → `motion`. Overlay "Ver o sistema" expõe curvas e tempos de cada elemento.
+- [x] Novos módulos: `assets/js/{motion,cursor,hero-formats,work,i18n,site}.js` (sem dependências). OG 1200×630: `assets/og-pelimotion.jpg`.
+- [x] Correções: seta duplicada no CTA, idioma sem flash (HTML em PT + i18n síncrono), menu mobile acessível, cursor nativo preservado em campos/alça, prefers-reduced-motion, focus-visible, skip link.
+- [x] Peso: reel de 38 MB e auto-upgrade HQ (até 102 MB) removidos; vídeos com data-src, só tocam visíveis, HQ só no player. 1ª tela: ~207 KB.
+- [x] `/portfolio`: Gigantera sai do flagship (tile 1 = UniBrasil master); `goHome()` agora grava `/portfolio` (antes `/`). View Transitions em `/portfolio` e `/bora`.
+- [x] `site-content.json`: GIGANTERA, FFMPEG, FRAMES, LSLA → `status: private`; GIGANTERA fora do `clientOrder` (dados preservados).
+- [x] Testes: Chromium + WebKit + Firefox (hero, formatos, reveals, player, idioma), axe-core 0 violações (claro/escuro), html-validate ok, 60fps no hero (p95 18,6ms), mobile 390px, reduced-motion, `npm run build` ok.
+**Pendências / decisões do Felipe:** reel novo (o de 2021 saiu da home); prazo de resposta e horário (9h–19h seg–sex) exibidos no contato; manter ou remover link "Projeto autoral: Gigantera"; previews 480p dos cards 16:9 (ideal 720p).
+**Arquivos:** `index.html`, `assets/js/*` (novo), `assets/og-pelimotion.jpg` (novo), `design-tokens.json`, `site-content.json`, `legacy/V1/portfolio/index.html`, `bora/index.html`, `STATUS.md`.
+
+---
 
 ### 2026-10-22 (noite) — Padronização Ouro Mundial, Roster de Clientes, Refinamento de Bio, Headers de Segurança e Deploy
 **O que foi feito:**

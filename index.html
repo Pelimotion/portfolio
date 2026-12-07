@@ -1,29 +1,31 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="pt-BR" data-theme="dark">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Pelimotion — Motion Branding & Creative Direction</title>
-<link rel="icon" type="image/x-icon" href="LOGO.ico">
-<link rel="shortcut icon" type="image/x-icon" href="logo.ico">
-<meta name="description" content="Pelimotion — Premium motion design studio. Kinetic visual experiences, brand systems, and creative direction from Rio de Janeiro.">
-<link rel="canonical" href="https://pelimotion.art">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Pelimotion — Motion branding: como sua marca se move</title>
+<meta name="description" content="Pelimotion é um estúdio de motion branding no Rio de Janeiro. Desenhamos o comportamento da sua marca em movimento — princípios, logo animado e toolkit — e produzimos cada peça em CGI, filme e mídia.">
+<link rel="canonical" href="https://pelimotion.art/">
+<link rel="icon" type="image/x-icon" href="/logo.ico">
+<meta name="theme-color" content="#0a0a0a">
+<meta name="color-scheme" content="dark light">
 
-<!-- OpenGraph / Social Meta -->
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://pelimotion.art">
+<meta property="og:url" content="https://pelimotion.art/">
 <meta property="og:site_name" content="Pelimotion">
-<meta property="og:title" content="Pelimotion — Motion Branding &amp; Creative Direction">
-<meta property="og:description" content="Visual systems engineered for brands that set the pace. CGI films, motion branding, and spatial creative direction from Rio de Janeiro.">
-<meta property="og:image" content="https://pelimotion.art/PLM_SIMBOLO_BRANCO.png">
-
-<!-- Twitter Card -->
+<meta property="og:locale" content="pt_BR">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:title" content="Pelimotion — Como sua marca se move">
+<meta property="og:description" content="Estúdio de motion branding no Rio de Janeiro. Sistemas de movimento, logo animado, CGI e campanhas em todos os formatos.">
+<meta property="og:image" content="https://pelimotion.art/assets/og-pelimotion.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Símbolo PLM da Pelimotion e a frase: como sua marca se move.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Pelimotion — Motion Branding &amp; Creative Direction">
-<meta name="twitter:description" content="Visual systems engineered for brands that set the pace. CGI films, motion branding, and spatial creative direction from Rio de Janeiro.">
-<meta name="twitter:image" content="https://pelimotion.art/PLM_SIMBOLO_BRANCO.png">
+<meta name="twitter:title" content="Pelimotion — Como sua marca se move">
+<meta name="twitter:description" content="Estúdio de motion branding no Rio de Janeiro. Sistemas de movimento, logo animado, CGI e campanhas em todos os formatos.">
+<meta name="twitter:image" content="https://pelimotion.art/assets/og-pelimotion.jpg">
 
-<!-- Schema.org Structured Data -->
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -31,1031 +33,892 @@
   "name": "Pelimotion",
   "url": "https://pelimotion.art",
   "logo": "https://pelimotion.art/PLM_SIMBOLO_BRANCO.png",
-  "image": "https://pelimotion.art/PLM_SIMBOLO_BRANCO.png",
+  "image": "https://pelimotion.art/assets/og-pelimotion.jpg",
+  "description": "Estúdio de motion branding: sistemas de movimento para marcas, logo animado, CGI e campanhas em todos os formatos.",
   "email": "hello@pelimotion.art",
   "telephone": "+55-47-99966-4274",
-  "address": {
-    "@type": "PostalAddress",
-    "addressLocality": "Rio de Janeiro",
-    "addressRegion": "RJ",
-    "addressCountry": "BR"
-  },
-  "sameAs": [
-    "https://www.instagram.com/pelimotion/"
-  ],
-  "knowsAbout": [
-    "Motion Design",
-    "3D Animation",
-    "Motion Branding",
-    "DOOH",
-    "Post-Production",
-    "AI Video Generation"
-  ]
+  "founder": { "@type": "Person", "name": "Felipe Conceição" },
+  "address": { "@type": "PostalAddress", "addressLocality": "Rio de Janeiro", "addressRegion": "RJ", "addressCountry": "BR" },
+  "areaServed": "Worldwide",
+  "sameAs": ["https://www.instagram.com/pelimotion/", "https://behance.net/pelimotion", "https://linkedin.com/in/pelife"],
+  "knowsAbout": ["Motion Branding", "Motion Design", "Logo Animation", "3D Animation", "CGI", "DOOH", "Kinetic Typography"]
 }
 </script>
 
+<script>document.documentElement.classList.add('js');</script>
+<script src="/theme.js"></script>
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;700;900&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://pelimotion-portfolio.b-cdn.net" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="modulepreload" href="/assets/js/motion.js">
+
 <style>
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+/* ═════════════════════════════════════════════════════════════════════
+   PELIMOTION — SISTEMA DE MOVIMENTO v1
+   Unidade 120ms · curvas enter / exit / move · durações micro / base / scene
+   (espelhado em assets/js/motion.js e design-tokens.json → "motion")
+   ═════════════════════════════════════════════════════════════════════ */
 :root {
   --bg: #0a0a0a;
   --fg: #f0ede8;
-  --fg2: rgba(240,237,232,.65);
-  --fg3: rgba(240,237,232,.35);
-  --accent: #f0ede8;
-  --green: #f0ede8;
-  --border: rgba(240,237,232,.1);
-  --overlay-bg: rgba(10,10,10,.95);
-  --overlay-mid: rgba(10,10,10,.2);
+  --fg2: rgba(240, 237, 232, .7);
+  --fg3: rgba(240, 237, 232, .54);
+  --line: rgba(240, 237, 232, .12);
+  --line2: rgba(240, 237, 232, .24);
+  --frame: #131312;
+  --dot: rgba(240, 237, 232, .09);
+  --signal: #ff4b2b;
+
+  --u: 120ms;
+  --t-micro: 120ms;
+  --t-base: 480ms;
+  --t-scene: 960ms;
+  --stagger: 60ms;
+  --e-enter: cubic-bezier(.16, 1, .3, 1);
+  --e-exit: cubic-bezier(.7, 0, .84, 0);
+  --e-move: cubic-bezier(.65, 0, .35, 1);
+
+  --m: clamp(20px, 4vw, 56px);
+  --gap: clamp(16px, 2vw, 28px);
+  --nav-h: 64px;
+  --f-sans: 'Space Grotesk', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --f-serif: 'Instrument Serif', 'Times New Roman', Georgia, serif;
 }
 [data-theme="light"] {
-  --bg: #f5f5f5;
-  --fg: #050505;
-  --fg2: rgba(10,10,10,.65);
-  --fg3: rgba(10,10,10,.35);
-  --accent: #050505;
-  --border: rgba(10,10,10,.1);
-  --overlay-bg: rgba(245,245,245,.95);
-  --overlay-mid: rgba(245,245,245,.2);
-  --logo-invert: 1;
+  --bg: #f2f1ed;
+  --fg: #0b0b0b;
+  --fg2: rgba(11, 11, 11, .72);
+  --fg3: rgba(11, 11, 11, .58);
+  --line: rgba(11, 11, 11, .12);
+  --line2: rgba(11, 11, 11, .26);
+  --frame: #ffffff;
+  --dot: rgba(11, 11, 11, .1);
 }
 
-html { background: var(--bg); color: var(--fg); scroll-behavior: smooth; font-size: 16px; }
-body { background: var(--bg); color: var(--fg); font-family: 'Space Grotesk', sans-serif; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { background: var(--bg); color: var(--fg); -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: calc(var(--nav-h) + 12px); }
+body { background: var(--bg); color: var(--fg); font: 400 16px/1.55 var(--f-sans); -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; overflow-x: clip; text-rendering: optimizeLegibility; }
+img, video, svg { display: block; max-width: 100%; }
 a { color: inherit; text-decoration: none; }
-button { color: inherit; font-family: inherit; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+em { font-family: var(--f-serif); font-style: italic; font-weight: 400; letter-spacing: -.01em; }
 ::selection { background: var(--fg); color: var(--bg); }
+:focus-visible { outline: 2px solid var(--fg); outline-offset: 3px; border-radius: 1px; }
+.vh { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.num { font-variant-numeric: tabular-nums; }
 
-/* ── NAV & FLOATING CENTERED DOCK ON SCROLL ── */
-#site-nav { 
-  position: fixed; 
-  top: 0; 
-  left: 0; 
-  right: 0; 
-  z-index: 1000; 
-  display: flex; 
-  align-items: center; 
-  justify-content: space-between; 
-  padding: 0 2.5rem; 
-  height: 64px; 
-  border-bottom: 1px solid transparent; 
-  transition: top 0.5s cubic-bezier(0.16, 1, 0.3, 1),
-              left 0.5s cubic-bezier(0.16, 1, 0.3, 1),
-              transform 0.5s cubic-bezier(0.16, 1, 0.3, 1),
-              width 0.5s cubic-bezier(0.16, 1, 0.3, 1),
-              padding 0.5s cubic-bezier(0.16, 1, 0.3, 1),
-              background 0.5s cubic-bezier(0.16, 1, 0.3, 1),
-              border-color 0.5s cubic-bezier(0.16, 1, 0.3, 1),
-              border-radius 0.5s cubic-bezier(0.16, 1, 0.3, 1),
-              box-shadow 0.5s cubic-bezier(0.16, 1, 0.3, 1); 
-}
-#site-nav.scrolled { 
-  top: 14px; 
-  left: 50%; 
-  right: auto; 
-  transform: translateX(-50%); 
-  width: auto; 
-  max-width: 92vw; 
-  height: 48px; 
-  padding: 0 1.25rem 0 1rem; 
-  border-radius: 999px; 
-  background: rgba(10, 10, 10, 0.85); 
-  backdrop-filter: blur(20px) saturate(180%); 
-  -webkit-backdrop-filter: blur(20px) saturate(180%); 
-  border: 1px solid var(--border); 
-  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.45); 
-  gap: 1.5rem; 
-  justify-content: center; 
-}
-html[data-theme="light"] #site-nav.scrolled { 
-  background: rgba(245, 244, 240, 0.88); 
-  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.08); 
-}
-#site-nav.scrolled .nav-logo img { height: 18px; }
-#site-nav.scrolled .nav-links { gap: 1.5rem; }
-#site-nav.scrolled .nav-link.cta { padding: 5px 12px; }
+.skip { position: fixed; left: var(--m); top: 10px; z-index: 2000; padding: 10px 14px; background: var(--fg); color: var(--bg); font-size: 14px; font-weight: 500; transform: translateY(-160%); transition: transform var(--t-base) var(--e-enter); }
+.skip:focus { transform: none; }
 
-.nav-logo { display: inline-flex; align-items: center; text-decoration: none; }
-.nav-logo img { height: 22px; width: auto; object-fit: contain; transition: transform .3s ease; }
-.nav-logo:hover img { transform: scale(1.06); }
-.plm-symbol-light { display: none; }
-.plm-symbol-dark { display: block; }
-[data-theme="light"] .plm-symbol-dark { display: none; }
-[data-theme="light"] .plm-symbol-light { display: block; }
-.nav-links { display: flex; align-items: center; gap: 2rem; }
-.nav-link { font-size: 10px; font-weight: 700; letter-spacing: .25em; text-transform: uppercase; color: var(--fg2); text-decoration: none; transition: color .2s; }
-.nav-link:hover { color: var(--fg); }
-.nav-link.cta { border: 1px solid var(--border); padding: 8px 16px; color: var(--fg); }
-.nav-link.cta:hover { background: var(--fg); color: var(--bg); }
-.nav-toggle { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px; }
-.nav-toggle span { display: block; width: 22px; height: 1.5px; background: var(--fg); transition: all .3s; }
-#site-nav:hover { background: var(--bg) !important; }
-#site-nav:hover .nav-link, #site-nav:hover .nav-logo { color: var(--fg) !important; }
-#site-nav:hover .nav-toggle span { background-color: var(--fg) !important; }
-#site-nav:hover #lang-btn { border-color: var(--fg) !important; }
+.label { font-size: 12px; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; color: var(--fg3); font-variant-numeric: tabular-nums; }
+.link-arrow { display: inline-flex; align-items: center; gap: .5em; font-size: 15px; font-weight: 500; padding-bottom: 3px; background: linear-gradient(var(--fg), var(--fg)) no-repeat 0 100% / 100% 1px; transition: background-size var(--t-base) var(--e-enter); }
+.link-arrow:hover { background-size: 0% 1px; background-position: 100% 100%; }
+.arr { display: inline-block; transition: transform var(--t-base) var(--e-enter); }
+a:hover > .arr, button:hover > .arr { transform: translateX(4px); }
+.arr-ne { display: inline-block; transition: transform var(--t-base) var(--e-enter); }
+a:hover > .arr-ne { transform: translate(2px, -2px); }
 
-/* ── LANG PILL ── */
-.lang-pill {
-  cursor: pointer;
-  background: transparent;
-  border: 1px solid var(--border);
-  padding: 4px 10px;
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: .15em;
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  transition: all .2s ease;
-  user-select: none;
-}
-.lang-pill:hover { border-color: var(--fg); }
-.lang-opt { color: var(--fg3); transition: color .2s ease, font-weight .2s ease; }
-.lang-opt.active { color: var(--fg); font-weight: 900; text-decoration: underline; text-underline-offset: 3px; }
-.lang-divider { color: var(--fg3); opacity: 0.4; font-size: 8px; }
+/* buttons */
+.btn { --b: var(--line2); position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 12px; height: 52px; padding: 0 24px; font-size: 15px; font-weight: 500; letter-spacing: -.005em; border: 1px solid var(--b); white-space: nowrap; transition: color var(--t-base) var(--e-enter), background-size var(--t-base) var(--e-enter), border-color var(--t-base) var(--e-enter); }
+.btn-primary { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+.btn-primary:hover { background: var(--fg); }
+.btn-ghost { background: linear-gradient(var(--fg), var(--fg)) no-repeat 0 0 / 0% 100%; }
+.btn-ghost:hover { background-size: 100% 100%; color: var(--bg); border-color: var(--fg); }
 
-/* ── HERO & 3D VOLUMETRIC PARTICLE LOADER ── */
-#hero { position: relative; height: 100vh; width: 100%; display: flex; align-items: flex-end; overflow: hidden; background: var(--bg); }
-#hero-reactive-canvas { 
-  position: absolute; 
-  inset: 0; 
-  width: 100%; 
-  height: 100%; 
-  z-index: 2; 
-  pointer-events: none; 
-  background: var(--bg); 
-  display: block; 
-  opacity: 1; 
-  transition: opacity 1.2s cubic-bezier(0.16, 1, 0.3, 1), visibility 1.2s; 
-}
-#hero-reactive-canvas.loaded { 
-  opacity: 0; 
-  visibility: hidden; 
-  pointer-events: none; 
-}
+/* ═══ REVEAL — entra em "corte" (máscara), não em fade genérico ═══ */
+html.js [data-reveal] { clip-path: inset(0 0 100% 0); transform: translateY(14px); transition: clip-path var(--t-scene) var(--e-enter), transform var(--t-scene) var(--e-enter); transition-delay: calc(var(--i, 0) * var(--stagger)); }
+html.js [data-reveal].is-in { clip-path: inset(-.3em -.3em -.3em -.3em); transform: none; }
+html.js .hero [data-reveal] { transition-delay: calc(160ms + var(--i, 0) * var(--stagger) * 2); }
 
-.hero-video-wrapper { position: absolute; inset: 0; width: 100%; height: 100%; overflow: hidden; z-index: 1; }
-.hero-video { position: absolute; inset: -5%; width: 110%; height: 110%; object-fit: cover; opacity: 0.72; z-index: 1; transform: scale(1.04); transition: transform 2s ease-out, opacity .8s ease; mix-blend-mode: screen; filter: contrast(1.15) grayscale(0.2); }
-html[data-theme="light"] .hero-video { mix-blend-mode: multiply; opacity: 0.58; }
-.hero-overlay { position: absolute; inset: 0; background: radial-gradient(circle at center, rgba(10,10,10,0.1) 0%, rgba(10,10,10,0.6) 100%); z-index: 2; pointer-events: none; }
-.hero-content { position: relative; z-index: 3; width: 100%; padding: 4rem 2.5rem; display: flex; align-items: flex-end; justify-content: space-between; gap: 2rem; }
-.hero-eyebrow { font-size: 9px; font-weight: 700; letter-spacing: .45em; text-transform: uppercase; color: var(--fg); padding: 4px 8px; display: inline-block; margin-bottom: 1.2rem; transition: all .3s; border-radius: 2px; }
-.hero-eyebrow:hover { background: var(--fg); color: var(--bg); }
-.hero-title { display: none; }
-.hero-desc { font-size: 12px; color: var(--fg2); padding: 8px 12px; line-height: 1.7; font-weight: 400; transition: all .3s; border-radius: 2px; }
-.hero-desc:hover { background: var(--fg); color: var(--bg); }
-.hero-desc:hover * { color: var(--bg); }
-.hero-cta { display: inline-flex; align-items: center; gap: 10px; font-size: 9px; font-weight: 700; letter-spacing: .25em; text-transform: uppercase; color: var(--fg); text-decoration: none; border: 1px solid var(--border); padding: 12px 20px; transition: all .3s; }
-.hero-cta:hover { background: var(--fg); color: var(--bg); border-color: var(--fg); }
-.hero-cta span { transition: transform .3s; }
-.hero-cta:hover span { transform: translateX(4px); }
-.hero-scroll { position: absolute; bottom: 2.5rem; left: 50%; transform: translateX(-50%); z-index: 3; display: flex; flex-direction: column; align-items: center; gap: 8px; font-size: 8px; font-weight: 700; letter-spacing: .3em; text-transform: uppercase; color: var(--fg3); animation: bounce 2s infinite; }
-@keyframes bounce { 0%, 100% { transform: translateX(-50%) translateY(0); } 50% { transform: translateX(-50%) translateY(6px); } }
+/* ═══ NAV ═══ */
+.nav { position: fixed; inset: 0 0 auto 0; z-index: 1000; height: var(--nav-h); padding: 0 var(--m); display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: var(--gap); border-bottom: 1px solid transparent; transition: background-color var(--t-base) var(--e-move), border-color var(--t-base) var(--e-move), height var(--t-base) var(--e-move); }
+.nav.is-compact { --nav-h: 56px; background: color-mix(in srgb, var(--bg) 84%, transparent); -webkit-backdrop-filter: blur(14px) saturate(140%); backdrop-filter: blur(14px) saturate(140%); border-bottom-color: var(--line); }
+.nav-logo { justify-self: start; display: inline-flex; align-items: center; height: 40px; }
+.plm-logo { height: 22px; width: auto; aspect-ratio: 734 / 357; overflow: visible; }
+.plm-fill { fill: currentColor; }
+.plm-line { fill: none; stroke: currentColor; stroke-width: 16; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; opacity: 0; }
+.nav-logo:hover .plm-fill, .nav-logo:focus-visible .plm-fill { animation: logo-fill var(--t-scene) var(--e-move) both; }
+.nav-logo:hover .plm-line, .nav-logo:focus-visible .plm-line { animation: logo-line var(--t-scene) var(--e-move) both; }
+@keyframes logo-fill { 0% { fill-opacity: 1; } 15%, 70% { fill-opacity: 0; } 100% { fill-opacity: 1; } }
+@keyframes logo-line { 0% { stroke-dashoffset: 1; opacity: 1; } 70% { stroke-dashoffset: 0; opacity: 1; } 100% { stroke-dashoffset: 0; opacity: 0; } }
+.nav-links { display: flex; gap: clamp(18px, 2.4vw, 36px); }
+.nav-links a { position: relative; font-size: 14px; font-weight: 500; color: var(--fg2); padding: 6px 0; transition: color var(--t-micro) linear; }
+.nav-links a::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: var(--fg); transform: scaleX(0); transform-origin: right; transition: transform var(--t-base) var(--e-enter); }
+.nav-links a:hover, .nav-links a.is-current { color: var(--fg); }
+.nav-links a:hover::after, .nav-links a.is-current::after { transform: scaleX(1); transform-origin: left; }
+.nav-tools { justify-self: end; display: flex; align-items: center; gap: 6px; }
+.nav-cta { height: 38px; padding: 0 16px; font-size: 14px; }
+.icon-btn { width: 38px; height: 38px; display: inline-grid; place-items: center; color: var(--fg2); transition: color var(--t-micro) linear; }
+.icon-btn:hover { color: var(--fg); }
+.icon-btn svg { width: 16px; height: 16px; }
+.lang { height: 38px; padding: 0 8px; font-size: 13px; font-weight: 500; display: inline-flex; gap: 4px; align-items: center; color: var(--fg3); }
+.lang [data-lang-opt].is-active { color: var(--fg); }
+.lang:hover { color: var(--fg2); }
+.nav-progress { position: absolute; left: 0; right: 0; bottom: -1px; height: 1px; background: var(--fg); transform-origin: 0 50%; transform: scaleX(0); opacity: 0; transition: opacity var(--t-base) linear; }
+.nav.is-compact .nav-progress { opacity: .7; }
+.nav-burger { display: none; width: 42px; height: 42px; position: relative; }
+.nav-burger span { position: absolute; left: 11px; right: 11px; height: 1.5px; background: var(--fg); transition: transform var(--t-base) var(--e-move); }
+.nav-burger span:nth-child(1) { top: 17px; }
+.nav-burger span:nth-child(2) { top: 24px; }
+html.menu-open .nav-burger span:nth-child(1) { transform: translateY(3.5px) rotate(45deg); }
+html.menu-open .nav-burger span:nth-child(2) { transform: translateY(-3.5px) rotate(-45deg); }
+.nav-menu { position: fixed; inset: 0; z-index: 990; background: var(--bg); padding: calc(var(--nav-h) + 32px) var(--m) 40px; display: flex; flex-direction: column; justify-content: space-between; clip-path: inset(0 0 100% 0); visibility: hidden; transition: clip-path var(--t-base) var(--e-move), visibility 0s linear var(--t-base); }
+html.menu-open .nav-menu { clip-path: inset(0 0 0 0); visibility: visible; transition: clip-path var(--t-base) var(--e-move), visibility 0s; }
+.nav-menu ul { list-style: none; }
+.nav-menu li a { display: flex; justify-content: space-between; align-items: baseline; padding: 14px 0; border-bottom: 1px solid var(--line); font-size: clamp(2rem, 9vw, 3rem); letter-spacing: -.04em; line-height: 1.1; }
+.nav-menu li a span { font-size: 13px; letter-spacing: .08em; color: var(--fg3); }
+.nav-menu .btn { width: 100%; }
 
-/* ── SECTIONS ── */
-section { width: 100%; border-top: 1px solid var(--border); }
-.container { max-width: 1280px; margin: 0 auto; padding: 0 2.5rem; }
+/* ═══ HERO — "Do ruído ao ritmo" ═══ */
+/* ═══ HERO — "O filme": estúdio 3D guiado pela rolagem e pelo mouse ═══ */
+.hf { position: relative; height: 640vh; background: #0b0b0b; }
+html[data-theme="light"] .hf { background: #d9d5ce; }
+.hf-stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; isolation: isolate; background: inherit; --fgf: #f0ede8; --fgf2: rgba(240,237,232,.72); --fgf3: rgba(240,237,232,.58); --linef: rgba(240,237,232,.28); }
+html[data-theme="light"] .hf-stage { --fgf: #0b0b0b; --fgf2: rgba(11,11,11,.74); --fgf3: rgba(11,11,11,.62); --linef: rgba(11,11,11,.3); }
+.hf-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.hf-vig { position: absolute; inset: 0; z-index: 2; pointer-events: none; background: radial-gradient(120% 90% at 50% 45%, transparent 55%, rgba(0,0,0,.55)); }
+html[data-theme="light"] .hf-vig { background: radial-gradient(120% 90% at 50% 45%, transparent 60%, rgba(60,50,40,.22)); }
+.hf-grain { position: absolute; inset: -50%; z-index: 2; pointer-events: none; opacity: .07; mix-blend-mode: overlay; animation: hf-grain .5s steps(4) infinite;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+@keyframes hf-grain { 25% { transform: translate(-3%, 2%); } 50% { transform: translate(2%, -3%); } 75% { transform: translate(-1%, -2%); } }
+.hf-veil { position: absolute; inset: 0; z-index: 3; pointer-events: none; background: var(--bg); opacity: var(--veil, 0); }
+.hf-hud, .hf-title, .hf-sub, .hf-bar, .hf-hint, .hf-tags { position: absolute; z-index: 5; }
+.hf-hud, .hf-sub { opacity: calc(1 - var(--fade, 0)); }
+.hf-bar { opacity: calc(1 - var(--veil, 0)); }
+.hf-hud { left: var(--m); right: var(--m); top: calc(var(--nav-h) + 22px); display: flex; justify-content: space-between; align-items: center; pointer-events: none; }
+.hf-hud .label, .hf-sub .label, .hf-hint .label { color: var(--fgf3); }
+.hf-hud-l { display: flex; gap: 18px; align-items: center; }
+.hf-title { left: var(--m); right: var(--m); bottom: calc(110px + 6vh); max-width: 1320px; opacity: calc(1 - var(--out, 0)); transform: translate3d(0, calc(var(--out, 0) * -48px), 0); filter: blur(calc(var(--out, 0) * 8px)); }
+.hf-title.is-gone { pointer-events: none; visibility: hidden; }
+.hf-title .hero-title { font-size: clamp(2.9rem, 9vw, 9.5rem); font-weight: 400; line-height: .92; letter-spacing: -.05em; margin: 16px 0 26px -.04em; text-wrap: balance; color: var(--fgf); pointer-events: none; }
+.hf-title .hero-title > span { display: inline-block; }
+.hf-title .hero-title em { letter-spacing: -.03em; padding-right: .04em; }
+.hf-title .label { color: var(--fgf3); }
+.hero-lead { font-size: clamp(16px, 1.25vw, 19px); line-height: 1.5; color: var(--fgf2); max-width: 44ch; margin-bottom: 26px; }
+.hero-lead strong { color: var(--fgf); font-weight: 500; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.hf-title .btn-primary { background: var(--fgf); color: var(--bg); border-color: var(--fgf); }
+.hf-title .btn-ghost { border-color: var(--linef); color: var(--fgf); background-image: linear-gradient(var(--fgf), var(--fgf)); backdrop-filter: blur(6px); }
+.hf-title .btn-ghost:hover { color: var(--bg); border-color: var(--fgf); }
+html.js .hero [data-reveal] { transition-delay: calc(160ms + var(--i, 0) * var(--stagger) * 2); }
 
-/* ── NÓS (ABOUT) SECTION ── */
-#about { padding: 7rem 0 6rem; background: var(--bg); }
-.about-telemetry { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--border); margin-bottom: 2.5rem; font-size: 9px; font-weight: 700; letter-spacing: .28em; text-transform: uppercase; color: var(--fg3); }
-.about-tele-tag { display: inline-flex; align-items: center; gap: 8px; color: var(--fg); }
-.about-hero-title { font-size: clamp(2.2rem, 4.5vw, 3.8rem); font-weight: 900; letter-spacing: -.035em; line-height: 1.05; margin-bottom: 3.5rem; text-transform: uppercase; max-width: 1150px; }
-.about-hero-title em { font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; text-transform: lowercase; font-size: 1.05em; }
+/* legendas de filme: uma de cada vez; a anterior sai antes de a próxima entrar */
+.hf-sub { left: 50%; bottom: 118px; width: min(720px, calc(100% - 2 * var(--m))); transform: translateX(-50%); text-align: center; pointer-events: none; }
+.hf-sub-item { position: absolute; left: 0; right: 0; bottom: 0; opacity: 0; visibility: hidden; transform: translateY(10px); filter: blur(6px); transition: opacity var(--t-base) var(--e-exit), transform var(--t-base) var(--e-exit), filter var(--t-base) var(--e-exit), visibility 0s linear var(--t-base); }
+.hf-sub-item.is-on { opacity: 1; visibility: visible; transform: none; filter: none; transition: opacity var(--t-scene) var(--e-enter) 380ms, transform var(--t-scene) var(--e-enter) 380ms, filter var(--t-scene) var(--e-enter) 380ms, visibility 0s; }
+.hf-sub-item .label { display: block; margin-bottom: 10px; }
+.hf-sub-item p { font-size: clamp(17px, 1.5vw, 23px); line-height: 1.35; letter-spacing: -.01em; color: var(--fgf); text-wrap: balance; }
+.hf-sub-item a { display: inline-block; margin-top: 12px; font-size: 14px; font-weight: 500; color: var(--fgf); border-bottom: 1px solid var(--linef); pointer-events: auto; }
+.hf-sub-item a:hover { border-bottom-color: var(--fgf); }
+.hf-tags { inset: 0; pointer-events: none; }
+.hf-tag { position: absolute; left: 0; top: 0; opacity: 0; font: 500 10.5px/1 var(--f-sans); letter-spacing: .08em; text-transform: uppercase; color: var(--fgf2); white-space: nowrap; transition: opacity var(--t-base) var(--e-enter), color var(--t-micro) linear; will-change: transform; }
+.hf-tag.is-hover { color: var(--fgf); }
+.hf-hint { right: var(--m); bottom: calc(100px + 6vh); display: flex; align-items: center; gap: 12px; opacity: calc(1 - var(--out, 0) * 3); pointer-events: none; }
+.hf-hint i { width: 1px; height: 46px; background: linear-gradient(var(--fgf), transparent); animation: hf-drip 1.6s var(--e-move) infinite; transform-origin: top; }
+@keyframes hf-drip { 0% { transform: scaleY(0); } 50% { transform: scaleY(1); } 100% { transform: scaleY(1); opacity: 0; } }
 
-.about-triad-grid { display: grid; grid-template-columns: 1.15fr 0.9fr 1.05fr; gap: 3rem; align-items: start; }
-.about-col { display: flex; flex-direction: column; }
-.about-sublabel { font-size: 9px; font-weight: 700; letter-spacing: .4em; text-transform: uppercase; color: var(--fg3); margin-bottom: 1.25rem; display: block; border-bottom: 1px solid var(--border); padding-bottom: 6px; }
+/* barra inferior: capítulos + temperamento + som + pular */
+.hf-bar { left: var(--m); right: var(--m); bottom: 22px; display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+.hf-rail { display: grid; grid-template-columns: repeat(4, minmax(84px, 128px)); gap: 6px; }
+.hf-ch { position: relative; text-align: left; padding-top: 12px; color: var(--fgf3); }
+.hf-ch::before, .hf-ch i { content: ""; position: absolute; left: 0; top: 0; height: 2px; }
+.hf-ch::before { right: 0; background: var(--linef); }
+.hf-ch i { width: calc(var(--p, 0) * 100%); background: var(--fgf); }
+.hf-ch .n { display: block; font-size: 11px; letter-spacing: .1em; }
+.hf-ch .t { display: block; font-size: 14px; font-weight: 500; transition: color var(--t-base) var(--e-enter); }
+.hf-ch:hover, .hf-ch[aria-current="step"] { color: var(--fgf); }
+.hf-ctrl { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+.hf-ctrl .label { margin-right: 4px; }
+.hf-temps { display: flex; gap: 6px; }
+.hf-chip { height: 34px; padding: 0 12px; font-size: 13px; font-weight: 500; border: 1px solid var(--linef); color: var(--fgf2); backdrop-filter: blur(6px); transition: background-color var(--t-base) var(--e-enter), color var(--t-base) var(--e-enter), border-color var(--t-base) var(--e-enter); }
+.hf-chip:hover { border-color: var(--fgf); color: var(--fgf); }
+.hf-chip[aria-checked="true"], .hf-chip[aria-pressed="true"] { background: var(--fgf); color: var(--bg); border-color: var(--fgf); }
+.hf-sep { width: 1px; height: 20px; background: var(--linef); margin: 0 6px; }
+.hf-skip { height: 34px; padding: 0 10px; font-size: 13px; font-weight: 500; color: var(--fgf2); display: inline-flex; align-items: center; gap: 8px; }
+.hf-skip:hover { color: var(--fgf); }
+.hf-live { position: absolute; }
 
-.about-text-lead { font-size: 15px; line-height: 1.75; color: var(--fg); font-weight: 500; margin-bottom: 1.5rem; letter-spacing: -0.01em; }
-.about-text-body { font-size: 13px; line-height: 1.85; color: var(--fg2); font-weight: 400; margin-bottom: 2rem; }
+/* sem WebGL2 / GPU por software: hero estático, sem rolagem longa */
+.no-film .hf { height: auto; }
+.no-film .hf-stage { position: relative; height: auto; min-height: 100svh; display: grid; align-items: end; padding: calc(var(--nav-h) + 40px) var(--m) 56px; background: radial-gradient(80% 60% at 72% 38%, #211d19, #0b0b0b 70%); }
+html[data-theme="light"].no-film .hf-stage { background: radial-gradient(80% 60% at 72% 38%, #ece9e3, #d9d5ce 70%); }
+.no-film .hf-title { position: relative; inset: auto; opacity: 1; transform: none; filter: none; bottom: auto; }
+.no-film .hf-hud, .no-film .hf-sub, .no-film .hf-hint, .no-film .hf-bar, .no-film .hf-tags, .no-film .hf-vig, .no-film .hf-grain, .no-film .hf-veil, .no-film canvas { display: none; }
+/* movimento reduzido: o filme segue a rolagem e o mouse; sai só o que é automático */
+.reduced-motion .hf-grain, .reduced-motion .hf-hint i { animation: none; }
 
-.about-location-pill { display: inline-flex; align-items: center; gap: 10px; border: 1px solid var(--border); padding: 8px 14px; font-size: 9px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--fg2); background: rgba(240,237,232,0.02); margin-top: auto; }
+.sys-toggle { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 500; color: var(--fg2); padding: 8px 0; }
+.sys-toggle::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--signal); }
+.sys-toggle:hover, .sys-toggle[aria-pressed="true"] { color: var(--fg); }
 
-/* ── DISCREET B&W AVATAR CARD & NATURAL CV ACCESS ── */
-.portrait-card { border: 1px solid var(--border); background: rgba(240,237,232,0.015); transition: border-color .3s; }
-.portrait-card:hover { border-color: var(--fg); }
-.portrait-img-frame { position: relative; width: 100%; aspect-ratio: 1/1; overflow: hidden; background: #000; }
-.portrait-img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.15); transition: transform .6s cubic-bezier(0.2, 0.8, 0.2, 1), filter .6s ease; display: block; }
-.portrait-card:hover .portrait-img { transform: scale(1.03); filter: grayscale(1) contrast(1.25); }
+/* ═══ SECTIONS ═══ */
+.section { padding: clamp(88px, 14vh, 160px) var(--m) 0; }
+.sec-head { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); align-items: end; padding-bottom: clamp(32px, 5vh, 56px); border-bottom: 1px solid var(--line); margin-bottom: clamp(32px, 5vh, 56px); }
+.sec-head .label { grid-column: 1 / 4; padding-bottom: .6em; }
+.sec-title { grid-column: 4 / 11; font-size: clamp(2rem, 4.2vw, 4rem); font-weight: 400; letter-spacing: -.045em; line-height: 1; }
+.sec-head .link-arrow { grid-column: 11 / -1; justify-self: end; margin-bottom: .5em; }
 
-.portrait-caption { padding: 1.5rem; display: flex; flex-direction: column; gap: .5rem; }
-.portrait-name { font-size: 14px; font-weight: 900; letter-spacing: .15em; text-transform: uppercase; color: var(--fg); }
-.portrait-role { font-size: 9px; font-weight: 700; letter-spacing: .25em; text-transform: uppercase; color: var(--fg3); }
-.portrait-bio { font-size: 11px; line-height: 1.6; color: var(--fg2); margin: .4rem 0 .4rem; }
+/* grade de trabalhos — cada peça no formato real */
+.work-grid { display: grid; gap: clamp(28px, 4vh, 44px) var(--gap); }
+.work-row { display: grid; gap: clamp(28px, 4vh, 44px) var(--gap); }
+.work-row.r169 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.work-row.r916 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.work-card { display: flex; flex-direction: column; gap: 14px; outline-offset: 6px; }
+.work-media { position: relative; overflow: hidden; background: #050505; }
+.r169 .work-media { aspect-ratio: 16 / 9; }
+.r916 .work-media { aspect-ratio: 9 / 16; }
+.work-media video { width: 100%; height: 100%; object-fit: cover; transition: transform var(--t-scene) var(--e-enter); }
+.work-card:hover .work-media video { transform: scale(1.025); }
+.work-scrub { position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: rgba(255, 255, 255, .16); opacity: 0; transition: opacity var(--t-micro) linear; }
+.work-scrub i { position: absolute; inset: 0; background: #fff; transform-origin: 0 50%; transform: scaleX(0); }
+.work-card.is-skim .work-scrub { opacity: 1; }
+.work-info { display: grid; grid-template-columns: 1fr auto; gap: 2px 16px; align-items: baseline; }
+.work-client { font-size: 17px; font-weight: 500; letter-spacing: -.02em; }
+.work-what { grid-column: 1; font-size: 14px; color: var(--fg3); }
+.work-fmt { grid-column: 2; grid-row: 1; font-size: 12px; color: var(--fg3); font-variant-numeric: tabular-nums; border: 1px solid var(--line); padding: 1px 6px; }
+.work-more { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; padding: clamp(32px, 5vh, 48px) 0 0; margin-top: clamp(32px, 5vh, 48px); border-top: 1px solid var(--line); color: var(--fg2); }
 
-/* Ultra-discreet SPECS button */
-.about-cv-access { 
-  display: inline-flex; 
-  align-items: center; 
-  gap: 5px; 
-  margin-top: 0.5rem; 
-  padding: 3px 8px; 
-  border: 1px solid rgba(255, 255, 255, 0.14); 
-  background: transparent; 
-  font-size: 8px; 
-  font-weight: 700; 
-  letter-spacing: .22em; 
-  text-transform: uppercase; 
-  color: var(--fg3); 
-  text-decoration: none; 
-  white-space: nowrap; 
-  transition: all .2s ease; 
-  border-radius: 2px;
-  align-self: flex-start;
-}
-.about-cv-access:hover { 
-  background: var(--fg); 
-  color: var(--bg); 
-  border-color: var(--fg); 
-}
-.about-cv-access .cv-arrow { 
-  font-size: 9px; 
-  transition: transform .2s ease; 
-}
-.about-cv-access:hover .cv-arrow { 
-  transform: translate(2px, -2px); 
-}
+/* serviços */
+.services { list-style: none; border-top: 1px solid var(--line); counter-reset: svc; }
+.service { position: relative; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); row-gap: 12px; padding: clamp(24px, 4vh, 36px) 0; border-bottom: 1px solid var(--line); }
+.service::before { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 1px; background: var(--fg); transform: scaleX(0); transform-origin: left; transition: transform var(--t-scene) var(--e-enter); }
+.service:hover::before { transform: scaleX(1); }
+.svc-idx { grid-column: 1 / 2; font-size: 13px; color: var(--fg3); padding-top: .55em; font-variant-numeric: tabular-nums; }
+.svc-title { grid-column: 2 / 6; font-size: clamp(1.5rem, 2.3vw, 2.2rem); font-weight: 400; letter-spacing: -.035em; line-height: 1.1; }
+.svc-desc { grid-column: 6 / 10; color: var(--fg2); max-width: 42ch; padding-top: .3em; }
+.svc-list { grid-column: 10 / -1; list-style: none; font-size: 14px; color: var(--fg3); padding-top: .4em; }
+.svc-list li { padding: 2px 0; }
+/* PROCESSO — instrumento fixo + passos */
+.pr-config { display: grid; grid-template-columns: auto auto 1fr; gap: 20px 40px; align-items: end; padding-bottom: clamp(28px, 5vh, 48px); }
+.pr-q { display: flex; flex-direction: column; gap: 12px; }
+.pr-opts { display: flex; flex-wrap: wrap; gap: 6px; }
+.pr-opt { height: 38px; padding: 0 14px; font-size: 14px; font-weight: 500; color: var(--fg2); border: 1px solid var(--line2); transition: color var(--t-micro) linear, background-color var(--t-base) var(--e-move), border-color var(--t-base) var(--e-move); }
+.pr-opt:hover { color: var(--fg); border-color: var(--fg3); }
+.pr-opt[aria-checked="true"] { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+.pr-entry { font-size: clamp(16px, 1.3vw, 19px); line-height: 1.45; color: var(--fg); max-width: 46ch; justify-self: end; min-height: 3em; }
+.pr-entry.swap { animation: rh-swap var(--t-scene) var(--e-enter) both; }
+@keyframes rh-swap { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.reduced-motion .pr-entry.swap { animation: none; }
+.pr { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); border-top: 1px solid var(--line); }
+.pr-stage { grid-column: 6 / -1; grid-row: 1; position: sticky; top: calc(var(--nav-h, 64px) + 16px); height: min(74vh, 680px); align-self: start; margin-top: clamp(24px, 4vh, 40px); border: 1px solid var(--line); background: var(--frame); }
+.pr-stage canvas { position: absolute; inset: 0 0 44px; width: 100%; height: calc(100% - 44px); }
+.pr-hud { position: absolute; left: 0; right: 0; bottom: 0; height: 44px; display: flex; align-items: center; gap: 14px; padding: 0 16px; border-top: 1px solid var(--line); font-size: 13px; background: var(--frame); z-index: 2; }
+.pr-hud-n { color: var(--signal); font-size: 12px; letter-spacing: .08em; }
+.pr-hud-t { color: var(--fg); font-weight: 500; flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pr-tl { display: flex; gap: 4px; }
+.pr-clip { position: relative; width: clamp(34px, 5vw, 56px); height: 22px; display: grid; align-items: center; }
+.pr-clip::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 2px; margin-top: -1px; background: var(--line2); transition: background-color var(--t-base) var(--e-move); }
+.pr-clip:hover::before { background: var(--fg3); }
+.pr-clip i { position: absolute; left: 0; right: 0; top: 50%; height: 2px; margin-top: -1px; background: var(--fg); transform-origin: 0 50%; transform: scaleX(0); }
+.pr-clip:focus-visible { outline: 2px solid var(--signal); outline-offset: 2px; }
+.pr-labels { position: absolute; inset: 0 0 44px; overflow: hidden; pointer-events: none; z-index: 1; }
+.pf-label { position: absolute; left: 0; top: 0; opacity: 0; white-space: nowrap; font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--fg2); will-change: transform, opacity; }
+.pf-label[data-align="center"] { translate: -50% -100%; }
+.pf-label[data-align="right"] { translate: -100% -50%; }
+.pf-label[data-align="left"] { translate: 0 -50%; }
+.pr-stage canvas { touch-action: pan-y; }
+.no-film .pr-stage, .pr.pr-static .pr-stage { display: none; }
+.no-film .pr-steps, .pr.pr-static .pr-steps { grid-column: 1 / -1; }
+.no-film .pr-step, .pr.pr-static .pr-step { min-height: 0; }
+.no-film .pr-step, .pr.pr-static .pr-step { color: var(--fg); }
+.pr-steps { grid-column: 1 / 6; grid-row: 1; list-style: none; padding-right: clamp(0px, 2vw, 32px); }
+.pr-step { min-height: 78vh; display: flex; flex-direction: column; justify-content: center; gap: 16px; padding: 48px 0; color: var(--fg3); transition: color var(--t-base) var(--e-move); }
+.pr-step + .pr-step { border-top: 1px solid var(--line); }
+.pr-n { font-size: 13px; letter-spacing: .08em; }
+.pr-step h3 { font-size: clamp(1.8rem, 3.2vw, 3rem); font-weight: 400; letter-spacing: -.04em; line-height: 1.02; }
+.pr-step > p { font-size: 16px; line-height: 1.55; max-width: 44ch; }
+.pr-out { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; }
+.pr-out li { font-size: 12px; padding: 4px 10px; border: 1px solid var(--line); }
+.pr-live { display: flex; flex-direction: column; gap: 8px; font-size: 14px; max-width: 44ch; }
+.pr-step.is-active { color: var(--fg); }
+.pr-step.is-active > p { color: var(--fg2); }
+.pr-step.is-active .pr-n { color: var(--signal); }
+.pr-step.is-active .pr-out li { border-color: var(--line2); }
+[data-theme="light"] .pr-hud-n, [data-theme="light"] .pr-step.is-active .pr-n { color: #b82e17; }
+.pr-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; padding-top: 32px; border-top: 1px solid var(--line); }
+.pr-foot .svc-note { margin-top: 0; }
+.svc-note { margin-top: 28px; color: var(--fg3); font-size: 14px; max-width: 70ch; }
 
-/* ── CAPABILITIES MATRIX ── */
-.capabilities-matrix { display: flex; flex-direction: column; border: 1px solid var(--border); margin-bottom: 2rem; }
-.cap-item { display: flex; gap: 14px; padding: 1.1rem 1.25rem; border-bottom: 1px solid var(--border); transition: background .2s; }
-.cap-item:last-child { border-bottom: none; }
-.cap-item:hover { background: rgba(240,237,232,0.03); }
-.cap-idx { font-size: 9px; font-weight: 900; letter-spacing: .2em; color: var(--fg3); padding-top: 2px; }
-.cap-title { font-size: 11px; font-weight: 800; letter-spacing: .15em; text-transform: uppercase; color: var(--fg); margin-bottom: 2px; }
-.cap-desc { font-size: 10px; color: var(--fg3); line-height: 1.5; }
+/* estúdio */
+.studio { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); row-gap: 40px; }
+.portrait { grid-column: 1 / 5; position: relative; overflow: hidden; background: #000; aspect-ratio: 4 / 5; align-self: start; }
+.portrait img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.08); transition: transform 1.6s var(--e-enter); }
+.portrait:hover img { transform: scale(1.03); }
+.portrait figcaption { position: absolute; left: 0; bottom: 0; right: 0; padding: 14px 16px; display: flex; justify-content: space-between; gap: 12px; font-size: 13px; color: #f0ede8; background: linear-gradient(transparent, rgba(0, 0, 0, .6)); }
+.studio-copy { grid-column: 6 / -1; display: flex; flex-direction: column; gap: 26px; }
+.studio-title { font-size: clamp(2rem, 3.6vw, 3.6rem); font-weight: 400; letter-spacing: -.045em; line-height: 1.02; max-width: 18ch; }
+.studio-copy p { color: var(--fg2); max-width: 58ch; font-size: 17px; }
+.facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); margin-top: 8px; }
+.fact { padding: 18px 0 16px; }
+.fact + .fact { padding-left: var(--gap); border-left: 1px solid var(--line); }
+.fact-num { font-size: clamp(2.2rem, 4vw, 3.6rem); letter-spacing: -.05em; line-height: 1; font-variant-numeric: tabular-nums; }
+.fact-num sup { font-size: .45em; vertical-align: top; position: relative; top: .25em; color: var(--fg3); margin-left: 2px; }
+.fact-label { font-size: 13px; color: var(--fg3); margin-top: 8px; }
+.studio-links { display: flex; flex-wrap: wrap; gap: 14px 32px; align-items: center; }
+.studio-aside { font-size: 14px; color: var(--fg3); }
+.studio-aside a { color: var(--fg2); border-bottom: 1px solid var(--line2); transition: color var(--t-micro) linear, border-color var(--t-micro) linear; }
+.studio-aside a:hover { color: var(--fg); border-color: var(--fg); }
 
-/* ── ARCHITECTURAL IMPACT GRID (REPLACING GENERIC 4 CELLS) ── */
-.about-impact-grid { 
-  display: grid; 
-  grid-template-columns: repeat(4, 1fr); 
-  border: 1px solid var(--border); 
-  background: rgba(240,237,232,0.015); 
-}
-.impact-cell { 
-  padding: 1.25rem 1rem; 
-  border-right: 1px solid var(--border); 
-  display: flex; 
-  flex-direction: column; 
-  justify-content: space-between; 
-  gap: 6px; 
-  transition: background .2s ease; 
-}
-.impact-cell:last-child { border-right: none; }
-.impact-cell:hover { background: rgba(240,237,232,0.04); }
-.impact-num { 
-  font-size: 1.85rem; 
-  font-weight: 900; 
-  letter-spacing: -.04em; 
-  line-height: 1; 
-  color: var(--fg); 
-  display: flex; 
-  align-items: flex-start; 
-}
-.impact-plus { font-size: 1rem; font-weight: 700; color: var(--fg3); margin-left: 2px; }
-.impact-label { font-size: 8px; font-weight: 700; letter-spacing: .25em; text-transform: uppercase; color: var(--fg3); line-height: 1.3; }
+.brands { margin-top: clamp(72px, 12vh, 128px); }
+.brands .label { display: block; margin-bottom: 20px; }
+.roster { list-style: none; display: flex; flex-wrap: wrap; gap: 0 .1em; font-size: clamp(1.6rem, 3.4vw, 3.2rem); letter-spacing: -.04em; line-height: 1.18; }
+.roster li { color: var(--fg2); }
+.roster li:not(:last-child)::after { content: "/"; color: var(--fg3); opacity: .55; margin: 0 .28em 0 .32em; font-weight: 400; }
+.roster a { color: var(--fg); transition: color var(--t-base) var(--e-enter); }
+.roster a sup { font-size: .36em; letter-spacing: 0; margin-left: .15em; color: var(--fg3); vertical-align: top; position: relative; top: .5em; }
+@media (hover: hover) { .roster:has(a:hover) a:not(:hover) { color: var(--fg3); } }
+.roster-note { margin-top: 18px; font-size: 13px; color: var(--fg3); }
+.roster-peek { position: fixed; left: 0; top: 0; z-index: 800; width: 240px; aspect-ratio: 16 / 9; pointer-events: none; overflow: hidden; background: #000; clip-path: inset(0 0 100% 0); transition: clip-path var(--t-base) var(--e-enter); }
+.roster-peek.is-on { clip-path: inset(0 0 0 0); }
+.roster-peek img { width: 100%; height: 100%; object-fit: cover; }
 
-.about-brands-block { border-top: 1px solid var(--border); padding-top: 2rem; }
-.about-brands-header { margin-bottom: 1rem; }
-.about-brands { display: flex; flex-wrap: wrap; gap: .5rem; }
-.brand-tag { font-size: 9px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; border: 1px solid var(--border); padding: 6px 12px; color: var(--fg2); transition: all .2s; }
-.brand-tag:hover { border-color: var(--fg); color: var(--fg); }
+/* contato */
+.contact { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); row-gap: 48px; padding-bottom: clamp(72px, 12vh, 140px); }
+.contact-main { grid-column: 1 / 8; display: flex; flex-direction: column; gap: 28px; }
+.contact-title { font-size: clamp(3.4rem, 10vw, 10.5rem); font-weight: 400; letter-spacing: -.06em; line-height: .88; margin-left: -.05em; }
+.contact-main p { color: var(--fg2); max-width: 44ch; font-size: 18px; }
+.contact-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.contact-links { display: flex; flex-wrap: wrap; gap: 10px 26px; font-size: 15px; color: var(--fg2); }
+.contact-links a { transition: color var(--t-micro) linear; }
+.contact-links a:hover { color: var(--fg); }
+.contact-side { grid-column: 9 / -1; display: flex; flex-direction: column; gap: 20px; align-self: end; }
+.clock { border-top: 1px solid var(--line); padding-top: 16px; }
+.clock-time { font-size: clamp(2.4rem, 4vw, 3.6rem); letter-spacing: -.04em; line-height: 1; font-variant-numeric: tabular-nums; margin: 10px 0 12px; }
+.studio-status { display: flex; align-items: center; gap: 10px; font-size: 14px; color: var(--fg2); }
+.studio-status::before { content: ""; width: 8px; height: 8px; border-radius: 50%; border: 1px solid var(--fg3); flex: none; }
+.studio-status.is-open::before { background: var(--fg); border-color: var(--fg); animation: breathe 2.4s var(--e-move) infinite; }
+@keyframes breathe { 50% { opacity: .35; } }
 
-/* ── PORTFOLIO SECTION & DENSE FLUID MOSAIC ── */
-#portfolio-link { padding: 5rem 0 6rem 0; }
-.port-inner { 
-    display: flex; 
-    flex-direction: column; 
-    gap: 8px; 
-    width: 100%; 
-}
+/* mapa (mantido) */
+.contact-map-card { display: block; position: relative; border: 1px solid var(--line); background: #07070a; overflow: hidden; transition: border-color var(--t-base) var(--e-enter); }
+.contact-map-card:hover { border-color: var(--fg); }
+.map-visual-frame { position: relative; width: 100%; aspect-ratio: 460 / 210; overflow: hidden; background: #050508; }
+.map-svg-art { width: 100%; height: 100%; }
+.studio-zone-pulse { transform-origin: 226px 118px; animation: zone 4.8s var(--e-move) infinite; }
+@keyframes zone { 0%, 100% { transform: scale(1); opacity: .55; } 50% { transform: scale(1.06); opacity: .95; } }
+.map-hover-curtain { position: absolute; inset: 0; background: rgba(5, 5, 8, .9); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 20px; text-align: center; color: #f0ede8; clip-path: inset(100% 0 0 0); transition: clip-path var(--t-base) var(--e-enter); }
+.contact-map-card:hover .map-hover-curtain, .contact-map-card:focus-visible .map-hover-curtain { clip-path: inset(0 0 0 0); }
+.map-hover-title { font-size: 17px; font-weight: 500; }
+.map-hover-sub { font-size: 13px; color: rgba(240, 237, 232, .7); }
+.map-caption { display: flex; justify-content: space-between; gap: 12px; padding: 10px 12px; font-size: 12px; color: rgba(240, 237, 232, .62); border-top: 1px solid rgba(240, 237, 232, .1); }
 
-.port-mosaic-row {
-    display: flex;
-    gap: 8px;
-    width: 100%;
-}
+/* footer */
+.footer { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px 28px; padding: 22px var(--m) calc(22px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); font-size: 13px; color: var(--fg3); }
+.footer nav { display: flex; flex-wrap: wrap; gap: 8px 22px; align-items: center; }
+.footer a, .footer button { color: var(--fg3); font-size: 13px; transition: color var(--t-micro) linear; }
+.footer a:hover, .footer button:hover { color: var(--fg); }
 
-/* Solo Rows (Monumental / Panorama) */
-.port-row-solo {
-    width: 100%;
-}
-.port-row-solo .port-card {
-    width: 100%;
-    height: clamp(380px, 44vw, 560px);
-}
-.port-row-solo .port-card.port-card-suzano {
-    height: clamp(240px, 26vw, 340px);
-}
+/* ═══ PLAYER (in-place) ═══ */
+.player { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: var(--bg); color: var(--fg); }
+.player::backdrop { background: transparent; }
+.player-shell { height: 100%; display: grid; grid-template-rows: auto 1fr auto; gap: 16px; padding: 16px var(--m) calc(20px + env(safe-area-inset-bottom)); }
+.player-top, .player-bottom { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+.player-count { font-size: 13px; color: var(--fg3); font-variant-numeric: tabular-nums; }
+.player-btn { height: 40px; padding: 0 14px; border: 1px solid var(--line2); font-size: 14px; font-weight: 500; display: inline-flex; align-items: center; gap: 8px; transition: background-size var(--t-base) var(--e-enter), color var(--t-base) var(--e-enter); background: linear-gradient(var(--fg), var(--fg)) no-repeat 0 0 / 0% 100%; }
+.player-btn:hover { background-size: 100% 100%; color: var(--bg); }
+.player-stage { min-height: 0; display: grid; place-items: center; }
+.player-video { width: 100%; height: 100%; max-height: 100%; object-fit: contain; background: transparent; }
+.player-title { font-size: clamp(1.3rem, 2.2vw, 2rem); font-weight: 400; letter-spacing: -.03em; line-height: 1.1; }
+.player-meta { color: var(--fg3); font-size: 14px; margin-top: 4px; }
+.player-nav { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+.player-case { margin-left: 12px; }
+html.player-open { overflow: hidden; }
 
-/* Duo Mosaic (UniBrasil Unified + Colcci) */
-.port-row-duo {
-    height: clamp(380px, 42vw, 480px);
-}
-.port-row-duo .port-card {
-    flex: 1;
-    min-width: 0;
-    height: 100%;
-    transition: flex 0.65s cubic-bezier(0.16, 1, 0.3, 1), 
-                border-color .3s,
-                box-shadow .4s;
-}
-@media (hover: hover) and (min-width: 860px) {
-    .port-row-duo:hover .port-card {
-        flex: 0.8;
-    }
-    .port-row-duo .port-card:hover {
-        flex: 2.2;
-        z-index: 2;
-        border-color: var(--fg);
-        box-shadow: 0 10px 40px rgba(0,0,0,0.85);
-    }
-}
+/* ═══ VIEW TRANSITIONS (entre páginas e no player) ═══ */
+@view-transition { navigation: auto; }
+::view-transition-group(*) { animation-duration: var(--t-base); animation-timing-function: var(--e-move); }
+::view-transition-old(root) { animation: var(--t-base) var(--e-exit) both vt-out; }
+::view-transition-new(root) { animation: var(--t-scene) var(--e-enter) both vt-in; }
+html.vt-local::view-transition-old(root), html.vt-local::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+html.vt-local::view-transition-group(work-media) { animation-duration: var(--t-scene); }
+@keyframes vt-out { to { opacity: 0; } }
+@keyframes vt-in { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0 0 0 0); } }
 
-/* Trio Mosaic (BMW + Funky Room + Isla & Playa) */
-.port-row-trio {
-    height: clamp(340px, 36vw, 420px);
-}
-.port-row-trio .port-card {
-    flex: 1;
-    min-width: 0;
-    height: 100%;
-    transition: flex 0.65s cubic-bezier(0.16, 1, 0.3, 1), 
-                border-color .3s,
-                box-shadow .4s;
-}
-@media (hover: hover) and (min-width: 860px) {
-    .port-row-trio:hover .port-card {
-        flex: 0.7;
-    }
-    .port-row-trio .port-card:hover {
-        flex: 2.4;
-        z-index: 2;
-        border-color: var(--fg);
-        box-shadow: 0 10px 40px rgba(0,0,0,0.85);
-    }
-}
+/* ═══ CURSOR ═══ */
+.cursor-dot, .cursor-label { position: fixed; left: 0; top: 0; z-index: 3000; pointer-events: none; opacity: 0; transition: opacity var(--t-base) linear; }
+html.cursor-visible .cursor-dot { opacity: 1; }
+.cursor-dot { width: 10px; height: 10px; margin: -5px 0 0 -5px; mix-blend-mode: difference; }
+.cursor-dot::before { content: ""; position: absolute; inset: 0; border-radius: 50%; background: #fff; transition: transform var(--t-base) var(--e-enter); }
+.cursor-dot.is-link::before { transform: scale(2.6); }
+.cursor-dot.is-down::before { transform: scale(.6); }
+.cursor-label { padding: 6px 10px; background: var(--fg); color: var(--bg); font-size: 12px; font-weight: 500; letter-spacing: .02em; white-space: pre; font-variant-numeric: tabular-nums; }
+.cursor-label.is-on { opacity: 1; }
+html.cursor-visible:not(.cursor-native) .cursor-label.is-on { opacity: 1; }
+html.has-cursor body, html.has-cursor body *:not(input):not(textarea):not(select):not(.stage-handle):not(video) { cursor: none; }
+html.cursor-native .cursor-dot, html.cursor-native .cursor-label { opacity: 0 !important; }
+html.player-open .cursor-dot, html.player-open .cursor-label { opacity: 0 !important; }
+html.has-cursor.player-open .player, html.has-cursor.player-open .player * { cursor: auto; }
+html.has-cursor.player-open .player button, html.has-cursor.player-open .player a { cursor: pointer; }
 
-.port-card { 
-    position: relative; 
-    overflow: hidden; 
-    border: 1px solid var(--border); 
-    cursor: pointer; 
-    text-decoration: none; 
-    display: flex; 
-    flex-direction: column; 
-    justify-content: flex-end; 
-    background: #000; 
-    clip-path: inset(0 0 0 0);
-    opacity: 1;
-    transform: translateY(0);
-}
-.port-card.port-init:not(.revealed) {
-    clip-path: inset(0 0 100% 0);
-    opacity: 0;
-    transform: translateY(24px);
-}
-.port-card.revealed {
-    clip-path: inset(0 0 0 0);
-    opacity: 1;
-    transform: translateY(0);
-    transition: clip-path 1.2s cubic-bezier(0.16, 1, 0.3, 1), 
-                opacity 0.8s ease, 
-                transform 1.2s cubic-bezier(0.16, 1, 0.3, 1), 
-                flex 0.65s cubic-bezier(0.16, 1, 0.3, 1),
-                border-color .3s;
-}
-.port-card:hover {
-    border-color: var(--fg);
-}
+/* ═══ SISTEMA (overlay "Ver o sistema") ═══ */
+.sys-layer { position: fixed; inset: 0; z-index: 900; pointer-events: none; }
+.sys-box { position: absolute; left: 0; top: 0; outline: 1px dashed var(--signal); outline-offset: -1px; }
+.sys-box span { position: absolute; left: -1px; top: -19px; padding: 2px 6px; font: 500 10px/14px var(--f-sans); letter-spacing: .04em; background: var(--signal); color: #fff; white-space: nowrap; }
+.sys-panel { position: fixed; left: var(--m); bottom: var(--m); z-index: 950; width: min(340px, calc(100vw - 2 * var(--m))); max-height: calc(100svh - 120px); overflow: auto; background: var(--bg); border: 1px solid var(--line2); padding: 16px; font-size: 13px; animation: sys-in var(--t-base) var(--e-enter) both; }
+@keyframes sys-in { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0); } }
+.sys-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; font-weight: 500; }
+.sys-head::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--signal); flex: none; }
+.sys-head span { flex: 1; }
+.sys-close { font-size: 20px; line-height: 1; width: 28px; height: 28px; color: var(--fg2); }
+.sys-intro { color: var(--fg2); margin: 10px 0 14px; line-height: 1.45; }
+.sys-section { border-top: 1px solid var(--line); padding: 10px 0; display: grid; gap: 10px; }
+.sys-curve { display: grid; grid-template-columns: 56px 1fr; gap: 12px; align-items: center; }
+.sys-curve svg { width: 56px; height: 56px; overflow: visible; }
+.sys-grid { fill: none; stroke: var(--line2); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.sys-line { fill: none; stroke: var(--signal); stroke-width: 2; vector-effect: non-scaling-stroke; }
+.sys-curve-meta { display: grid; gap: 4px; min-width: 0; }
+.sys-curve-meta code, .sys-dur code { font: 11px/1.3 ui-monospace, 'SF Mono', Menlo, monospace; color: var(--fg3); }
+.sys-track { position: relative; height: 1px; background: var(--line2); margin-top: 6px; }
+.sys-track i { position: absolute; top: -3px; left: 0; width: 7px; height: 7px; border-radius: 50%; background: var(--fg); animation: sys-run 1.44s infinite alternate both; }
+@keyframes sys-run { from { left: 0; } to { left: calc(100% - 7px); } }
+.sys-dur { display: grid; grid-template-columns: 52px 1fr 52px; gap: 10px; align-items: center; }
+.sys-dur-bar { height: 2px; background: var(--fg); width: calc(var(--w) * 100%); }
+.sys-dur code { text-align: right; }
+.sys-foot { border-top: 1px solid var(--line); padding-top: 10px; color: var(--fg3); font-size: 12px; }
 
-@media (max-width: 860px) {
-    .port-mosaic-row {
-        flex-direction: column;
-        height: auto !important;
-    }
-    .port-row-duo .port-card,
-    .port-row-trio .port-card {
-        height: 280px;
-        width: 100%;
-    }
-    .port-row-solo .port-card {
-        height: 260px;
-    }
-}
 
-.port-card video, .port-card img { 
-    position: absolute; 
-    inset: 0; 
-    width: 100%; 
-    height: 100%; 
-    object-fit: cover; 
-    filter: grayscale(0.5) contrast(1.05); 
-    transition: transform .7s cubic-bezier(0.16, 1, 0.3, 1), filter .6s ease; 
-}
-.port-card:hover video, .port-card:hover img { 
-    transform: scale(1.03); 
-    filter: grayscale(0) contrast(1.1); 
-}
-.port-video-hq {
-    z-index: 1;
-}
-.port-video-lq {
-    z-index: 0;
-}
-.port-quality-chip {
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
-    font-size: 8px;
-    font-weight: 700;
-    letter-spacing: .15em;
-    text-transform: uppercase;
-    padding: 2px 6px;
-    border-radius: 2px;
-    background: rgba(255, 255, 255, 0.08);
-    border: 1px solid rgba(255, 255, 255, 0.14);
-    color: var(--fg2);
-    opacity: 0;
-    transition: opacity 0.4s ease;
-    margin-left: auto;
-}
-.port-card[data-quality-state="hq"] .port-quality-chip {
-    opacity: 0.85;
-}
 
-/* Vector Trim-Path Stroke (Subtle framing) */
-.port-trimpath-svg {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    pointer-events: none;
-    z-index: 5;
-    opacity: 0;
-    transition: opacity .4s ease;
-}
-.port-trimpath-svg rect {
-    stroke: var(--fg);
-    stroke-width: 1px;
-    stroke-dasharray: 800;
-    stroke-dashoffset: 800;
-    transition: stroke-dashoffset 0.8s cubic-bezier(0.16, 1, 0.3, 1);
-}
-.port-card:hover .port-trimpath-svg {
-    opacity: 0.35;
-}
-.port-card:hover .port-trimpath-svg rect {
-    stroke-dashoffset: var(--trim-offset, 0);
+
+/* ═══ CINÉTICA — palavras em máscara, letras, odômetro ═══ */
+.w { display: inline-block; vertical-align: top; clip-path: inset(-.32em -.3em -.22em -.3em); }
+.wi, .ch { display: inline-block; }
+.ch { transform-origin: 50% 80%; }
+html.js [data-split].is-split[data-reveal] { clip-path: none; transform: none; transition: none; }
+html.js [data-split].is-split .wi { transform: translateY(130%) rotate(7deg); transform-origin: 0 100%; transition: transform var(--t-scene) var(--e-enter); transition-delay: calc((var(--i, 0) * 3 + var(--wi, 0)) * var(--stagger)); }
+html.js [data-split].is-split.is-in .wi { transform: none; }
+html.js .hero [data-split].is-split .wi { transition-duration: calc(var(--t-scene) * 1.25); transition-delay: calc(60ms + (var(--i, 0) * 3 + var(--wi, 0)) * var(--stagger) * 1.5); }
+.roll-vis { display: inline-flex; white-space: pre; }
+.rs { display: inline-grid; overflow: clip; padding: .1em 0; margin: -.1em 0; }
+.rs > .ri { grid-area: 1 / 1; transition: transform var(--t-base) var(--e-enter); }
+.rs > .ri.in { transform: translateY(110%); transition: none; }
+.rs > .ri.out { transform: translateY(-110%); }
+
+/* linhas que se desenham */
+html.js .sec-head[data-draw] { position: relative; border-bottom-color: transparent; }
+html.js .sec-head[data-draw]::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 1px; background: var(--line2); transform: scaleX(0); transform-origin: 0 50%; transition: transform calc(var(--t-scene) * 1.5) var(--e-enter) 120ms; }
+html.js .sec-head[data-draw].is-in::after { transform: none; }
+
+
+/* mídia dos trabalhos: desmascara com escala interna */
+html.js .work-card[data-reveal] .work-media video { transform: scale(1.18); transition: transform calc(var(--t-scene) * 1.6) var(--e-enter) calc(var(--i, 0) * var(--stagger) * 1.5); }
+html.js .work-card[data-reveal].is-in .work-media video { transform: none; }
+html.js .work-card.is-in:hover .work-media video { transform: scale(1.025); transition-duration: var(--t-scene); transition-delay: 0s; }
+
+/* serviços: coreografia no hover */
+.svc-idx, .svc-title, .svc-list li { transition: transform var(--t-base) var(--e-enter), color var(--t-base) var(--e-enter); }
+.svc-list li:nth-child(2) { --li: 1; } .svc-list li:nth-child(3) { --li: 2; } .svc-list li:nth-child(4) { --li: 3; }
+@media (hover: hover) {
+  .service:hover .svc-idx { color: var(--fg); transform: translateY(-2px); }
+  .service:hover .svc-title { transform: translateX(14px); }
+  .service:hover .svc-list li { color: var(--fg2); transform: translateX(8px); transition-delay: calc(var(--li, 0) * var(--stagger)); }
 }
 
-.port-card-overlay { 
-    position: absolute; 
-    inset: 0; 
-    background: linear-gradient(to top, rgba(10,10,10,0.95) 0%, rgba(10,10,10,0.45) 45%, transparent 75%); 
-    z-index: 2; 
-    display: flex; 
-    align-items: flex-end; 
-    padding: clamp(1rem, 2.5vw, 2rem); 
-    transition: background .3s; 
-    overflow: hidden;
+/* ═══ RESPONSIVO ═══ */
+@media (max-width: 1100px) {
+  .svc-title { grid-column: 2 / 7; }
+  .svc-desc { grid-column: 7 / -1; }
+  .svc-list { grid-column: 7 / -1; display: flex; flex-wrap: wrap; gap: 2px 16px; padding-top: 0; }
+  .work-row.r916 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
-html[data-theme="light"] .port-card-overlay {
-    background: linear-gradient(to top, rgba(245,244,240,0.96) 0%, rgba(245,244,240,0.5) 45%, transparent 75%);
+@media (max-width: 899px) {
+  :root { --nav-h: 58px; }
+  .nav { grid-template-columns: 1fr auto; }
+  .nav-links, .nav-cta, .nav-tools .lang, .nav-tools [data-theme-toggle] { display: none; }
+  .nav-burger { display: block; }
+  .sec-head .label, .sec-title, .sec-head .link-arrow { grid-column: 1 / -1; justify-self: start; }
+  .sec-title { margin: 10px 0 18px; }
+  .work-row.r169 { grid-template-columns: 1fr; }
+  .service { grid-template-columns: 40px 1fr; }
+  .svc-idx { grid-column: 1; }
+  .svc-title, .svc-desc, .svc-list { grid-column: 2; }
+  .portrait { grid-column: 1 / -1; max-width: 420px; }
+  .studio-copy { grid-column: 1 / -1; }
+  .contact-main, .contact-side { grid-column: 1 / -1; }
+  .player-case { margin-left: 0; }
+  .pr-config { grid-template-columns: 1fr; }
+  .pr-entry { justify-self: start; }
+  .pr { display: block; }
+  .pr-stage { top: calc(var(--nav-h, 56px) + 8px); height: 46svh; z-index: 2; margin-top: 16px; }
+  .pr-step { min-height: 64svh; padding: 36px 0; }
+  .hf { height: 520vh; }
+  .hf-rail { grid-template-columns: repeat(4, 1fr); width: 100%; }
+  .hf-bar { flex-direction: column-reverse; align-items: stretch; gap: 14px; }
+  .hf-ctrl { justify-content: flex-start; }
+  .hf-ctrl .label { display: none; }
+  .hf-title { bottom: calc(150px + 4vh); }
+  .hf-sub { bottom: 170px; }
+  .hf-hud-r, .hf-hint { display: none; }
+
+@media (max-width: 520px) {
+  .facts { grid-template-columns: 1fr; }
+  .fact + .fact { padding-left: 0; border-left: 0; border-top: 1px solid var(--line); }
+  .work-row.r916 { gap: 28px 10px; }
+  .work-client { font-size: 15px; }
 }
-.port-card-content { z-index: 3; position: relative; width: 100%; min-width: 0; }
-.port-pill-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: .6rem; }
-.port-flagship-pill { font-size: 8px; font-weight: 900; letter-spacing: .3em; text-transform: uppercase; background: var(--fg); color: var(--bg); padding: 3px 8px; display: inline-block; white-space: nowrap; }
-.port-format-badge { font-size: 8px; font-weight: 800; letter-spacing: .25em; text-transform: uppercase; border: 1px solid var(--border); padding: 2px 7px; color: var(--fg2); background: rgba(0,0,0,0.4); backdrop-filter: blur(4px); white-space: nowrap; }
-.port-tag { font-size: 8px; font-weight: 700; letter-spacing: .3em; text-transform: uppercase; color: var(--fg3); margin-bottom: .4rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.port-name { font-size: clamp(1.15rem, 1.8vw, 1.6rem); font-weight: 900; letter-spacing: -.02em; color: var(--fg); display: flex; align-items: center; gap: .75rem; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.port-arrow { transition: transform .3s; flex-shrink: 0; }
-.port-card:hover .port-arrow { transform: translateX(6px); }
-.port-desc { 
-    font-size: 11px; 
-    color: var(--fg2); 
-    line-height: 1.5; 
-    max-width: 620px; 
-    margin-top: .4rem; 
-    display: -webkit-box;
-    -webkit-line-clamp: 2;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; transition-delay: 0s !important; }
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
 }
-.section-header-row { display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: 2rem; flex-wrap: wrap; gap: 1rem; }
-.section-label { font-size: 9px; font-weight: 700; letter-spacing: .4em; text-transform: uppercase; color: var(--fg3); }
-.section-main-title { font-size: clamp(1.75rem, 3.5vw, 2.75rem); font-weight: 800; letter-spacing: -0.03em; line-height: 1.1; margin-top: 0.35rem; color: var(--fg); text-transform: uppercase; }
-.section-link { font-size: 9px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--fg); text-decoration: none; border-bottom: 1px solid var(--border); padding-bottom: 2px; transition: border-color .2s; }
-.section-link:hover { border-color: var(--fg); }
-
-.contact-actions-cluster { display: flex; align-items: center; gap: 12px; margin: 1.5rem 0 2rem; flex-wrap: wrap; }
-.btn-budget-hero { display: inline-flex; align-items: center; gap: 12px; background: var(--fg); color: var(--bg); padding: 14px 26px; font-size: 11px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; text-decoration: none; border-radius: 3px; border: 1px solid var(--fg); transition: all .25s cubic-bezier(0.16, 1, 0.3, 1); }
-.btn-budget-hero:hover { background: transparent; color: var(--fg); transform: translateY(-2px); box-shadow: 0 10px 30px rgba(240,237,232,0.12); }
-.btn-budget-hero .btn-arrow { font-size: 14px; transition: transform .25s ease; }
-.btn-budget-hero:hover .btn-arrow { transform: translateX(4px); }
-
-.btn-wa-quick { display: inline-flex; align-items: center; gap: 8px; background: rgba(255, 255, 255, 0.04); border: 1px solid var(--border); color: var(--fg); padding: 13px 18px; font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; text-decoration: none; border-radius: 3px; transition: all .25s cubic-bezier(0.16, 1, 0.3, 1); }
-.btn-wa-quick:hover { background: rgba(255, 255, 255, 0.1); border-color: var(--fg); transform: translateY(-2px); color: #FFFFFF; }
-.btn-wa-quick .wa-white-icon { width: 15px; height: 15px; stroke: #FFFFFF; transition: transform .2s ease; }
-.btn-wa-quick:hover .wa-white-icon { transform: scale(1.12); }
-
-/* ── CONTACT / FOOTER ── */
-#contact { padding: 6rem 0; }
-.contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: start; }
-.contact-title { font-size: clamp(2rem, 4vw, 3rem); font-weight: 900; letter-spacing: -.03em; line-height: 1.1; margin-bottom: 1rem; }
-.contact-title em { font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; }
-.contact-sub { font-size: 13px; color: var(--fg2); line-height: 1.7; margin-bottom: 2rem; }
-.contact-email { font-size: 1.1rem; font-weight: 700; color: var(--fg); text-decoration: none; border-bottom: 2px solid var(--border); padding-bottom: 4px; display: inline-block; transition: border-color .2s; }
-.contact-email:hover { border-color: var(--fg); }
-.contact-links { display: flex; flex-direction: column; gap: 0; border: 1px solid var(--border); margin-top: 3rem; }
-.contact-link { display: flex; justify-content: space-between; align-items: center; padding: 1.1rem 1.5rem; font-size: 10px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--fg2); text-decoration: none; border-bottom: 1px solid var(--border); transition: all .2s; }
-.contact-link:last-child { border-bottom: none; }
-.contact-link:hover { background: var(--border); color: var(--fg); }
-.contact-right { padding-top: .5rem; }
-.contact-info-item { display: flex; flex-direction: column; gap: .3rem; padding: 1.25rem 0; border-bottom: 1px solid var(--border); }
-.contact-info-label { font-size: 9px; font-weight: 700; letter-spacing: .3em; text-transform: uppercase; color: var(--fg3); }
-.contact-info-val { font-size: 13px; font-weight: 500; color: var(--fg2); }
-
-/* ── MINIMALIST REALISTIC MONOCHROME MAP (CENTRO DO RIO) ── */
-.contact-map-wrapper { margin-top: 2rem; position: relative; }
-.contact-map-card { display: block; position: relative; border: 1px solid var(--border); background: #07070A; border-radius: 4px; overflow: hidden; text-decoration: none; color: var(--fg); cursor: pointer; transition: border-color .3s ease, box-shadow .3s ease, transform .3s ease; }
-.contact-map-card:hover { border-color: var(--fg); box-shadow: 0 14px 40px rgba(0,0,0,0.85), 0 0 25px rgba(255,255,255,0.06); transform: translateY(-2px); }
-.map-visual-frame { position: relative; width: 100%; height: 210px; overflow: hidden; display: flex; align-items: center; justify-content: center; background: #050508; }
-.map-svg-art { width: 100%; height: 100%; display: block; }
-
-/* Subtle Regional Studio Zone Breathing Pulse */
-@keyframes studioZoneBreath {
-  0%, 100% { transform: scale(1); opacity: 0.55; }
-  50% { transform: scale(1.05); opacity: 0.9; }
+@media print {
+  .nav, .nav-menu, .hf-bar, .hf-tags, .cursor-dot, .cursor-label, .player, .sys-panel, .sys-layer { display: none !important; }
+  html.js [data-reveal] { clip-path: none !important; transform: none !important; }
 }
-.studio-zone-pulse {
-  transform-origin: 226px 118px;
-  animation: studioZoneBreath 4.2s ease-in-out infinite;
-}
-
-/* Micro-animated Hover Reveal: "Vem conhecer nossa casa" */
-.map-hover-curtain { position: absolute; inset: 0; background: rgba(5, 5, 8, 0.92); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 20px; text-align: center; opacity: 0; pointer-events: none; transition: opacity .35s cubic-bezier(0.16, 1, 0.3, 1), transform .35s cubic-bezier(0.16, 1, 0.3, 1); transform: translateY(6px); }
-.contact-map-card:hover .map-hover-curtain { opacity: 1; pointer-events: auto; transform: translateY(0); }
-.map-hover-title { font-size: 16px; font-weight: 800; letter-spacing: -0.01em; color: #FFFFFF; display: inline-flex; align-items: center; gap: 6px; margin-bottom: 6px; border-bottom: 1px solid rgba(255, 255, 255, 0.4); padding-bottom: 3px; transition: border-color .2s; }
-.contact-map-card:hover .map-hover-title { border-color: #FFFFFF; }
-.map-hover-sub { font-size: 12px; color: var(--fg2); max-width: 280px; line-height: 1.45; }
-
-.site-footer { border-top: 1px solid var(--border); padding: 1.5rem 2.5rem; display: flex; justify-content: space-between; align-items: center; font-size: 9px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--fg3); }
-
-/* ── CURSOR ── */
-*, *::before, *::after { cursor: none !important; }
-@media (hover: none), (pointer: coarse) { *, *::before, *::after { cursor: auto !important; } }
-#plm-cursor { position: fixed; z-index: 99999; pointer-events: none; width: 12px; height: 12px; border: 1.5px solid var(--fg); border-radius: 50%; transform: translate(-50%, -50%); top: 0; left: 0; transition: width .2s, height .2s, background .2s, border-color .2s; background: var(--bg); }
-#plm-cursor.hover { width: 28px; height: 28px; background: var(--fg); opacity: 0.5; }
-@media (hover: none), (pointer: coarse) { #plm-cursor { display: none; } }
-
-/* ── MOBILE & TABLET ── */
-@media (max-width: 1024px) {
-  .about-triad-grid { grid-template-columns: 1fr; gap: 3rem; }
-  .about-hero-title { font-size: clamp(2rem, 5vw, 3rem); }
-}
-@media (max-width: 768px) {
-  .hero-content { flex-direction: column; align-items: flex-start; padding: 2rem 1.5rem; }
-  .hero-sub { max-width: 100%; text-align: left; align-items: flex-start; }
-  .about-triad-grid, .contact-grid { grid-template-columns: 1fr; }
-  .about-stats { grid-template-columns: 1fr 1fr; }
-  .container { padding: 0 1.5rem; }
-  #site-nav { padding: 0 1.5rem; }
-  .nav-links { display: none; position: fixed; inset: 0; top: 64px; background: var(--bg); flex-direction: column; align-items: center; justify-content: center; gap: 2.5rem; }
-  .nav-links.open { display: flex; }
-  .nav-link { font-size: 14px; }
-  .nav-toggle { display: flex; }
-}
-
-/* ── REVEAL ── */
-.reveal{opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .6s ease}
-.reveal.visible{opacity:1;transform:none}
 </style>
-<script src="theme.js"></script>
 </head>
 <body>
+<a class="skip" href="#main" data-pt="Pular para o conteúdo" data-en="Skip to content">Pular para o conteúdo</a>
 
-<nav id="site-nav">
-  <a href="#hero" class="nav-logo" aria-label="Pelimotion">
-    <img src="PLM_SIMBOLO_BRANCO.png" class="plm-symbol-dark" alt="Pelimotion">
-    <img src="PLM_SIMBOLO_PRETO.png" class="plm-symbol-light" alt="Pelimotion">
+<header class="nav" id="site-nav">
+  <a href="#top" class="nav-logo" aria-label="Pelimotion — início" data-pt-aria="Pelimotion — início" data-en-aria="Pelimotion — home">
+    <svg class="plm-logo" viewBox="40 37 734 357" aria-hidden="true" focusable="false"><path class="plm-fill" fill-rule="evenodd" d="M 177.0 52.1 C 135.2 56.9 94.2 87.5 73.0 129.8 C 55.9 163.9 45.4 213.0 47.4 249.5 C 50.5 305.4 68.3 353.4 91.7 368.9 C 121.2 388.5 167.1 366.3 170.8 330.7 C 172.3 315.4 170.4 306.6 160.9 286 C 150.7 263.7 147.6 249.9 147.6 226 C 147.6 205.0 150.7 192.1 159.3 176.7 C 168.8 159.7 182.5 151.3 189.8 158.0 C 194.5 162.4 191.9 170.9 182.0 184.1 C 170.0 199.9 165.3 214.5 166.2 232.0 C 167.8 260.0 184.6 280.7 213 289.2 C 222.5 292.1 243.9 292.7 255.0 290.5 C 262.1 289.1 266.3 287.6 278.7 282.3 C 279.4 282.0 280 282.4 280 283.3 C 280 286.2 286.1 304.3 289.2 310.5 C 300.0 332.1 324.1 354.2 347.9 364.6 C 390.2 382.9 440.8 378.9 480 354.2 C 497.0 343.5 501.1 329.8 490.3 319.8 C 482.7 312.8 476.9 313.0 465.8 320.6 C 447.5 333.1 431.3 338.7 410.4 339.6 C 369.7 341.5 336.3 323.9 321.1 292.7 C 308.0 265.6 307.9 239.5 320.9 204.7 C 334.5 168.1 337.2 141.4 330.0 115.1 C 325.9 99.9 326.0 95.7 330.2 91.5 C 335.6 86.1 345.7 85.8 352.3 91.0 C 359.6 96.8 364.4 114.2 363.6 132.5 C 363.0 147.9 360.1 159.2 351.1 182.5 C 330.8 235.0 330.4 259.7 349.6 286.7 C 369.1 314.2 410.4 322.3 445 305.3 C 456.6 299.6 472.5 284.4 482.9 269.0 L 489.3 259.6 491.0 268.3 C 496.3 294.3 506.9 310.1 525.4 319.5 L 533.3 323.5 546.4 323.4 C 558.2 323.4 560.0 323.2 565.7 320.8 C 582.4 313.8 596.2 301.4 609.5 281.5 C 616.0 271.8 617.5 270.0 617.7 272.0 C 622.0 311.2 638.6 342.0 664.9 359.9 C 688.9 376.2 718.4 380.6 738.8 370.9 C 755.4 363.1 765.5 347.2 766.7 327 C 768.1 301.7 754.2 280.8 731.9 275.0 C 719.7 271.7 715.1 265.7 714.2 251.6 C 712.9 229.9 719.4 202.1 734.6 164.7 C 744.5 140.4 746.4 132.4 746.4 115 C 746.5 92.5 741.9 80.7 728.2 67.8 C 701.2 42.4 660.4 47.4 627.8 80.2 C 615.9 92.2 598.1 115.8 589.8 130.5 L 586.5 136.5 586.2 132.5 C 584.3 101.3 580.1 86.3 569.6 73.4 C 556.9 57.8 541.8 51.3 520.2 52.2 C 501.1 52.9 486.9 60.0 469.4 77.4 C 450.8 95.9 443.0 110.5 425.4 160 C 414.5 190.7 409.9 201.6 402.4 214.0 C 394.4 227.2 396.2 238.5 407.0 244.0 C 424.2 252.7 437.3 236.2 455.5 182.8 C 472.8 132.3 479.1 118.5 491.4 105.0 C 503.8 91.4 521.1 84.7 532.5 89.0 C 539.8 91.7 546.9 101.9 548.9 112.4 C 550.5 121.2 550.2 154.1 548.3 176.1 C 547.4 186.7 546.6 200.7 546.5 207.0 C 546.5 218.3 546.5 218.7 549.3 222.4 C 557.8 233.4 570.4 233.2 578.9 221.8 C 580.9 219.2 586.3 210.0 591 201.3 C 601.3 182.1 625.5 141.3 633.8 129.2 C 654.3 99.3 675.8 84.1 692.4 87.9 C 699.0 89.3 706.9 95.9 709.2 101.7 C 714.4 114.7 712.6 123.7 697.1 162.2 C 678.6 208.1 673.5 247.4 682.4 275.4 C 687.6 292.1 700.6 304.1 719.1 309.6 C 727.5 312.1 730.3 315.4 730.7 323.6 C 731.4 338.0 722.4 343.0 704.4 338.4 C 679.7 332.2 661.0 310.8 655.4 282.5 C 650.4 257.6 652.9 231.4 664.1 191.0 C 669.8 170.3 670.0 165.6 665.9 159.5 C 659.2 149.8 646.5 149.5 638.4 158.7 C 635.2 162.4 624.7 180.7 610.0 208.3 C 577.4 269.4 563.2 287.5 548 287.3 C 536.0 287.2 529.4 278.8 525.2 258.3 C 523.0 247.0 522.7 198.7 524.8 178.3 C 526.3 163.7 525.8 160.3 521.2 154.9 C 514.5 146.9 500.7 146.9 495.1 154.8 C 493.3 157.2 485.5 176.0 472.7 208 C 451.9 260.2 433.8 279.3 406.5 277.7 C 387.4 276.6 374.7 266.1 371.9 249.3 C 370.0 237.8 373.2 224.6 384.9 195 C 406.6 139.9 404.4 92.5 379.0 67.0 C 361.6 49.7 333.7 45.5 313.7 57.2 C 307.6 60.8 298.3 71.0 295.4 77.3 C 292.6 83.5 293.0 85.9 298.9 95.9 C 313.8 121.1 318.6 138.6 317.7 163.7 C 316.2 201.8 296.3 233.5 263.7 249.4 C 244.1 259.0 223.1 257.9 210.4 246.7 C 198.0 235.8 198.8 219.1 212.5 202.5 C 232.8 177.6 233.5 151.2 214.2 132.0 C 204.0 121.8 198.3 119.5 184.5 119.5 C 168.9 119.6 159.9 123.6 145.5 137.1 C 122.3 158.7 111.5 187.4 111.5 227 C 111.4 255.8 115.8 275.1 128.3 301.3 C 134.8 315.1 136.4 321.4 134.9 327.2 C 131.9 338.4 117.4 343.4 108.9 336.3 C 103.0 331.3 94.1 309.9 89.4 289.1 C 81.8 255.2 81.3 229.5 87.6 198 C 98.9 141.1 129.3 101.3 170 90.2 C 180.5 87.3 201.4 87.8 210.2 91.1 C 225.1 96.8 236.5 106.0 245.6 119.7 C 261.0 142.7 261.4 166.4 247.0 185.9 C 236.6 200.0 237.3 212.0 248.9 217.9 C 261.8 224.5 272.0 217.6 283.5 194.5 C 296.9 167.5 296.9 139.7 283.5 112.8 C 262.2 70.0 221.8 46.9 177.0 52.1"/><path class="plm-line" pathLength="1" d="M 177.0 52.1 C 135.2 56.9 94.2 87.5 73.0 129.8 C 55.9 163.9 45.4 213.0 47.4 249.5 C 50.5 305.4 68.3 353.4 91.7 368.9 C 121.2 388.5 167.1 366.3 170.8 330.7 C 172.3 315.4 170.4 306.6 160.9 286 C 150.7 263.7 147.6 249.9 147.6 226 C 147.6 205.0 150.7 192.1 159.3 176.7 C 168.8 159.7 182.5 151.3 189.8 158.0 C 194.5 162.4 191.9 170.9 182.0 184.1 C 170.0 199.9 165.3 214.5 166.2 232.0 C 167.8 260.0 184.6 280.7 213 289.2 C 222.5 292.1 243.9 292.7 255.0 290.5 C 262.1 289.1 266.3 287.6 278.7 282.3 C 279.4 282.0 280 282.4 280 283.3 C 280 286.2 286.1 304.3 289.2 310.5 C 300.0 332.1 324.1 354.2 347.9 364.6 C 390.2 382.9 440.8 378.9 480 354.2 C 497.0 343.5 501.1 329.8 490.3 319.8 C 482.7 312.8 476.9 313.0 465.8 320.6 C 447.5 333.1 431.3 338.7 410.4 339.6 C 369.7 341.5 336.3 323.9 321.1 292.7 C 308.0 265.6 307.9 239.5 320.9 204.7 C 334.5 168.1 337.2 141.4 330.0 115.1 C 325.9 99.9 326.0 95.7 330.2 91.5 C 335.6 86.1 345.7 85.8 352.3 91.0 C 359.6 96.8 364.4 114.2 363.6 132.5 C 363.0 147.9 360.1 159.2 351.1 182.5 C 330.8 235.0 330.4 259.7 349.6 286.7 C 369.1 314.2 410.4 322.3 445 305.3 C 456.6 299.6 472.5 284.4 482.9 269.0 L 489.3 259.6 491.0 268.3 C 496.3 294.3 506.9 310.1 525.4 319.5 L 533.3 323.5 546.4 323.4 C 558.2 323.4 560.0 323.2 565.7 320.8 C 582.4 313.8 596.2 301.4 609.5 281.5 C 616.0 271.8 617.5 270.0 617.7 272.0 C 622.0 311.2 638.6 342.0 664.9 359.9 C 688.9 376.2 718.4 380.6 738.8 370.9 C 755.4 363.1 765.5 347.2 766.7 327 C 768.1 301.7 754.2 280.8 731.9 275.0 C 719.7 271.7 715.1 265.7 714.2 251.6 C 712.9 229.9 719.4 202.1 734.6 164.7 C 744.5 140.4 746.4 132.4 746.4 115 C 746.5 92.5 741.9 80.7 728.2 67.8 C 701.2 42.4 660.4 47.4 627.8 80.2 C 615.9 92.2 598.1 115.8 589.8 130.5 L 586.5 136.5 586.2 132.5 C 584.3 101.3 580.1 86.3 569.6 73.4 C 556.9 57.8 541.8 51.3 520.2 52.2 C 501.1 52.9 486.9 60.0 469.4 77.4 C 450.8 95.9 443.0 110.5 425.4 160 C 414.5 190.7 409.9 201.6 402.4 214.0 C 394.4 227.2 396.2 238.5 407.0 244.0 C 424.2 252.7 437.3 236.2 455.5 182.8 C 472.8 132.3 479.1 118.5 491.4 105.0 C 503.8 91.4 521.1 84.7 532.5 89.0 C 539.8 91.7 546.9 101.9 548.9 112.4 C 550.5 121.2 550.2 154.1 548.3 176.1 C 547.4 186.7 546.6 200.7 546.5 207.0 C 546.5 218.3 546.5 218.7 549.3 222.4 C 557.8 233.4 570.4 233.2 578.9 221.8 C 580.9 219.2 586.3 210.0 591 201.3 C 601.3 182.1 625.5 141.3 633.8 129.2 C 654.3 99.3 675.8 84.1 692.4 87.9 C 699.0 89.3 706.9 95.9 709.2 101.7 C 714.4 114.7 712.6 123.7 697.1 162.2 C 678.6 208.1 673.5 247.4 682.4 275.4 C 687.6 292.1 700.6 304.1 719.1 309.6 C 727.5 312.1 730.3 315.4 730.7 323.6 C 731.4 338.0 722.4 343.0 704.4 338.4 C 679.7 332.2 661.0 310.8 655.4 282.5 C 650.4 257.6 652.9 231.4 664.1 191.0 C 669.8 170.3 670.0 165.6 665.9 159.5 C 659.2 149.8 646.5 149.5 638.4 158.7 C 635.2 162.4 624.7 180.7 610.0 208.3 C 577.4 269.4 563.2 287.5 548 287.3 C 536.0 287.2 529.4 278.8 525.2 258.3 C 523.0 247.0 522.7 198.7 524.8 178.3 C 526.3 163.7 525.8 160.3 521.2 154.9 C 514.5 146.9 500.7 146.9 495.1 154.8 C 493.3 157.2 485.5 176.0 472.7 208 C 451.9 260.2 433.8 279.3 406.5 277.7 C 387.4 276.6 374.7 266.1 371.9 249.3 C 370.0 237.8 373.2 224.6 384.9 195 C 406.6 139.9 404.4 92.5 379.0 67.0 C 361.6 49.7 333.7 45.5 313.7 57.2 C 307.6 60.8 298.3 71.0 295.4 77.3 C 292.6 83.5 293.0 85.9 298.9 95.9 C 313.8 121.1 318.6 138.6 317.7 163.7 C 316.2 201.8 296.3 233.5 263.7 249.4 C 244.1 259.0 223.1 257.9 210.4 246.7 C 198.0 235.8 198.8 219.1 212.5 202.5 C 232.8 177.6 233.5 151.2 214.2 132.0 C 204.0 121.8 198.3 119.5 184.5 119.5 C 168.9 119.6 159.9 123.6 145.5 137.1 C 122.3 158.7 111.5 187.4 111.5 227 C 111.4 255.8 115.8 275.1 128.3 301.3 C 134.8 315.1 136.4 321.4 134.9 327.2 C 131.9 338.4 117.4 343.4 108.9 336.3 C 103.0 331.3 94.1 309.9 89.4 289.1 C 81.8 255.2 81.3 229.5 87.6 198 C 98.9 141.1 129.3 101.3 170 90.2 C 180.5 87.3 201.4 87.8 210.2 91.1 C 225.1 96.8 236.5 106.0 245.6 119.7 C 261.0 142.7 261.4 166.4 247.0 185.9 C 236.6 200.0 237.3 212.0 248.9 217.9 C 261.8 224.5 272.0 217.6 283.5 194.5 C 296.9 167.5 296.9 139.7 283.5 112.8 C 262.2 70.0 221.8 46.9 177.0 52.1"/></svg>
   </a>
-  <div class="nav-links" id="nav-links">
-    <a href="#about" class="nav-link" data-en="US" data-pt="NÓS">NÓS</a>
-    <a href="#portfolio-link" class="nav-link" data-en="Work" data-pt="Trabalhos">Work</a>
-    <a href="#contact" class="nav-link" data-en="Contact" data-pt="Contato">Contact</a>
-    <a href="/portfolio" class="nav-link cta" data-en="View Portfolio →" data-pt="Ver Portfólio →">View Portfolio →</a>
-    <button class="nav-link" onclick="toggleTheme()" title="Toggle Theme" style="cursor:pointer; background:none; border:none; font-size:16px;">◐</button>
-    <button id="lang-btn" class="nav-link lang-pill" onclick="toggleLanguage()" title="Alternar idioma / Switch language">
-      <span class="lang-opt pt" id="lang-opt-pt">PT</span>
-      <span class="lang-divider">/</span>
-      <span class="lang-opt en" id="lang-opt-en">EN</span>
+  <nav class="nav-links" aria-label="Principal" data-pt-aria="Principal" data-en-aria="Main">
+    <a href="#trabalhos" data-section="trabalhos" data-pt="Trabalhos" data-en="Work">Trabalhos</a>
+    <a href="#servicos" data-section="servicos" data-pt="Serviços" data-en="Services">Serviços</a>
+    <a href="#processo" data-section="processo" data-pt="Processo" data-en="Process">Processo</a>
+    <a href="#estudio" data-section="estudio" data-pt="Estúdio" data-en="Studio">Estúdio</a>
+    <a href="#contato" data-section="contato" data-pt="Contato" data-en="Contact">Contato</a>
+  </nav>
+  <div class="nav-tools">
+    <a href="/bora" class="btn btn-ghost nav-cta" data-pt="Iniciar projeto" data-en="Start a project">Iniciar projeto</a>
+    <button type="button" class="icon-btn" data-theme-toggle aria-label="Alternar tema claro/escuro" data-pt-aria="Alternar tema claro/escuro" data-en-aria="Toggle light/dark theme">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg>
     </button>
+    <button type="button" class="lang" id="lang-btn" aria-label="PT / EN — Switch to English">
+      <span data-lang-opt="pt" class="is-active">PT</span><span aria-hidden="true">/</span><span data-lang-opt="en">EN</span>
+    </button>
+    <button type="button" class="nav-burger" id="nav-toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Menu"><span></span><span></span></button>
   </div>
-  <div class="nav-toggle" id="nav-toggle" onclick="document.getElementById('nav-links').classList.toggle('open')">
-    <span></span><span></span><span></span>
-  </div>
-</nav>
+  <span class="nav-progress" id="nav-progress" aria-hidden="true"></span>
+</header>
 
-<!-- HERO -->
-<section id="hero">
-  <div class="hero-video-wrapper" id="hero-reel-wrap">
-    <video class="hero-video" id="hero-reel" loop muted playsinline preload="auto">
-      <source src="https://pelimotion-portfolio.b-cdn.net/Pelimotion%20-%20Reel%202021.mp4" type="video/mp4">
-    </video>
-  </div>
-  <canvas id="hero-reactive-canvas"></canvas>
-  <div class="hero-overlay"></div>
-
-  <div class="hero-content">
-    <div class="hero-title-wrap">
-      <div class="hero-eyebrow" id="hero-eyebrow" data-en="Motion Branding &amp; Creative Direction" data-pt="Motion Branding &amp; Direção Criativa">Motion Branding &amp; Creative Direction</div>
-    </div>
-    <div class="hero-sub">
-      <p class="hero-desc" id="hero-desc" data-en="Visual systems for brands with their own pulse — setting the rhythm, never just moving to whatever's playing." data-pt="Sistemas visuais para marcas com pulso próprio — que regem seu ritmo e não seguem só o que toca.">Visual systems for brands with their own pulse — setting the rhythm, never just moving to whatever's playing.</p>
-      <a href="/portfolio" class="hero-cta" data-en="View Full Portfolio →" data-pt="Ver Portfólio Completo →">View Full Portfolio <span>→</span></a>
+<div class="nav-menu" id="nav-menu">
+  <ul>
+    <li><a href="#trabalhos"><b data-pt="Trabalhos" data-en="Work">Trabalhos</b><span>01</span></a></li>
+    <li><a href="#servicos"><b data-pt="Serviços" data-en="Services">Serviços</b><span>02</span></a></li>
+    <li><a href="#processo"><b data-pt="Processo" data-en="Process">Processo</b><span>03</span></a></li>
+    <li><a href="#estudio"><b data-pt="Estúdio" data-en="Studio">Estúdio</b><span>04</span></a></li>
+    <li><a href="#contato"><b data-pt="Contato" data-en="Contact">Contato</b><span>05</span></a></li>
+  </ul>
+  <div style="display:grid;gap:14px">
+    <a href="/bora" class="btn btn-primary" data-pt="Iniciar um projeto <span class='arr' aria-hidden='true'>→</span>" data-en="Start a project <span class='arr' aria-hidden='true'>→</span>">Iniciar um projeto <span class="arr" aria-hidden="true">→</span></a>
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <button type="button" class="lang" onclick="window.PLM_LANG && window.PLM_LANG.toggle()"><span data-lang-opt="pt" class="is-active">PT</span><span aria-hidden="true">/</span><span data-lang-opt="en">EN</span></button>
+      <button type="button" class="icon-btn" data-theme-toggle aria-label="Alternar tema claro/escuro"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg></button>
     </div>
   </div>
+</div>
 
-  <div class="hero-scroll">SCROLL</div>
-</section>
+<main id="main">
 
-<!-- NÓS (ABOUT) -->
-<section id="about">
-  <div class="container" style="padding-top:6rem;padding-bottom:6rem">
-    <!-- Top Studio Strip -->
-    <div class="about-telemetry reveal">
-      <div class="about-tele-tag"><span data-en="01 // US — CREATIVE ATELIER &amp; MOTION BRANDING" data-pt="01 // NÓS — ATELIÊ DE MOTION BRANDING &amp; DIREÇÃO CRIATIVA">01 // NÓS — ATELIÊ DE MOTION BRANDING &amp; DIREÇÃO CRIATIVA</span></div>
-      <div class="about-tele-status" data-en="CGI · BRAND MOTION · LIVE EXPERIENCES" data-pt="CGI · BRAND MOTION · EXPERIÊNCIAS AO VIVO">CGI · BRAND MOTION · EXPERIÊNCIAS AO VIVO</div>
+<!-- ═══ HERO — O filme ═══ -->
+<div class="hf" id="hero-pin">
+<section class="hf-stage hero" id="top" aria-labelledby="hero-title">
+  <span id="hero" class="vh"></span>
+  <canvas id="hf-canvas" aria-hidden="true"></canvas>
+  <div class="hf-vig" aria-hidden="true"></div>
+  <div class="hf-grain" aria-hidden="true"></div>
+  <div class="hf-veil" aria-hidden="true"></div>
+
+  <div class="hf-hud" aria-hidden="true">
+    <div class="hf-hud-l"><span class="label" id="hf-sc">SC 01 · Abertura</span><span class="label" id="hf-tc">00:00:00:00</span></div>
+    <div class="hf-hud-r"><span class="label" id="hf-temp" data-pt="Precisa" data-en="Precise">Precisa</span></div>
+  </div>
+
+  <div class="hf-title" id="hf-title">
+    <div class="hero-eyebrow" data-reveal-group>
+      <span class="label" data-reveal data-pt="Estúdio de motion branding · Rio de Janeiro" data-en="Motion branding studio · Rio de Janeiro">Estúdio de motion branding · Rio de Janeiro</span>
     </div>
-
-    <!-- Main Title -->
-    <h2 class="about-hero-title reveal" id="about-title"
-        data-en="Motion as a <em>strategic</em> language.<br>Visual systems for brands with their own groove, refusing to just follow the beat."
-        data-pt="Motion como <em>linguagem</em> estratégica.<br>Sistemas visuais para marcas que têm ritmo próprio e não seguem só o que toca.">
-      Motion como <em>linguagem</em> estratégica.<br>Sistemas visuais para marcas que têm ritmo próprio e não seguem só o que toca.
-    </h2>
-
-    <!-- 3-Column Editorial Grid: Manifesto / Portrait & CV / Capabilities & Impact -->
-    <div class="about-triad-grid">
-      <!-- Col 1: Macro Manifesto & Territory -->
-      <div class="about-col reveal">
-        <span class="about-sublabel" data-en="Manifesto • Creative Territory" data-pt="Manifesto • Território Criativo">Manifesto • Território Criativo</span>
-        <p class="about-text-lead" id="about-p1"
-           data-en="Pelimotion operates as a hybrid creative atelier, motion branding studio, and high-precision CGI laboratory based in Downtown Rio de Janeiro. We exist at the friction point where identity design, cinematic art, and kinetic engineering meet — designing how contemporary brands breathe, collide, and resonate across digital interfaces, CGI films, large-scale spatial scenography, and immersive live stages."
-           data-pt="A Pelimotion opera como um ateliê híbrido de direção criativa, motion branding e computação gráfica de alta precisão sediado no Centro do Rio de Janeiro. Existimos no ponto de fricção entre design de identidade, arte cinematográfica e engenharia de movimento — projetando como marcas contemporâneas respiram, colidem e ecoam através de interfaces digitais, filmes CGI, cenografia espacial de grande porte e experiências imersivas.">
-          A Pelimotion opera como um ateliê híbrido de direção criativa, motion branding e computação gráfica de alta precisão sediado no Centro do Rio de Janeiro. Existimos no ponto de fricção entre design de identidade, arte cinematográfica e engenharia de movimento — projetando como marcas contemporâneas respiram, colidem e ecoam através de interfaces digitais, filmes CGI, cenografia espacial de grande porte e experiências imersivas.
-        </p>
-        <p class="about-text-body" id="about-p2"
-           data-en="Founded by Felipe Conceição, the hub coordinates specialized units across 3D direction, procedural physics simulations, and AI generative pipelines. Our signature carries an authentic Brazilian pulse — groove, living cadence, and organic rhythm — balanced with technological subtlety and world-class brutalist elegance. We engineer proprietary visual systems for brands that hold their own groove and refuse to just dance to whatever's playing."
-           data-pt="Fundado por Felipe Conceição, o hub orquestra núcleos especializados em direção 3D, simulação física procedural e pipelines generativos com IA. Nossa assinatura carrega a pulsação do sangue brasileiro — suingue, cadência viva e ritmo orgânico — articulada à sobriedade da tecnologia e à elegância brutalista de escala global. Desenvolvemos sistemas visuais proprietários para marcas que têm ritmo próprio e não se limitam a dançar conforme a música toca.">
-          Fundado por Felipe Conceição, o hub orquestra núcleos especializados em direção 3D, simulação física procedural e pipelines generativos com IA. Nossa assinatura carrega a pulsação do sangue brasileiro — suingue, cadência viva e ritmo orgânico — articulada à sobriedade da tecnologia e à elegância brutalista de escala global. Desenvolvemos sistemas visuais proprietários para marcas que têm ritmo próprio e não se limitam a dançar conforme a música toca.
-        </p>
-        
-        <div class="about-location-pill">
-          <span data-en="Rio de Janeiro — Creative Atelier · Global Direction" data-pt="Rio de Janeiro — Ateliê Criativo · Direção Global">Rio de Janeiro — Ateliê Criativo · Direção Global</span>
-        </div>
-      </div>
-
-      <!-- Col 2: Discreet Portrait Card (Felipe Conceição) with Integrated Curriculum Access -->
-      <div class="about-col reveal" style="transition-delay:.1s">
-        <span class="about-sublabel" data-en="Creative Direction • Leadership" data-pt="Direção Criativa • Liderança">Direção Criativa • Liderança</span>
-        <div class="portrait-card">
-          <div class="portrait-img-frame">
-            <img src="assets/avatar_web.jpg" onerror="this.onerror=null;this.src='assets/avatar.png'" alt="Felipe Conceição — Creative Director" class="portrait-img" loading="lazy">
-          </div>
-          <div class="portrait-caption">
-            <div class="portrait-name">FELIPE CONCEIÇÃO</div>
-            <div class="portrait-role" data-en="Founder • Senior Creative Director" data-pt="Fundador • Diretor Criativo Senior">Fundador • Diretor Criativo Senior</div>
-            <div class="portrait-bio" data-en="Formed in Audiovisual Production, with musical roots that shaped his perception of time and movement. Leading Pelimotion's creative direction across CGI cinematography, design, and innovation for 8+ years." data-pt="Formado em Produção Audiovisual e com raiz musical que lapidou sua percepção de tempo e movimento. Lidera a direção criativa da Pelimotion unindo cinematografia CGI, design e inovação há 8+ anos.">
-              Formado em Produção Audiovisual e com raiz musical que lapidou sua percepção de tempo e movimento. Lidera a direção criativa da Pelimotion unindo cinematografia CGI, design e inovação há 8+ anos.
-            </div>
-            
-            <a href="Curriculum/index.html" class="about-cv-access" data-en="SPECS <span class='cv-arrow'>↗</span>" data-pt="SPECS <span class='cv-arrow'>↗</span>">
-              <span>SPECS</span><span class="cv-arrow">↗</span>
-            </a>
-          </div>
-        </div>
-      </div>
-
-      <!-- Col 3: Kinetic Capabilities Matrix & Typographic Impact Row -->
-      <div class="about-col reveal" style="transition-delay:.2s">
-        <span class="about-sublabel" data-en="Disciplines • Capability Matrix" data-pt="Disciplinas • Matriz de Capacidade">Disciplinas • Matriz de Capacidade</span>
-        
-        <div class="capabilities-matrix">
-          <div class="cap-item">
-            <span class="cap-idx">01</span>
-            <div class="cap-content">
-              <div class="cap-title" data-en="Motion Branding Systems" data-pt="Sistemas de Motion Branding">Sistemas de Motion Branding</div>
-              <div class="cap-desc" data-en="Modular toolkits, kinetic guidelines, cross-platform behavior." data-pt="Toolkits modulares, diretrizes cinéticas, comportamento multiplataforma.">Toolkits modulares, diretrizes cinéticas, comportamento multiplataforma.</div>
-            </div>
-          </div>
-          <div class="cap-item">
-            <span class="cap-idx">02</span>
-            <div class="cap-content">
-              <div class="cap-title" data-en="High-End 3D &amp; CGI Direction" data-pt="Direção 3D &amp; CGI High-End">Direção 3D &amp; CGI High-End</div>
-              <div class="cap-desc" data-en="Automotive, finance, luxury cinematography &amp; lighting." data-pt="Cinematografia automotiva, financeira e de luxo com renderização avançada.">Cinematografia automotiva, financeira e de luxo com renderização avançada.</div>
-            </div>
-          </div>
-          <div class="cap-item">
-            <span class="cap-idx">03</span>
-            <div class="cap-content">
-              <div class="cap-title" data-en="Spatial &amp; Live Immersive" data-pt="Cenografia Espacial &amp; Ao Vivo">Cenografia Espacial &amp; Ao Vivo</div>
-              <div class="cap-desc" data-en="Stage direction, architectural mapping, synchronized audio-visuals." data-pt="Direção de palco, projeção mapeada, sincronismo audiovisual.">Direção de palco, projeção mapeada, sincronismo audiovisual.</div>
-            </div>
-          </div>
-          <div class="cap-item">
-            <span class="cap-idx">04</span>
-            <div class="cap-content">
-              <div class="cap-title" data-en="AI &amp; Generative Pipelines" data-pt="IA &amp; Pipelines Generativos">IA &amp; Pipelines Generativos</div>
-              <div class="cap-desc" data-en="Custom diffusion workflows, real-time GPU particle simulation." data-pt="Workflows neurais customizados, simulação de partículas GPU em tempo real.">Workflows neurais customizados, simulação de partículas GPU em tempo real.</div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Redesigned Architectural Impact Telemetry -->
-        <div class="about-impact-grid">
-          <div class="impact-cell">
-            <div class="impact-num">08<span class="impact-plus">+</span></div>
-            <div class="impact-label" data-en="Years Practice" data-pt="Anos de Prática">Anos de Prática</div>
-          </div>
-          <div class="impact-cell">
-            <div class="impact-num">40<span class="impact-plus">+</span></div>
-            <div class="impact-label" data-en="Brand Films" data-pt="Campanhas">Campanhas</div>
-          </div>
-          <div class="impact-cell">
-            <div class="impact-num">12</div>
-            <div class="impact-label" data-en="Global Markets" data-pt="Países">Países</div>
-          </div>
-          <div class="impact-cell">
-            <div class="impact-num">∞</div>
-            <div class="impact-label" data-en="Frames Per Second" data-pt="Frames Por Segundo">Frames Por Segundo</div>
-          </div>
-        </div>
+    <h1 class="hero-title" id="hero-title" data-reveal-group data-motion="enter scene" data-proximity>
+      <span data-reveal data-split="chars" data-pt="Como sua marca" data-en="How your brand">Como sua marca</span>
+      <span data-reveal data-split="chars" data-pt="<em>se move.</em>" data-en="<em>moves.</em>"><em>se move.</em></span>
+    </h1>
+    <div class="rh-lead" data-reveal-group>
+      <p class="hero-lead" data-reveal
+         data-pt="Posicionamento, ideia e <strong>ritmo próprio</strong> para a sua marca em movimento — do sistema de movimento à campanha completa, em qualquer tela e em qualquer lugar."
+         data-en="Positioning, idea and <strong>a rhythm of its own</strong> for your brand in motion — from motion system to full campaign, on any screen and in any place.">Posicionamento, ideia e <strong>ritmo próprio</strong> para a sua marca em movimento — do sistema de movimento à campanha completa, em qualquer tela e em qualquer lugar.</p>
+      <div class="hero-actions" data-reveal>
+        <a href="/bora" class="btn btn-primary" data-motion="enter micro" data-pt="Iniciar um projeto <span class='arr' aria-hidden='true'>→</span>" data-en="Start a project <span class='arr' aria-hidden='true'>→</span>">Iniciar um projeto <span class="arr" aria-hidden="true">→</span></a>
+        <a href="#trabalhos" class="btn btn-ghost" data-motion="enter base" data-pt="Ver trabalhos" data-en="See work">Ver trabalhos</a>
       </div>
     </div>
+  </div>
 
-    <!-- Verified Client Brands Marquee / Grid -->
-    <div class="about-brands-block reveal" style="margin-top:4rem;">
-      <div class="about-brands-header">
-        <span class="about-sublabel" data-en="Selected Client Deployments • Automotive, Finance, Culture" data-pt="Projetos Selecionados • Automotivo, Finanças, Cultura">Projetos Selecionados • Automotivo, Finanças, Cultura</span>
+  <div class="hf-hint" aria-hidden="true"><span class="label" data-pt="Role para rodar o filme" data-en="Scroll to play the film">Role para rodar o filme</span><i></i></div>
+
+  <p class="vh" data-pt="Filme em cinco cenas, guiado pela rolagem: abertura, posição (estratégia), ideia (criação), ritmo (direção de arte) e presença (sistema, em todos os formatos)." data-en="A film in five scenes, driven by scroll: opening, position (strategy), idea (creation), rhythm (art direction) and presence (system, in every format).">Filme em cinco cenas, guiado pela rolagem: abertura, posição (estratégia), ideia (criação), ritmo (direção de arte) e presença (sistema, em todos os formatos).</p>
+  <div class="hf-sub" id="hf-sub" aria-hidden="true">
+    <div class="hf-sub-item" data-shot="0"><span class="label" data-pt="Abertura" data-en="Opening">Abertura</span><p data-pt="Toda marca começa num palco vazio." data-en="Every brand starts on an empty stage.">Toda marca começa num palco vazio.</p></div>
+    <div class="hf-sub-item" data-shot="1"><span class="label" data-pt="01 — Posição · Estratégia" data-en="01 — Position · Strategy">01 — Posição · Estratégia</span><p data-pt="Antes de se mover, ela precisa de um lugar que só ela ocupa." data-en="Before it moves, it needs a place only it can occupy.">Antes de se mover, ela precisa de um lugar que só ela ocupa.</p></div>
+    <div class="hf-sub-item" data-shot="2"><span class="label" data-pt="02 — Ideia · Criação" data-en="02 — Idea · Creation">02 — Ideia · Criação</span><p data-pt="O lugar vira ideia: um gesto que só essa marca faria." data-en="The place becomes an idea: a gesture only this brand would make.">O lugar vira ideia: um gesto que só essa marca faria.</p></div>
+    <div class="hf-sub-item" data-shot="3"><span class="label" data-pt="03 — Ritmo · Direção de arte" data-en="03 — Rhythm · Art direction">03 — Ritmo · Direção de arte</span><p data-pt="A ideia ganha corpo e compasso. O ritmo é o tom de voz da marca em movimento." data-en="The idea gains body and tempo. Rhythm is the voice of a brand in motion.">A ideia ganha corpo e compasso. O ritmo é o tom de voz da marca em movimento.</p></div>
+    <div class="hf-sub-item" data-shot="4"><span class="label" data-pt="04 — Presença · Sistema" data-en="04 — Presence · System">04 — Presença · Sistema</span><p data-pt="Do celular ao painel de LED, a mesma pulsação. Versões diferentes, um único tempo." data-en="From phone to LED wall, the same pulse. Different versions, a single tempo.">Do celular ao painel de LED, a mesma pulsação. Versões diferentes, um único tempo.</p><a href="#trabalhos" data-pt="Ver os trabalhos →" data-en="See the work →">Ver os trabalhos →</a></div>
+  </div>
+
+  <div class="hf-tags" aria-hidden="true">
+    <span class="hf-tag" data-tag="tv" data-pt="16:9 · filme" data-en="16:9 · film">16:9 · filme</span>
+    <span class="hf-tag" data-tag="stories" data-pt="9:16 · stories" data-en="9:16 · stories">9:16 · stories</span>
+    <span class="hf-tag" data-tag="feed" data-pt="1:1 · feed" data-en="1:1 · feed">1:1 · feed</span>
+    <span class="hf-tag" data-tag="ui" data-pt="UI · micro" data-en="UI · micro">UI · micro</span>
+    <span class="hf-tag" data-tag="led" data-pt="21:9 · LED" data-en="21:9 · LED">21:9 · LED</span>
+  </div>
+
+  <div class="hf-bar">
+    <nav class="hf-rail" id="hf-rail" aria-label="Capítulos do filme" data-pt-aria="Capítulos do filme" data-en-aria="Film chapters">
+      <button type="button" class="hf-ch" data-shot="1"><i></i><span class="n">01</span><span class="t" data-pt="Posição" data-en="Position">Posição</span></button>
+      <button type="button" class="hf-ch" data-shot="2"><i></i><span class="n">02</span><span class="t" data-pt="Ideia" data-en="Idea">Ideia</span></button>
+      <button type="button" class="hf-ch" data-shot="3"><i></i><span class="n">03</span><span class="t" data-pt="Ritmo" data-en="Rhythm">Ritmo</span></button>
+      <button type="button" class="hf-ch" data-shot="4"><i></i><span class="n">04</span><span class="t" data-pt="Presença" data-en="Presence">Presença</span></button>
+    </nav>
+    <div class="hf-ctrl" id="hf-ctrl">
+      <span class="label" id="hf-temp-l" data-pt="Temperamento" data-en="Temperament">Temperamento</span>
+      <div class="hf-temps" role="radiogroup" aria-labelledby="hf-temp-l">
+        <button type="button" class="hf-chip" role="radio" aria-checked="true" data-temp="precisa" data-pt="Precisa" data-en="Precise">Precisa</button>
+        <button type="button" class="hf-chip" role="radio" aria-checked="false" tabindex="-1" data-temp="fluida" data-pt="Fluida" data-en="Fluid">Fluida</button>
+        <button type="button" class="hf-chip" role="radio" aria-checked="false" tabindex="-1" data-temp="energica" data-pt="Enérgica" data-en="Energetic">Enérgica</button>
       </div>
-      <div class="about-brands" id="about-brands">
-        <span class="brand-tag">BMW</span>
-        <span class="brand-tag">Subaru</span>
-        <span class="brand-tag">Hyundai</span>
-        <span class="brand-tag">Shell</span>
-        <span class="brand-tag">SPFW</span>
-        <span class="brand-tag">Unibrasil</span>
-        <span class="brand-tag">EQI</span>
-        <span class="brand-tag">Motul</span>
-        <span class="brand-tag">Suzano</span>
-        <span class="brand-tag">O Boticário</span>
-        <span class="brand-tag">Colcci</span>
-        <span class="brand-tag">CAOA Tiggo</span>
-        <span class="brand-tag">Movida</span>
-        <span class="brand-tag">Rockset</span>
-      </div>
+      <span class="hf-sep" aria-hidden="true"></span>
+      <button type="button" class="hf-chip" id="hf-snd" aria-pressed="false" data-pt="Som" data-en="Sound">Som</button>
+      <a class="hf-skip" href="#trabalhos" id="hf-skip"><span data-pt="Pular filme" data-en="Skip film">Pular filme</span> <span aria-hidden="true">↓</span></a>
     </div>
   </div>
 </section>
+</div>
 
-<!-- PORTFOLIO LINK -->
-<section id="portfolio-link">
-  <div class="container" style="padding-top:5rem;padding-bottom:5rem">
-    <div class="section-header-row reveal">
-      <div>
-        <div class="section-label" data-en="02 — Portfolio" data-pt="02 — Portfólio">02 — Portfolio</div>
-        <h2 class="section-main-title" data-en="Selected Projects" data-pt="Projetos Selecionados">Projetos Selecionados</h2>
-      </div>
-      <a href="/portfolio" class="section-link" data-en="View More Projects" data-pt="Ver Mais Projetos">Ver Mais Projetos <span>→</span></a>
+<!-- ═══ 01 TRABALHOS ═══ -->
+<section class="section" id="trabalhos" aria-labelledby="work-title">
+  <span id="portfolio-link" class="vh"></span>
+  <header class="sec-head" data-draw>
+    <span class="label" data-reveal data-pt="01 — Trabalhos" data-en="01 — Work">01 — Trabalhos</span>
+    <h2 class="sec-title" id="work-title" data-reveal data-split data-motion="enter scene" data-pt="Sistemas que se desdobram em qualquer tela." data-en="Systems that unfold onto any screen.">Sistemas que se desdobram em qualquer tela.</h2>
+    <a href="/portfolio" class="link-arrow" data-reveal data-pt="Portfólio completo <span class='arr' aria-hidden='true'>→</span>" data-en="Full portfolio <span class='arr' aria-hidden='true'>→</span>">Portfólio completo <span class="arr" aria-hidden="true">→</span></a>
+  </header>
+
+  <!-- cada peça no formato em que foi entregue -->
+  <div class="work-grid">
+    <div class="work-row r169" data-reveal-group>
+      <a class="work-card" href="/portfolio/suzano" data-reveal data-motion="enter scene" data-cursor="▸ Assistir"
+         data-title="Suzano — Letras que Transformam" data-meta-pt="Tipografia cinética · Motion 3D · 16:9" data-meta-en="Kinetic typography · 3D motion · 16:9"
+         data-full="https://pelimotion-portfolio.b-cdn.net/Suzano/SUZANO_LETRAS_QUE_TRANSFORMAM_ALTA2.mp4" data-poster="https://pelimotion-portfolio.b-cdn.net/Suzano/SUZANO_LETRAS_QUE_TRANSFORMAM_ALTA2.jpg" data-aspect="16 / 9">
+        <div class="work-media"><video muted loop playsinline preload="none" data-poster="https://pelimotion-portfolio.b-cdn.net/Suzano/SUZANO_LETRAS_QUE_TRANSFORMAM_ALTA2.jpg" data-src="https://pelimotion-portfolio.b-cdn.net/Suzano/SUZANO_LETRAS_QUE_TRANSFORMAM_ALTA2_preview.mp4"></video><span class="work-scrub"><i></i></span></div>
+        <div class="work-info"><span class="work-client">Suzano</span><span class="work-what" data-pt="Letras que Transformam — tipografia cinética" data-en="Letras que Transformam — kinetic type">Letras que Transformam — tipografia cinética</span><span class="work-fmt">16:9</span></div>
+      </a>
+      <a class="work-card" href="/portfolio/bmw" data-reveal data-motion="enter scene" data-cursor="▸ Assistir"
+         data-title="BMW — My App" data-meta-pt="CGI automotivo · Interface em movimento · 16:9" data-meta-en="Automotive CGI · Interface motion · 16:9"
+         data-full="https://pelimotion-portfolio.b-cdn.net/BMW/BMW_MY%20APP.mp4" data-poster="https://pelimotion-portfolio.b-cdn.net/BMW/BMW_MY%20APP.jpg" data-aspect="16 / 9">
+        <div class="work-media"><video muted loop playsinline preload="none" data-poster="https://pelimotion-portfolio.b-cdn.net/BMW/BMW_MY%20APP.jpg" data-src="https://pelimotion-portfolio.b-cdn.net/BMW/BMW_MY%20APP_preview.mp4"></video><span class="work-scrub"><i></i></span></div>
+        <div class="work-info"><span class="work-client">BMW</span><span class="work-what" data-pt="My App — CGI e interface" data-en="My App — CGI and interface">My App — CGI e interface</span><span class="work-fmt">16:9</span></div>
+      </a>
+      <a class="work-card" href="/portfolio/colcci" data-reveal data-motion="enter scene" data-cursor="▸ Assistir"
+         data-title="Colcci — AMC Têxtil" data-meta-pt="Fashion film · Tipografia · 16:9" data-meta-en="Fashion film · Typography · 16:9"
+         data-full="https://pelimotion-portfolio.b-cdn.net/Colcci/AMC_TEXTIL_V02.mp4" data-poster="https://pelimotion-portfolio.b-cdn.net/Colcci/AMC_TEXTIL_V02.jpg" data-aspect="16 / 9">
+        <div class="work-media"><video muted loop playsinline preload="none" data-poster="https://pelimotion-portfolio.b-cdn.net/Colcci/AMC_TEXTIL_V02.jpg" data-src="https://pelimotion-portfolio.b-cdn.net/Colcci/AMC_TEXTIL_V02_preview.mp4"></video><span class="work-scrub"><i></i></span></div>
+        <div class="work-info"><span class="work-client">Colcci</span><span class="work-what" data-pt="AMC Têxtil — fashion film" data-en="AMC Têxtil — fashion film">AMC Têxtil — fashion film</span><span class="work-fmt">16:9</span></div>
+      </a>
     </div>
-    <div class="port-inner">
-      <!-- 01 // ROW 1 (SOLO): FLAGSHIP MONUMENTAL (GIGANTERA) -->
-      <div class="port-mosaic-row port-row-solo">
-        <a href="https://gigantera.xyz/" target="_blank" class="port-card port-matte-item" style="transition-delay:.05s"
-           data-lq="https://pelimotion-portfolio.b-cdn.net/gigantera/videos/video-01-kinetic-spine.mp4"
-           data-hq="https://pelimotion-portfolio.b-cdn.net/gigantera/videos/video-01-kinetic-spine.mp4"
-           data-res="4K">
-          <svg class="port-trimpath-svg" viewBox="0 0 100 100" preserveAspectRatio="none"><rect x="0.5" y="0.5" width="99" height="99" fill="none" vector-effect="non-scaling-stroke"></rect></svg>
-          <video class="port-video port-video-lq" autoplay loop muted playsinline poster="https://pelimotion-portfolio.b-cdn.net/gigantera/stills/espinhaco-descida-crepuscular.jpg">
-            <source src="https://pelimotion-portfolio.b-cdn.net/gigantera/videos/video-01-kinetic-spine.mp4" type="video/mp4">
-          </video>
-          <div class="port-card-overlay">
-            <div class="port-card-content">
-              <div class="port-pill-row">
-                <span class="port-flagship-pill" data-en="FLAGSHIP • ARTISTIC DIRECTION" data-pt="FLAGSHIP • DIREÇÃO ARTÍSTICA">FLAGSHIP • DIREÇÃO ARTÍSTICA</span>
-                <span class="port-format-badge">21:9 CINEMATIC • 50K GPU PARTICLES</span>
-                <span class="port-tag">Virtual Pavilion • Biomechanical 3D • Spatial Sound</span>
-                <span class="port-quality-chip">4K</span>
-              </div>
-              <div class="port-name">Gigantera <span class="port-arrow">↗</span></div>
-              <p class="port-desc" data-en="Monumental digital pavilion featuring the real-time hydrodynamic spine 'Espinhaço' (50k GPU points WebGL) and an autoral 17-track modular synthesis electronic album." data-pt="Pavilhão digital colossal apresentando a escultura hidrodinâmica 'Espinhaço' (50k pontos GPU WebGL em tempo real) e álbum autoral com 17 faixas de música eletrônica modular.">
-                Pavilhão digital colossal apresentando a escultura hidrodinâmica 'Espinhaço' (50k pontos GPU WebGL em tempo real) e álbum autoral com 17 faixas de música eletrônica modular.
-              </p>
-            </div>
-          </div>
-        </a>
-      </div>
 
-      <!-- 02 // ROW 2 (DUO EXPANDING MOSAIC): UNIBRASIL 360° (UNIFIED) + COLCCI -->
-      <div class="port-mosaic-row port-row-duo">
-        <!-- UNIBRASIL (Unified: 360° DOOH & Master Film) -->
-        <a href="/portfolio/unibrasil" class="port-card port-matte-item" style="transition-delay:.1s"
-           data-lq="https://pelimotion-portfolio.b-cdn.net/UniBrasil/unibrasil_master_1080p.mp4"
-           data-hq="https://pelimotion-portfolio.b-cdn.net/UniBrasil/unibrasil_master_1080p.mp4"
-           data-res="1080P">
-          <svg class="port-trimpath-svg" viewBox="0 0 100 100" preserveAspectRatio="none"><rect x="0.5" y="0.5" width="99" height="99" fill="none" vector-effect="non-scaling-stroke"></rect></svg>
-          <video class="port-video port-video-lq" autoplay loop muted playsinline poster="https://pelimotion-portfolio.b-cdn.net/UniBrasil/unibrasil_master_1080p.jpg">
-            <source src="https://pelimotion-portfolio.b-cdn.net/UniBrasil/unibrasil_master_1080p.mp4" type="video/mp4">
-          </video>
-          <div class="port-card-overlay">
-            <div class="port-card-content">
-              <div class="port-pill-row">
-                <span class="port-format-badge">360° MOTION SYSTEM • DOOH</span>
-                <span class="port-tag">Campus Branding • 15 Urban Formats • Master VT</span>
-                <span class="port-quality-chip">1080P</span>
-              </div>
-              <div class="port-name">UniBrasil // 360° Campaign <span class="port-arrow">→</span></div>
-              <p class="port-desc" data-en="Complete 360° motion branding campaign adapted across 15 urban media formats, vertical LED totems, and TV master film." data-pt="Campanha 360° de motion branding desdobrada em 15 formatos de mídia exterior urbana, totens verticais e filme master de TV.">Campanha 360° de motion branding desdobrada em 15 formatos de mídia exterior urbana, totens verticais e filme master de TV.</p>
-            </div>
-          </div>
-        </a>
-
-        <!-- COLCCI -->
-        <a href="/portfolio/colcci" class="port-card port-matte-item" style="transition-delay:.15s"
-           data-lq="https://pelimotion-portfolio.b-cdn.net/Colcci/AMC_TEXTIL_V02_preview.mp4"
-           data-hq="https://pelimotion-portfolio.b-cdn.net/Colcci/AMC_TEXTIL_V02.mp4"
-           data-res="4K MASTER">
-          <svg class="port-trimpath-svg" viewBox="0 0 100 100" preserveAspectRatio="none"><rect x="0.5" y="0.5" width="99" height="99" fill="none" vector-effect="non-scaling-stroke"></rect></svg>
-          <video class="port-video port-video-lq" autoplay loop muted playsinline poster="https://pelimotion-portfolio.b-cdn.net/Colcci/AMC_TEXTIL_V02_50.jpg">
-            <source src="https://pelimotion-portfolio.b-cdn.net/Colcci/AMC_TEXTIL_V02_preview.mp4" type="video/mp4">
-          </video>
-          <div class="port-card-overlay">
-            <div class="port-card-content">
-              <div class="port-pill-row">
-                <span class="port-format-badge">4:5 FASHION EDITORIAL</span>
-                <span class="port-tag">Fashion • Runway Motion</span>
-                <span class="port-quality-chip">4K MASTER</span>
-              </div>
-              <div class="port-name">Colcci <span class="port-arrow">→</span></div>
-              <p class="port-desc" data-en="High-fashion kinetic typography and luxury visual pacing." data-pt="Tipografia cinética de alta moda e ritmo visual de luxo.">Tipografia cinética de alta moda e ritmo visual de luxo.</p>
-            </div>
-          </div>
-        </a>
-      </div>
-
-      <!-- 03 // ROW 3 (TRIO EXPANDING MOSAIC): BMW MOTORSPORT + FUNKY ROOM + ISLA & PLAYA -->
-      <div class="port-mosaic-row port-row-trio">
-        <!-- BMW MOTORSPORT -->
-        <a href="/portfolio/bmw" class="port-card port-matte-item" style="transition-delay:.2s"
-           data-lq="https://pelimotion-portfolio.b-cdn.net/BMW/BMW_MY%20APP_preview.mp4#t=26"
-           data-hq="https://pelimotion-portfolio.b-cdn.net/BMW/BMW_MY%20APP.mp4"
-           data-res="4K MASTER">
-          <svg class="port-trimpath-svg" viewBox="0 0 100 100" preserveAspectRatio="none"><rect x="0.5" y="0.5" width="99" height="99" fill="none" vector-effect="non-scaling-stroke"></rect></svg>
-          <video class="port-video port-video-lq" autoplay loop muted playsinline poster="https://pelimotion-portfolio.b-cdn.net/BMW/BMW_MY%20APP.jpg">
-            <source src="https://pelimotion-portfolio.b-cdn.net/BMW/BMW_MY%20APP_preview.mp4#t=26" type="video/mp4">
-          </video>
-          <div class="port-card-overlay">
-            <div class="port-card-content">
-              <div class="port-pill-row">
-                <span class="port-format-badge">16:9 CGI CINEMATOGRAPHY</span>
-                <span class="port-tag">Automotive • 3D Systems</span>
-                <span class="port-quality-chip">4K MASTER</span>
-              </div>
-              <div class="port-name">BMW Motorsport <span class="port-arrow">→</span></div>
-              <p class="port-desc" data-en="High-precision automotive CGI, lighting physics, and interface systems." data-pt="CGI automotivo de alta precisão, física de luz e sistemas cinéticos de interface.">CGI automotivo de alta precisão, física de luz e sistemas cinéticos de interface.</p>
-            </div>
-          </div>
-        </a>
-
-        <!-- FUNKY ROOM -->
-        <a href="/portfolio/funky-room" class="port-card port-matte-item" style="transition-delay:.25s"
-           data-lq="https://pelimotion-portfolio.b-cdn.net/Funky%20Room/FUNKY%206%20-%20FUNKED%20UP/Funked%20UP%20%20-%20logo.mp4"
-           data-hq="https://pelimotion-portfolio.b-cdn.net/Funky%20Room/FUNKY%20ROOM%203%20-%20OVERVIEW.mp4"
-           data-res="1080P MASTER">
-          <svg class="port-trimpath-svg" viewBox="0 0 100 100" preserveAspectRatio="none"><rect x="0.5" y="0.5" width="99" height="99" fill="none" vector-effect="non-scaling-stroke"></rect></svg>
-          <video class="port-video port-video-lq" autoplay loop muted playsinline poster="https://pelimotion-portfolio.b-cdn.net/Funky%20Room/FUNKY%206%20-%20FUNKED%20UP/Funked%20UP%20%20-%20logo.jpg">
-            <source src="https://pelimotion-portfolio.b-cdn.net/Funky%20Room/FUNKY%206%20-%20FUNKED%20UP/Funked%20UP%20%20-%20logo.mp4" type="video/mp4">
-          </video>
-          <div class="port-card-overlay">
-            <div class="port-card-content">
-              <div class="port-pill-row">
-                <span class="port-format-badge">STAGE LED • 3D DJ SYSTEM</span>
-                <span class="port-tag">Electronic Music • Live Scenography</span>
-                <span class="port-quality-chip">1080P MASTER</span>
-              </div>
-              <div class="port-name">Funky Room <span class="port-arrow">→</span></div>
-              <p class="port-desc" data-en="Complete event visual identity, modular LED screens, and teaser campaigns." data-pt="Identidade visual para festival, telas de LED modulares e campanhas de teaser.">Identidade visual para festival, telas de LED modulares e campanhas de teaser.</p>
-            </div>
-          </div>
-        </a>
-
-        <!-- ISLA & PLAYA -->
-        <a href="/portfolio/isla-playa" class="port-card port-matte-item" style="transition-delay:.3s"
-           data-lq="https://pelimotion-portfolio.b-cdn.net/Playa/MANIFESTO/PLAYA_CONCEITO_BOIAS%20AO%20MAR.mp4"
-           data-hq="https://pelimotion-portfolio.b-cdn.net/lsla/MANIFESTO/ISLA%20-%20AFTERMOVIE%20FINAL.mp4"
-           data-res="1080P MASTER">
-          <svg class="port-trimpath-svg" viewBox="0 0 100 100" preserveAspectRatio="none"><rect x="0.5" y="0.5" width="99" height="99" fill="none" vector-effect="non-scaling-stroke"></rect></svg>
-          <video class="port-video port-video-lq" autoplay loop muted playsinline poster="https://pelimotion-portfolio.b-cdn.net/Playa/MANIFESTO/PLAYA_CONCEITO_BOIAS%20AO%20MAR.jpg">
-            <source src="https://pelimotion-portfolio.b-cdn.net/Playa/MANIFESTO/PLAYA_CONCEITO_BOIAS%20AO%20MAR.mp4" type="video/mp4">
-          </video>
-          <div class="port-card-overlay">
-            <div class="port-card-content">
-              <div class="port-pill-row">
-                <span class="port-format-badge">SUMMER FESTIVALS &amp; CLUB</span>
-                <span class="port-tag">Experiential • AI Cinema</span>
-                <span class="port-quality-chip">1080P MASTER</span>
-              </div>
-              <div class="port-name">Isla &amp; Playa <span class="port-arrow">→</span></div>
-              <p class="port-desc" data-en="Coastal summer festival branding, beach club manifesto, and generative drinks cinematography." data-pt="Branding para festivais de verão, manifesto praiano e cinematografia generativa.">Branding para festivais de verão, manifesto praiano e cinematografia generativa.</p>
-            </div>
-          </div>
-        </a>
-      </div>
-
-      <!-- 04 // ROW 4 (SOLO PANORAMA): SUZANO -->
-      <div class="port-mosaic-row port-row-solo">
-        <a href="/portfolio/suzano" class="port-card port-matte-item port-card-suzano" style="transition-delay:.35s;"
-           data-lq="https://pelimotion-portfolio.b-cdn.net/Suzano/SUZANO_LETRAS_QUE_TRANSFORMAM_ALTA2_preview.mp4"
-           data-hq="https://pelimotion-portfolio.b-cdn.net/Suzano/SUZANO_LETRAS_QUE_TRANSFORMAM_ALTA2.mp4"
-           data-res="4K MASTER">
-          <svg class="port-trimpath-svg" viewBox="0 0 100 100" preserveAspectRatio="none"><rect x="0.5" y="0.5" width="99" height="99" fill="none" vector-effect="non-scaling-stroke"></rect></svg>
-          <video class="port-video port-video-lq" autoplay loop muted playsinline poster="https://pelimotion-portfolio.b-cdn.net/Suzano/SUZANO_LETRAS_QUE_TRANSFORMAM_ALTA2.jpg">
-            <source src="https://pelimotion-portfolio.b-cdn.net/Suzano/SUZANO_LETRAS_QUE_TRANSFORMAM_ALTA2_preview.mp4" type="video/mp4">
-          </video>
-          <div class="port-card-overlay">
-            <div class="port-card-content">
-              <div class="port-pill-row">
-                <span class="port-format-badge">21:7 PANORAMIC • BRAND SYSTEM</span>
-                <span class="port-tag">Corporate • 3D Motion</span>
-                <span class="port-quality-chip">4K MASTER</span>
-              </div>
-              <div class="port-name">Suzano // Letras que Transformam <span class="port-arrow">→</span></div>
-              <p class="port-desc" data-en="Strategic typographic transformation and volumetric letter animations for global bio-industry leader." data-pt="Transformação tipográfica estratégica e animações volumétricas para líder global do setor.">Transformação tipográfica estratégica e animações volumétricas para líder global do setor.</p>
-            </div>
-          </div>
-        </a>
-      </div>
+    <div class="work-row r916" data-reveal-group>
+      <a class="work-card" href="/portfolio/eqi" data-reveal data-motion="enter scene" data-cursor="▸ Assistir"
+         data-title="EQI Investimentos — Cirque du Soleil" data-meta-pt="Filme de evento · 9:16" data-meta-en="Event film · 9:16"
+         data-full="https://pelimotion-portfolio.b-cdn.net/EQI/EQI_Making%20Of_Cirque_du_Soleil.mp4" data-poster="https://pelimotion-portfolio.b-cdn.net/EQI/EQI_Making%20Of_Cirque_du_Soleil.jpg" data-aspect="9 / 16">
+        <div class="work-media"><video muted loop playsinline preload="none" data-poster="https://pelimotion-portfolio.b-cdn.net/EQI/EQI_Making%20Of_Cirque_du_Soleil.jpg" data-src="https://pelimotion-portfolio.b-cdn.net/EQI/EQI_Making%20Of_Cirque_du_Soleil_preview.mp4"></video><span class="work-scrub"><i></i></span></div>
+        <div class="work-info"><span class="work-client">EQI</span><span class="work-what">Cirque du Soleil</span><span class="work-fmt">9:16</span></div>
+      </a>
+      <a class="work-card" href="/portfolio/funky-room" data-reveal data-motion="enter scene" data-cursor="▸ Assistir"
+         data-title="Funky Room — Identidade de festival" data-meta-pt="Identidade em movimento · Visuais de palco · 9:16" data-meta-en="Motion identity · Stage visuals · 9:16"
+         data-full="https://pelimotion-portfolio.b-cdn.net/Funky%20Room/FUNKY%20ROOM%203%20-%20OVERVIEW.mp4" data-poster="https://pelimotion-portfolio.b-cdn.net/Funky%20Room/FUNKY%20ROOM%203%20-%20OVERVIEW.jpg" data-aspect="9 / 16">
+        <div class="work-media"><video muted loop playsinline preload="none" data-poster="https://pelimotion-portfolio.b-cdn.net/Funky%20Room/FUNKY%20ROOM%203%20-%20OVERVIEW.jpg" data-src="https://pelimotion-portfolio.b-cdn.net/Funky%20Room/FUNKY%20ROOM%203%20-%20OVERVIEW_preview.mp4"></video><span class="work-scrub"><i></i></span></div>
+        <div class="work-info"><span class="work-client">Funky Room</span><span class="work-what" data-pt="Identidade de festival" data-en="Festival identity">Identidade de festival</span><span class="work-fmt">9:16</span></div>
+      </a>
+      <a class="work-card" href="/portfolio/isla-playa" data-reveal data-motion="enter scene" data-cursor="▸ Assistir"
+         data-title="Isla — Aftermovie oficial" data-meta-pt="Branding de festival · Filme · 9:16" data-meta-en="Festival branding · Film · 9:16"
+         data-full="https://pelimotion-portfolio.b-cdn.net/lsla/MANIFESTO/ISLA%20-%20AFTERMOVIE%20FINAL.mp4" data-poster="https://pelimotion-portfolio.b-cdn.net/lsla/MANIFESTO/ISLA%20-%20AFTERMOVIE%20FINAL.jpg" data-aspect="9 / 16">
+        <div class="work-media"><video muted loop playsinline preload="none" data-poster="https://pelimotion-portfolio.b-cdn.net/lsla/MANIFESTO/ISLA%20-%20AFTERMOVIE%20FINAL.jpg" data-src="https://pelimotion-portfolio.b-cdn.net/lsla/MANIFESTO/ISLA%20-%20AFTERMOVIE%20FINAL_preview.mp4"></video><span class="work-scrub"><i></i></span></div>
+        <div class="work-info"><span class="work-client">Isla</span><span class="work-what">Aftermovie</span><span class="work-fmt">9:16</span></div>
+      </a>
+      <a class="work-card" href="/portfolio/isla-playa" data-reveal data-motion="enter scene" data-cursor="▸ Assistir"
+         data-title="Playa — Boias ao Mar" data-meta-pt="Filme conceito · 9:16" data-meta-en="Concept film · 9:16"
+         data-full="https://pelimotion-portfolio.b-cdn.net/Playa/MANIFESTO/PLAYA_CONCEITO_BOIAS%20AO%20MAR.mp4" data-poster="https://pelimotion-portfolio.b-cdn.net/Playa/MANIFESTO/PLAYA_CONCEITO_BOIAS%20AO%20MAR.jpg" data-aspect="9 / 16">
+        <div class="work-media"><video muted loop playsinline preload="none" data-poster="https://pelimotion-portfolio.b-cdn.net/Playa/MANIFESTO/PLAYA_CONCEITO_BOIAS%20AO%20MAR.jpg" data-src="https://pelimotion-portfolio.b-cdn.net/Playa/MANIFESTO/PLAYA_CONCEITO_BOIAS%20AO%20MAR_preview.mp4"></video><span class="work-scrub"><i></i></span></div>
+        <div class="work-info"><span class="work-client">Playa</span><span class="work-what" data-pt="Boias ao Mar — filme conceito" data-en="Boias ao Mar — concept film">Boias ao Mar — filme conceito</span><span class="work-fmt">9:16</span></div>
+      </a>
     </div>
+  </div>
+
+  <div class="work-more" data-reveal>
+    <span data-pt="Mais de 25 marcas e centenas de peças no portfólio completo." data-en="25+ brands and hundreds of pieces in the full portfolio.">Mais de 25 marcas e centenas de peças no portfólio completo.</span>
+    <a href="/portfolio" class="btn btn-ghost" data-pt="Abrir portfólio <span class='arr' aria-hidden='true'>→</span>" data-en="Open portfolio <span class='arr' aria-hidden='true'>→</span>">Abrir portfólio <span class="arr" aria-hidden="true">→</span></a>
   </div>
 </section>
 
-<!-- CONTACT -->
-<section id="contact">
-  <div class="container">
-    <div class="contact-grid">
-      <div class="reveal">
-        <div class="about-label" data-en="03 — Contact &amp; Proposals" data-pt="03 — Contato &amp; Propostas">03 — Contato &amp; Propostas</div>
-        <h2 class="contact-title" id="contact-title" data-en="Bora conversar.<br><em>Move your brand.</em>" data-pt="Bora conversar.<br><em>Mova sua marca.</em>">Bora conversar.<br><em>Mova sua marca.</em></h2>
-        <p class="contact-sub" id="contact-sub" data-en="Open to creative direction, high-level collaborations, and strategic briefs. Working globally from Rio de Janeiro." data-pt="Aberto a direção criativa, colaborações de alto nível e projetos de escala. Atuação global a partir do Rio de Janeiro.">Aberto a direção criativa, colaborações de alto nível e projetos de escala. Atuação global a partir do Rio de Janeiro.</p>
-        
-        <div class="contact-actions-cluster">
-          <a href="/bora" class="btn-budget-hero" data-en="Custom Proposal <span>→</span>" data-pt="Orçamento Personalizado <span>→</span>">
-            <span>Orçamento Personalizado</span>
-            <span class="btn-arrow">→</span>
-          </a>
-          <a href="https://wa.me/5547999664274?text=Ol%C3%A1%20Felipe%2C%20gostaria%20de%20conversar%20sobre%20um%20projeto%20com%20a%20Pelimotion." target="_blank" class="btn-wa-quick" aria-label="WhatsApp Direto" title="WhatsApp Direto">
-            <svg class="wa-white-icon" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
-            </svg>
-            <span>WhatsApp</span>
-          </a>
-        </div>
 
-        <a href="mailto:hello@pelimotion.art" class="contact-email" id="contact-email">hello@pelimotion.art</a>
-        <div class="contact-links">
-          <a href="https://linkedin.com/in/pelife" target="_blank" class="contact-link">LinkedIn <span>↗</span></a>
-          <a href="https://behance.net/pelimotion" target="_blank" class="contact-link">Behance <span>↗</span></a>
-          <a href="https://instagram.com/pelimotion" target="_blank" class="contact-link">Instagram <span>↗</span></a>
-        </div>
+<!-- ═══ 02 SERVIÇOS ═══ -->
+<section class="section" id="servicos" aria-labelledby="svc-title">
+  <header class="sec-head" data-draw>
+    <span class="label" data-reveal data-pt="02 — Serviços" data-en="02 — Services">02 — Serviços</span>
+    <h2 class="sec-title" id="svc-title" data-reveal data-split data-pt="Do motion kit à sala imersiva." data-en="From motion kit to immersive room.">Do motion kit à sala imersiva.</h2>
+  </header>
+  <ol class="services" data-reveal-group>
+    <li class="service" data-reveal data-motion="enter base">
+      <span class="svc-idx">01</span>
+      <h3 class="svc-title" data-pt="Motion system e motion kit" data-en="Motion system &amp; motion kit">Motion system e motion kit</h3>
+      <p class="svc-desc" data-pt="O sistema de movimento da marca — princípios, ritmo, logo animado e toolkit — ou um motion media kit direto ao ponto, conforme o momento da marca." data-en="Your brand&#39;s motion system — principles, rhythm, logo animation and toolkit — or a straight-to-the-point motion media kit, depending on where the brand is.">O sistema de movimento da marca — princípios, ritmo, logo animado e toolkit — ou um motion media kit direto ao ponto, conforme o momento da marca.</p>
+      <ul class="svc-list" data-pt="<li>Princípios de movimento</li><li>Logo animado e idents</li><li>Motion media kit</li><li>Toolkit (AE · Figma · Lottie)</li>" data-en="<li>Motion principles</li><li>Logo animation &amp; idents</li><li>Motion media kit</li><li>Toolkit (AE · Figma · Lottie)</li>"><li>Princípios de movimento</li><li>Logo animado e idents</li><li>Motion media kit</li><li>Toolkit (AE · Figma · Lottie)</li></ul>
+    </li>
+    <li class="service" data-reveal data-motion="enter base">
+      <span class="svc-idx">02</span>
+      <h3 class="svc-title" data-pt="Campanhas e desdobramentos" data-en="Campaigns &amp; roll-outs">Campanhas e desdobramentos</h3>
+      <p class="svc-desc" data-pt="Da ideia ao filme e a todos os formatos sem perder a assinatura — com captação quando a campanha pede." data-en="From idea to film to every format without losing the signature — with live-action shoots when the campaign calls for it.">Da ideia ao filme e a todos os formatos sem perder a assinatura — com captação quando a campanha pede.</p>
+      <ul class="svc-list" data-pt="<li>Filme master</li><li>Captação de vídeo</li><li>Cortes 9:16 · 1:1 · 4:5</li><li>DOOH e LED</li>" data-en="<li>Master film</li><li>Video shoots</li><li>9:16 · 1:1 · 4:5 cuts</li><li>DOOH &amp; LED</li>"><li>Filme master</li><li>Captação de vídeo</li><li>Cortes 9:16 · 1:1 · 4:5</li><li>DOOH e LED</li></ul>
+    </li>
+    <li class="service" data-reveal data-motion="enter base">
+      <span class="svc-idx">03</span>
+      <h3 class="svc-title" data-pt="CGI e filme" data-en="CGI &amp; film">CGI e filme</h3>
+      <p class="svc-desc" data-pt="Direção e produção 3D para lançamentos, produtos e eventos — com luz, material e câmera tratados como linguagem da marca." data-en="3D direction and production for launches, products and events — with light, material and camera treated as brand language.">Direção e produção 3D para lançamentos, produtos e eventos — com luz, material e câmera tratados como linguagem da marca.</p>
+      <ul class="svc-list" data-pt="<li>Product CGI</li><li>Aberturas e vinhetas</li><li>Visuais de palco e LED</li><li>Filmes conceito</li>" data-en="<li>Product CGI</li><li>Openers &amp; bumpers</li><li>Stage &amp; LED visuals</li><li>Concept films</li>"><li>Product CGI</li><li>Aberturas e vinhetas</li><li>Visuais de palco e LED</li><li>Filmes conceito</li></ul>
+    </li>
+    <li class="service" data-reveal data-motion="enter base">
+      <span class="svc-idx">04</span>
+      <h3 class="svc-title" data-pt="Eventos e experiências" data-en="Events &amp; experiences">Eventos e experiências</h3>
+      <p class="svc-desc" data-pt="Conteúdo para o momento ao vivo: cobertura, transmissão em telões, live display e salas imersivas." data-en="Content for the live moment: event coverage, big-screen broadcast, live display and immersive rooms.">Conteúdo para o momento ao vivo: cobertura, transmissão em telões, live display e salas imersivas.</p>
+      <ul class="svc-list" data-pt="<li>Cobertura de eventos</li><li>Transmissão em telões</li><li>Live display</li><li>Salas imersivas</li>" data-en="<li>Event coverage</li><li>Big-screen broadcast</li><li>Live display</li><li>Immersive rooms</li>"><li>Cobertura de eventos</li><li>Transmissão em telões</li><li>Live display</li><li>Salas imersivas</li></ul>
+    </li>
+    <li class="service" data-reveal data-motion="enter base">
+      <span class="svc-idx">05</span>
+      <h3 class="svc-title" data-pt="Parceria com agências e produtoras" data-en="Agency &amp; production partnership">Parceria com agências e produtoras</h3>
+      <p class="svc-desc" data-pt="Um núcleo de motion para agências, produtoras e houses de marca — do animatic de pitch à entrega final, com ou sem a nossa assinatura." data-en="A motion unit for agencies, production companies and in-house brand teams — from pitch animatic to final delivery, with or without our name on it.">Um núcleo de motion para agências, produtoras e houses de marca — do animatic de pitch à entrega final, com ou sem a nossa assinatura.</p>
+      <ul class="svc-list" data-pt="<li>Animatic de pitch</li><li>Produção sob demanda</li><li>White label</li><li>Pipelines com IA</li>" data-en="<li>Pitch animatics</li><li>On-demand production</li><li>White label</li><li>AI pipelines</li>"><li>Animatic de pitch</li><li>Produção sob demanda</li><li>White label</li><li>Pipelines com IA</li></ul>
+    </li>
+  </ol>
+</section>
+
+<!-- ═══ 03 COMO TRABALHAMOS ═══ -->
+<section class="section" id="processo" aria-labelledby="proc-title">
+  <header class="sec-head" data-draw>
+    <span class="label" data-reveal data-pt="03 — Como trabalhamos" data-en="03 — How we work">03 — Como trabalhamos</span>
+    <h2 class="sec-title" id="proc-title" data-reveal data-split data-pt="Cada projeto pede um formato. Desenhamos o processo para ele." data-en="Every project calls for its own format. We design the process around it.">Cada projeto pede um formato. Desenhamos o processo para ele.</h2>
+  </header>
+  <div class="pr-config" data-reveal>
+    <div class="pr-q">
+      <span class="label" id="pr-who-l" data-pt="Quem chega" data-en="Who comes to us">Quem chega</span>
+      <div class="pr-opts" role="radiogroup" aria-labelledby="pr-who-l">
+        <button type="button" class="pr-opt" role="radio" aria-checked="true" tabindex="0" data-who="marca" data-pt="Marca" data-en="Brand">Marca</button><button type="button" class="pr-opt" role="radio" aria-checked="false" tabindex="-1" data-who="house" data-pt="House de marca" data-en="In-house team">House de marca</button><button type="button" class="pr-opt" role="radio" aria-checked="false" tabindex="-1" data-who="agencia" data-pt="Agência" data-en="Agency">Agência</button><button type="button" class="pr-opt" role="radio" aria-checked="false" tabindex="-1" data-who="produtora" data-pt="Produtora" data-en="Production co.">Produtora</button>
       </div>
-      <div class="contact-right reveal" style="transition-delay:.15s">
-        <div class="contact-info-item">
-          <div class="contact-info-label" data-en="Studio" data-pt="Estúdio">Studio</div>
-          <div class="contact-info-val">Pelimotion Creative Atelier</div>
-        </div>
-        <div class="contact-info-item">
-          <div class="contact-info-label" data-en="Location" data-pt="Localização">Location</div>
-          <div class="contact-info-val" id="contact-location" data-en="Centro · Rio de Janeiro, Brazil (Global Practice)" data-pt="Centro · Rio de Janeiro, Brasil (Atendimento Global)">Centro · Rio de Janeiro, Brasil (Atendimento Global)</div>
-        </div>
-        <div class="contact-info-item" style="border-bottom:none">
-          <div class="contact-info-label" data-en="Disciplines" data-pt="Disciplinas">Disciplines</div>
-          <div class="contact-info-val" data-en="Motion Design · Creative Direction · CGI · Brand Systems · AI Workflows" data-pt="Motion Design · Direção Criativa · CGI · Sistemas de Marca · Workflows de IA">Motion Design · Creative Direction · CGI · Sistemas de Marca · Workflows de IA</div>
-        </div>
+    </div>
+    <div class="pr-q">
+      <span class="label" id="pr-scale-l" data-pt="Escala" data-en="Scale">Escala</span>
+      <div class="pr-opts" role="radiogroup" aria-labelledby="pr-scale-l">
+        <button type="button" class="pr-opt" role="radio" aria-checked="true" tabindex="0" data-scale="remoto" data-pt="Remoto e enxuto" data-en="Lean &amp; remote">Remoto e enxuto</button><button type="button" class="pr-opt" role="radio" aria-checked="false" tabindex="-1" data-scale="local" data-pt="Grande, no local" data-en="Large, on site">Grande, no local</button>
+      </div>
+    </div>
+    <p class="pr-entry" id="pr-entry" aria-live="polite"></p>
+  </div>
+  <div class="pr" id="pr">
+    <div class="pr-stage" data-motion="move scene">
+      <canvas id="pr-canvas" aria-hidden="true"></canvas>
+      <div class="pr-labels" aria-hidden="true"></div>
+      <div class="pr-hud"><span class="pr-hud-n num" aria-hidden="true">01</span><span class="pr-hud-t" aria-hidden="true">Pesquisa e testes</span><span class="pr-tl" role="group" aria-label="Etapas do processo" data-pt-label="Etapas do processo" data-en-label="Process steps"><button type="button" class="pr-clip" data-go="0" aria-label="Pesquisa e testes"><i></i></button><button type="button" class="pr-clip" data-go="1" aria-label="Pré-produção"><i></i></button><button type="button" class="pr-clip" data-go="2" aria-label="Time e estrutura"><i></i></button><button type="button" class="pr-clip" data-go="3" aria-label="Produção e entrega"><i></i></button></span></div>
+    </div>
+    <ol class="pr-steps">
+      <li class="pr-step" data-step="0"><span class="pr-n num">01</span><h3 data-pt="Pesquisa e testes" data-en="Research &amp; tests">Pesquisa e testes</h3><p data-pt="Antes de decidir, investigamos marca, público e contexto. Depois testamos linguagem, técnica e curva até a direção se provar." data-en="Before deciding, we study the brand, the audience and the context. Then we test language, technique and timing until the direction proves itself.">Antes de decidir, investigamos marca, público e contexto. Depois testamos linguagem, técnica e curva até a direção se provar.</p><ul class="pr-out"><li data-pt="Território e referências" data-en="Territory &amp; references">Território e referências</li><li data-pt="Testes de linguagem e técnica" data-en="Language &amp; technique tests">Testes de linguagem e técnica</li><li data-pt="Direção escolhida" data-en="Chosen direction">Direção escolhida</li></ul></li>
+      <li class="pr-step" data-step="1"><span class="pr-n num">02</span><h3 data-pt="Pré-produção completa" data-en="Full pre-production">Pré-produção completa</h3><p data-pt="Roteiro, storyboard, direção de arte e cronograma. É aqui que escolhemos a tecnologia e a entrega certas para o problema — não para o portfólio." data-en="Script, storyboard, art direction and schedule. This is where we choose the right technology and deliverable for the problem — not for the portfolio.">Roteiro, storyboard, direção de arte e cronograma. É aqui que escolhemos a tecnologia e a entrega certas para o problema — não para o portfólio.</p><ul class="pr-out"><li data-pt="Roteiro e storyboard" data-en="Script &amp; storyboard">Roteiro e storyboard</li><li data-pt="Direção de arte" data-en="Art direction">Direção de arte</li><li data-pt="Cronograma" data-en="Schedule">Cronograma</li><li data-pt="Tecnologia e formato" data-en="Technology &amp; format">Tecnologia e formato</li></ul></li>
+      <li class="pr-step" data-step="2"><span class="pr-n num">03</span><h3 data-pt="Time e estrutura sob medida" data-en="Tailored team &amp; setup">Time e estrutura sob medida</h3><p data-pt="Montamos o time e a infraestrutura que o projeto pede: um núcleo remoto e enxuto ou uma equipe grande no local." data-en="We assemble the team and infrastructure the project needs: a lean remote core or a large crew on site.">Montamos o time e a infraestrutura que o projeto pede: um núcleo remoto e enxuto ou uma equipe grande no local.</p><p class="pr-live"><span class="label" data-pt="Time deste cenário" data-en="Team for this scenario">Time deste cenário</span><span id="pr-team"></span></p></li>
+      <li class="pr-step" data-step="3"><span class="pr-n num">04</span><h3 data-pt="Produção e entrega" data-en="Production &amp; delivery">Produção e entrega</h3><p data-pt="Do motion system ao media kit, da campanha com captação a eventos, telões, live display e salas imersivas — no formato e no lugar certos." data-en="From motion system to media kit, from a campaign with a shoot to events, big screens, live display and immersive rooms — in the right format and place.">Do motion system ao media kit, da campanha com captação a eventos, telões, live display e salas imersivas — no formato e no lugar certos.</p><p class="pr-live"><span class="label" data-pt="Entregas deste cenário" data-en="Deliverables for this scenario">Entregas deste cenário</span><span id="pr-deliv"></span></p></li>
+    </ol>
+  </div>
+  <div class="pr-foot" data-reveal>
+    <p class="svc-note" data-pt="Cada projeto começa com um briefing curto. Sem tabela de preço: o escopo é desenhado para o que a sua marca precisa mover." data-en="Every project starts with a short brief. No price list: scope is designed around what your brand needs to move.">Cada projeto começa com um briefing curto. Sem tabela de preço: o escopo é desenhado para o que a sua marca precisa mover.</p>
+    <a class="btn btn-primary" href="/bora" data-pt="Desenhar o meu projeto" data-en="Design my project">Desenhar o meu projeto</a>
+  </div>
+</section>
 
-        <!-- Minimalist Realistic Monochrome Map (Centro do Rio) & Hover Reveal -->
-        <div class="contact-map-wrapper">
-          <a href="https://wa.me/5547999664274?text=Ol%C3%A1%20Felipe%2C%20gostaria%20de%20marcar%20um%20hor%C3%A1rio%20para%20bater%20um%20papo%20e%20conhecer%20a%20casa%20da%20Pelimotion%20no%20Centro%20do%20Rio." 
-             target="_blank" 
-             class="contact-map-card"
-             id="studio-map-trigger"
-             data-msg-pt="Olá Felipe, gostaria de marcar um horário para bater um papo e conhecer a casa da Pelimotion no Centro do Rio."
-             data-msg-en="Hello Felipe, I would like to schedule a time to chat and visit Pelimotion's studio in Downtown Rio.">
-            <div class="map-visual-frame">
-              <svg class="map-svg-art" viewBox="0 0 460 210" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+<!-- ═══ 03 ESTÚDIO ═══ -->
+<section class="section" id="estudio" aria-labelledby="studio-title">
+  <span id="about" class="vh"></span>
+  <header class="sec-head" data-draw>
+    <span class="label" data-reveal data-pt="04 — Estúdio" data-en="04 — Studio">04 — Estúdio</span>
+  </header>
+  <div class="studio">
+    <figure class="portrait" data-reveal data-motion="enter scene">
+      <img src="/assets/avatar_web.jpg" alt="Felipe Conceição, fundador e diretor criativo da Pelimotion" loading="lazy" decoding="async" width="800" height="800">
+      <figcaption><span>Felipe Conceição</span><span data-pt="Direção criativa" data-en="Creative direction">Direção criativa</span></figcaption>
+    </figure>
+    <div class="studio-copy" data-reveal-group>
+      <h2 class="studio-title" id="studio-title" data-reveal data-split data-pt="Um diretor no seu projeto, do briefing à entrega." data-en="One director on your project, from brief to delivery.">Um diretor no seu projeto, do briefing à entrega.</h2>
+      <p data-reveal data-pt="A Pelimotion é dirigida por Felipe Conceição, formado em Produção Audiovisual e há mais de 8 anos desenhando como marcas se movem. Cada projeto tem a direção dele do conceito à última versão, com especialistas em 3D, simulação e pipelines de IA reunidos conforme o escopo." data-en="Pelimotion is led by Felipe Conceição, trained in Audiovisual Production and designing how brands move for over 8 years. He directs every project from concept to final version, with 3D, simulation and AI-pipeline specialists brought in to fit the scope.">A Pelimotion é dirigida por Felipe Conceição, formado em Produção Audiovisual e há mais de 8 anos desenhando como marcas se movem. Cada projeto tem a direção dele do conceito à última versão, com especialistas em 3D, simulação e pipelines de IA reunidos conforme o escopo.</p>
+      <p data-reveal data-pt="Antes do motion veio a música — daí o cuidado com tempo, ritmo e corte em tudo o que sai do estúdio." data-en="Before motion came music — hence the care for timing, rhythm and the cut in everything the studio ships.">Antes do motion veio a música — daí o cuidado com tempo, ritmo e corte em tudo o que sai do estúdio.</p>
+      <div class="facts" data-reveal>
+        <div class="fact"><div class="fact-num"><span data-count="8" data-pad="2">08</span><sup>+</sup></div><div class="fact-label" data-pt="anos de prática" data-en="years of practice">anos de prática</div></div>
+        <div class="fact"><div class="fact-num"><span data-count="40">40</span><sup>+</sup></div><div class="fact-label" data-pt="campanhas de marca" data-en="brand campaigns">campanhas de marca</div></div>
+        <div class="fact"><div class="fact-num"><span data-count="12">12</span></div><div class="fact-label" data-pt="países com peças veiculadas" data-en="countries with work on air">países com peças veiculadas</div></div>
+      </div>
+      <div class="studio-links" data-reveal>
+        <a href="/curriculum" class="link-arrow" data-pt="Currículo completo <span class='arr-ne' aria-hidden='true'>↗</span>" data-en="Full résumé <span class='arr-ne' aria-hidden='true'>↗</span>">Currículo completo <span class="arr-ne" aria-hidden="true">↗</span></a>
+        <span class="studio-aside" data-pt="Projeto autoral do fundador: <a href='https://gigantera.xyz' target='_blank' rel='noopener'>Gigantera ↗</a>" data-en="Founder's personal project: <a href='https://gigantera.xyz' target='_blank' rel='noopener'>Gigantera ↗</a>">Projeto autoral do fundador: <a href="https://gigantera.xyz" target="_blank" rel="noopener">Gigantera ↗</a></span>
+      </div>
+    </div>
+  </div>
+
+  <div class="brands">
+    <span class="label" data-reveal data-pt="Marcas com quem trabalhamos" data-en="Brands we've worked with">Marcas com quem trabalhamos</span>
+    <ul class="roster" id="roster" data-reveal data-motion="enter scene">
+      <li><a href="/portfolio/bmw" data-peek="https://pelimotion-portfolio.b-cdn.net/BMW/BMW_MY%20APP.jpg">BMW<sup>↗</sup></a></li>
+      <li>Subaru</li>
+      <li>Hyundai</li>
+      <li>Shell</li>
+      <li>SPFW</li>
+      <li><a href="/portfolio/unibrasil" data-peek="https://pelimotion-portfolio.b-cdn.net/UniBrasil/unibrasil_master_1080p.jpg">UniBrasil<sup>↗</sup></a></li>
+      <li><a href="/portfolio/eqi" data-peek="https://pelimotion-portfolio.b-cdn.net/EQI/EQI_Making%20Of_Cirque_du_Soleil.jpg">EQI<sup>↗</sup></a></li>
+      <li>Motul</li>
+      <li><a href="/portfolio/suzano" data-peek="https://pelimotion-portfolio.b-cdn.net/Suzano/SUZANO_LETRAS_QUE_TRANSFORMAM_ALTA2.jpg">Suzano<sup>↗</sup></a></li>
+      <li>O Boticário</li>
+      <li><a href="/portfolio/colcci" data-peek="https://pelimotion-portfolio.b-cdn.net/Colcci/AMC_TEXTIL_V02.jpg">Colcci<sup>↗</sup></a></li>
+      <li>CAOA Tiggo</li>
+      <li>Movida</li>
+      <li>Rockset</li>
+    </ul>
+    <p class="roster-note" data-reveal data-pt="Nomes com ↗ têm case aberto no portfólio." data-en="Names with ↗ have a public case in the portfolio.">Nomes com ↗ têm case aberto no portfólio.</p>
+  </div>
+  <div class="roster-peek" id="roster-peek" aria-hidden="true"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="" decoding="async" width="240" height="135"></div>
+</section>
+
+<!-- ═══ 04 CONTATO ═══ -->
+<section class="section" id="contato" aria-labelledby="contact-title">
+  <span id="contact" class="vh"></span>
+  <header class="sec-head" data-draw>
+    <span class="label" data-reveal data-pt="05 — Contato" data-en="05 — Contact">05 — Contato</span>
+  </header>
+  <div class="contact">
+    <div class="contact-main" data-reveal-group>
+      <h2 class="contact-title" id="contact-title" data-reveal data-split="chars" data-proximity data-motion="enter scene" data-pt="Bora <em>conversar.</em>" data-en="Let's <em>talk.</em>">Bora <em>conversar.</em></h2>
+      <p data-reveal data-pt="Conte o que a sua marca precisa mover. A gente volta com perguntas, caminhos e um escopo sob medida." data-en="Tell us what your brand needs to move. We'll come back with questions, directions and a tailored scope.">Conte o que a sua marca precisa mover. A gente volta com perguntas, caminhos e um escopo sob medida.</p>
+      <div class="contact-actions" data-reveal>
+        <a href="/bora" class="btn btn-primary" data-motion="enter micro" data-pt="Iniciar um projeto <span class='arr' aria-hidden='true'>→</span>" data-en="Start a project <span class='arr' aria-hidden='true'>→</span>">Iniciar um projeto <span class="arr" aria-hidden="true">→</span></a>
+        <a href="https://wa.me/5547999664274?text=Ol%C3%A1%20Felipe%2C%20gostaria%20de%20conversar%20sobre%20um%20projeto%20com%20a%20Pelimotion." data-pt-href="https://wa.me/5547999664274?text=Ol%C3%A1%20Felipe%2C%20gostaria%20de%20conversar%20sobre%20um%20projeto%20com%20a%20Pelimotion." data-en-href="https://wa.me/5547999664274?text=Hi%20Felipe%2C%20I%27d%20like%20to%20talk%20about%20a%20project%20with%20Pelimotion." target="_blank" rel="noopener" class="btn btn-ghost">WhatsApp <span class="arr-ne" aria-hidden="true">↗</span></a>
+      </div>
+      <nav class="contact-links" data-reveal aria-label="Contato e redes" data-pt-aria="Contato e redes" data-en-aria="Contact and social">
+        <a href="mailto:hello@pelimotion.art">hello@pelimotion.art</a>
+        <a href="https://linkedin.com/in/pelife" target="_blank" rel="noopener">LinkedIn ↗</a>
+        <a href="https://behance.net/pelimotion" target="_blank" rel="noopener">Behance ↗</a>
+        <a href="https://instagram.com/pelimotion" target="_blank" rel="noopener">Instagram ↗</a>
+      </nav>
+    </div>
+
+    <aside class="contact-side" data-reveal-group>
+      <div class="clock" data-reveal>
+        <span class="label" data-pt="Agora no Rio" data-en="Now in Rio">Agora no Rio</span>
+        <div class="clock-time" id="rio-clock" aria-live="off">--:--:--</div>
+        <div class="studio-status"><span id="studio-status" data-pt="Seg–sex, 9h–19h" data-en="Mon–Fri, 9am–7pm">Seg–sex, 9h–19h</span></div>
+      </div>
+      <a href="https://wa.me/5547999664274?text=Ol%C3%A1%20Felipe%2C%20gostaria%20de%20marcar%20um%20hor%C3%A1rio%20para%20conhecer%20a%20Pelimotion%20no%20Centro%20do%20Rio."
+         data-pt-href="https://wa.me/5547999664274?text=Ol%C3%A1%20Felipe%2C%20gostaria%20de%20marcar%20um%20hor%C3%A1rio%20para%20conhecer%20a%20Pelimotion%20no%20Centro%20do%20Rio."
+         data-en-href="https://wa.me/5547999664274?text=Hi%20Felipe%2C%20I%27d%20like%20to%20schedule%20a%20visit%20to%20Pelimotion%20in%20Downtown%20Rio."
+         target="_blank" rel="noopener" class="contact-map-card" data-reveal data-motion="enter base">
+        <div class="map-visual-frame">
+              <svg class="map-svg-art" aria-hidden="true" focusable="false" viewBox="0 0 460 210" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
                 <defs>
                   <radialGradient id="studio-zone-grad" cx="50%" cy="50%" r="50%">
                     <stop offset="0%" stop-color="rgba(255, 255, 255, 0.12)" />
@@ -1164,562 +1027,49 @@ html[data-theme="light"] .port-card-overlay {
                 <!-- Regional Studio Zone (Centro do Rio de Janeiro Demarcation) -->
                 <circle cx="226" cy="118" r="38" fill="url(#studio-zone-grad)" stroke="rgba(255, 255, 255, 0.45)" stroke-width="1" stroke-dasharray="3 3" class="studio-zone-pulse" />
               </svg>
-
-              <!-- Micro-animated Hover Reveal Curtain -->
-              <div class="map-hover-curtain">
-                <div class="map-hover-title" data-en="Come visit our studio ↗" data-pt="Vem conhecer nossa casa ↗">Vem conhecer nossa casa ↗</div>
-                <p class="map-hover-sub" data-en="Schedule a coffee and chat in Downtown Rio" data-pt="Marcar um café e bater um papo no Centro do Rio">Marcar um café e bater um papo no Centro do Rio</p>
-              </div>
-            </div>
-          </a>
+          <div class="map-hover-curtain">
+            <div class="map-hover-title" data-pt="Vem conhecer o estúdio ↗" data-en="Come visit the studio ↗">Vem conhecer o estúdio ↗</div>
+            <p class="map-hover-sub" data-pt="Marque um café no Centro do Rio" data-en="Book a coffee in Downtown Rio">Marque um café no Centro do Rio</p>
+          </div>
         </div>
-      </div>
-    </div>
+        <div class="map-caption"><span data-pt="Centro · Rio de Janeiro" data-en="Downtown · Rio de Janeiro">Centro · Rio de Janeiro</span><span>22°54′S 43°10′W</span></div>
+      </a>
+    </aside>
   </div>
 </section>
 
-<footer class="site-footer">
-  <div style="display:flex;align-items:center;gap:1.5rem;flex-wrap:wrap;">
-    <span id="footer-copy">© 2026 Pelimotion Hub — Rio de Janeiro</span>
-    <span style="display:inline-flex;align-items:center;gap:1rem;">
-      <a href="/privacidade" data-en="Privacy" data-pt="Privacidade" style="color:var(--fg3);text-decoration:none;transition:color .2s;" onmouseover="this.style.color='var(--fg)'" onmouseout="this.style.color='var(--fg3)'">Privacidade</a>
-      <a href="/termos" data-en="Terms" data-pt="Termos" style="color:var(--fg3);text-decoration:none;transition:color .2s;" onmouseover="this.style.color='var(--fg)'" onmouseout="this.style.color='var(--fg3)'">Termos</a>
-    </span>
-  </div>
-  <span data-en="Motion Branding &amp; Creative Direction" data-pt="Motion Branding &amp; Direção Criativa">Motion Branding &amp; Creative Direction</span>
+</main>
+
+<footer class="footer">
+  <span>© <span data-year>2026</span> Pelimotion · Rio de Janeiro</span>
+  <nav aria-label="Rodapé" data-pt-aria="Rodapé" data-en-aria="Footer">
+    <a href="/privacidade" data-pt="Privacidade" data-en="Privacy">Privacidade</a>
+    <a href="/termos" data-pt="Termos" data-en="Terms">Termos</a>
+    <button type="button" data-system-toggle aria-pressed="false" data-pt="Sistema de movimento" data-en="Motion system">Sistema de movimento</button>
+    <a href="#top" data-pt="Voltar ao topo ↑" data-en="Back to top ↑">Voltar ao topo ↑</a>
+  </nav>
 </footer>
 
-<div id="plm-cursor" aria-hidden="true"></div>
-
-<script>
-// ── Nav scroll state & Center Dock Transition ──
-const nav = document.getElementById('site-nav');
-const heroSection = document.getElementById('hero');
-function handleNavScroll() {
-  const threshold = heroSection ? (heroSection.offsetHeight * 0.45) : 80;
-  nav.classList.toggle('scrolled', window.scrollY > threshold);
-}
-window.addEventListener('scroll', handleNavScroll, { passive: true });
-handleNavScroll();
-
-// ── Cursor ──
-const cur = document.getElementById('plm-cursor');
-if(cur && window.matchMedia('(hover:hover)').matches){
-  window.addEventListener('mousemove', e => {
-    cur.style.left = e.clientX+'px';
-    cur.style.top = e.clientY+'px';
-    cur.classList.toggle('hover', !!e.target.closest('a,button'));
-  }, {passive:true});
-}
-
-// ── Reveal on scroll ──
-const revealObs = new IntersectionObserver(entries => {
-  entries.forEach(e => { if(e.isIntersecting) { e.target.classList.add('visible'); revealObs.unobserve(e.target); } });
-}, {threshold:0.1});
-document.querySelectorAll('.reveal').forEach(el => revealObs.observe(el));
-
-// ── HERO VIDEO REEL LOGIC & PARALLAX ──
-document.addEventListener("DOMContentLoaded", () => {
-    const video = document.getElementById('hero-reel');
-    const wrap = document.getElementById('hero-reel-wrap');
-    if(!video || !wrap) return;
-    
-    let isLoaded = false;
-    const playAndReveal = () => {
-        if(isLoaded) return;
-        isLoaded = true;
-        video.play().then(() => { wrap.classList.add('loaded'); }).catch(e => { wrap.classList.add('loaded'); });
-    };
-
-    video.addEventListener('canplaythrough', playAndReveal);
-    video.addEventListener('loadeddata', () => { setTimeout(playAndReveal, 300); });
-    setTimeout(playAndReveal, 1200); // Fallback
-
-    window.addEventListener('scroll', () => {
-        const scroll = window.scrollY;
-        const heroHeight = window.innerHeight;
-        if(wrap.classList.contains('loaded')) {
-            if (scroll > 10) {
-                const maxInset = window.innerWidth > 768 ? 3 : 1.5;
-                const progress = Math.min(scroll / (heroHeight * 0.6), 1);
-                const currentInset = progress * maxInset;
-                const currentRadius = progress * 16;
-                wrap.style.clipPath = `inset(${currentInset}% ${currentInset}% ${currentInset}% ${currentInset}% round ${currentRadius}px)`;
-                video.style.transform = `translateY(${scroll * 0.25}px)`;
-            } else {
-                wrap.style.clipPath = `inset(0 0 0 0 round 0px)`;
-                video.style.transform = `translateY(0)`;
-            }
-        }
-    }, { passive: true });
-
-    // ── PROXIMITY PROTECTION ──
-    const hero = document.getElementById('hero');
-    const protectItems = document.querySelectorAll('.hero-eyebrow, .hero-desc');
-    if(hero) {
-        hero.addEventListener('mousemove', (e) => {
-            protectItems.forEach(item => {
-                const rect = item.getBoundingClientRect();
-                const centerX = rect.left + rect.width / 2;
-                const centerY = rect.top + rect.height / 2;
-                const dist = Math.sqrt(Math.pow(e.clientX - centerX, 2) + Math.pow(e.clientY - centerY, 2));
-                const threshold = 120;
-                if(dist < threshold) {
-                    item.style.background = 'var(--bg)';
-                    item.style.color = 'var(--fg)';
-                } else {
-                    item.style.background = 'transparent';
-                    item.style.color = item.classList.contains('hero-eyebrow') ? 'var(--fg)' : 'var(--fg2)';
-                }
-            });
-        }, { passive: true });
-        hero.addEventListener('mouseleave', () => {
-            protectItems.forEach(item => {
-                item.style.background = 'transparent';
-                item.style.color = item.classList.contains('hero-eyebrow') ? 'var(--fg)' : 'var(--fg2)';
-            });
-        });
-    }
-});
-
-// ── BILINGUAL SYSTEM (Synchronous, Deterministic, No Race Conditions) ──
-window._PLM_LANG = localStorage.getItem('plm-lang') || 'pt';
-
-function applyLang(lang) {
-  window._PLM_LANG = lang;
-  localStorage.setItem('plm-lang', lang);
-
-  document.querySelectorAll('[data-en][data-pt]').forEach(el => {
-    const text = lang === 'pt' ? el.getAttribute('data-pt') : el.getAttribute('data-en');
-    if (text !== null) el.innerHTML = text;
-  });
-
-  document.querySelectorAll('a.hero-cta[data-en], a.section-link[data-en]').forEach(el => {
-    const text = lang === 'pt' ? el.getAttribute('data-pt') : el.getAttribute('data-en');
-    el.innerHTML = `${text} <span>→</span>`;
-  });
-
-  const ptOpt = document.getElementById('lang-opt-pt');
-  const enOpt = document.getElementById('lang-opt-en');
-  if (ptOpt && enOpt) {
-    ptOpt.classList.toggle('active', lang === 'pt');
-    enOpt.classList.toggle('active', lang === 'en');
-  }
-
-  const mapTrigger = document.getElementById('studio-map-trigger');
-  if (mapTrigger) {
-    const msg = lang === 'pt' ? mapTrigger.getAttribute('data-msg-pt') : mapTrigger.getAttribute('data-msg-en');
-    if (msg) mapTrigger.href = `https://wa.me/5547999664274?text=${encodeURIComponent(msg)}`;
-  }
-
-  document.documentElement.setAttribute('lang', lang === 'pt' ? 'pt-BR' : 'en');
-}
-
-function toggleLanguage() {
-  applyLang(window._PLM_LANG === 'en' ? 'pt' : 'en');
-}
-
-document.addEventListener('DOMContentLoaded', () => {
-  applyLang(window._PLM_LANG);
-
-  // ── PORTFOLIO MATTE REVEAL & REACTIVE VECTOR TRIM-PATH ──
-  const portObserver = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('revealed');
-        portObserver.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.05, rootMargin: '250px 0px' });
-
-  document.querySelectorAll('.port-card').forEach(el => {
-    el.classList.add('port-init');
-    portObserver.observe(el);
-  });
-
-  // Fail-safe ensure visible after 1.2s
-  setTimeout(() => {
-    document.querySelectorAll('.port-card').forEach(el => el.classList.add('revealed'));
-  }, 1200);
-
-  document.querySelectorAll('.port-card').forEach(card => {
-    card.addEventListener('mousemove', (e) => {
-      const rect = card.getBoundingClientRect();
-      const x = (e.clientX - rect.left) / rect.width;
-      const y = (e.clientY - rect.top) / rect.height;
-      const angle = Math.atan2(y - 0.5, x - 0.5);
-      const normalized = (angle + Math.PI) / (Math.PI * 2);
-      const offset = Math.round(normalized * 800);
-      card.style.setProperty('--trim-offset', `${offset}px`);
-    }, { passive: true });
-  });
-});
-
-// ── HERO 3D VOLUMETRIC PARTICLE LOADER (80/80 KINETIC CURVES) ──
-(function(){
-  const canvas = document.getElementById('hero-reactive-canvas');
-  if(!canvas) return;
-  const ctx = canvas.getContext('2d');
-  if(!ctx) return;
-
-  let width = 0, height = 0, dpr = 1;
-  let animId = null;
-  let time = 0;
-
-  // 3D Particles Lattice
-  const particleCount = 380;
-  const particles = [];
-  for (let i = 0; i < particleCount; i++) {
-    const theta = Math.random() * Math.PI * 2;
-    const phi = (Math.random() - 0.5) * Math.PI;
-    const rad = 110 + Math.random() * 150;
-    const ox = rad * Math.cos(phi) * Math.cos(theta);
-    const oy = rad * Math.sin(phi);
-    const oz = rad * Math.cos(phi) * Math.sin(theta);
-    particles.push({
-      x: ox, y: oy, z: oz,
-      ox, oy, oz,
-      vx: 0, vy: 0, vz: 0,
-      size: Math.random() * 1.8 + 1.2,
-      baseAlpha: Math.random() * 0.4 + 0.5
-    });
-  }
-
-  let rotX = 0, rotY = 0;
-  let targetRotX = 0, targetRotY = 0;
-  let mouse = { x: 0, y: 0, targetX: 0, targetY: 0, vx: 0, vy: 0, speed: 0, active: false };
-
-  function resize() {
-    dpr = Math.min(window.devicePixelRatio || 1, 2);
-    const rect = canvas.getBoundingClientRect();
-    width = rect.width;
-    height = rect.height;
-    canvas.width = Math.floor(width * dpr);
-    canvas.height = Math.floor(height * dpr);
-    ctx.scale(dpr, dpr);
-  }
-
-  window.addEventListener('resize', resize, { passive: true });
-  resize();
-
-  const hero = document.getElementById('hero');
-  if (hero) {
-    hero.addEventListener('mousemove', (e) => {
-      const rect = hero.getBoundingClientRect();
-      const cx = width * 0.5;
-      const cy = height * 0.5;
-      const mx = e.clientX - rect.left;
-      const my = e.clientY - rect.top;
-      mouse.targetX = mx;
-      mouse.targetY = my;
-      mouse.active = true;
-
-      targetRotY = ((mx - cx) / cx) * 0.9;
-      targetRotX = -((my - cy) / cy) * 0.6;
-    }, { passive: true });
-
-    hero.addEventListener('mouseleave', () => {
-      mouse.active = false;
-      targetRotX = 0;
-    });
-
-    hero.addEventListener('click', () => {
-      // 80/80 Explosive pulse on click
-      for (let i = 0; i < particles.length; i++) {
-        const p = particles[i];
-        p.vx += (Math.random() - 0.5) * 22;
-        p.vy += (Math.random() - 0.5) * 22;
-        p.vz += (Math.random() - 0.5) * 22;
-      }
-    });
-  }
-
-  function dismissLoader() {
-    if (canvas.classList.contains('loaded')) return;
-    canvas.classList.add('loaded');
-    setTimeout(() => {
-      if (animId) {
-        cancelAnimationFrame(animId);
-        animId = null;
-      }
-    }, 1300);
-  }
-
-  const video = document.getElementById('hero-reel');
-  if (video) {
-    if (video.readyState >= 3) {
-      setTimeout(dismissLoader, 900);
-    } else {
-      video.addEventListener('playing', () => setTimeout(dismissLoader, 600), { once: true });
-      video.addEventListener('canplaythrough', () => setTimeout(dismissLoader, 800), { once: true });
-    }
-    setTimeout(dismissLoader, 2500); // Safety fallback
-  }
-
-  function draw() {
-    time += 0.016;
-    targetRotY += 0.003; // Gentle ambient revolution
-
-    // 80/80 Easing settle for rotation
-    rotX += (targetRotX - rotX) * 0.07;
-    rotY += (targetRotY - rotY) * 0.07;
-
-    const isLight = document.documentElement.getAttribute('data-theme') === 'light';
-    const bg = isLight ? '#f5f5f5' : '#0a0a0a';
-    const fgRgb = isLight ? '10,10,10' : '240,237,232';
-
-    ctx.fillStyle = bg;
-    ctx.fillRect(0, 0, width, height);
-
-    const cx = width * 0.5;
-    const cy = height * 0.5;
-    const fov = 380;
-
-    const cosY = Math.cos(rotY), sinY = Math.sin(rotY);
-    const cosX = Math.cos(rotX), sinX = Math.sin(rotX);
-
-    // Projected coordinates buffer
-    const projected = [];
-
-    for (let i = 0; i < particles.length; i++) {
-      const p = particles[i];
-
-      // Spring pull to original orbit with 80/80 damping
-      const dOx = p.ox - p.x;
-      const dOy = p.oy - p.y;
-      const dOz = p.oz - p.z;
-      p.vx += dOx * 0.045;
-      p.vy += dOy * 0.045;
-      p.vz += dOz * 0.045;
-
-      p.vx *= 0.82;
-      p.vy *= 0.82;
-      p.vz *= 0.82;
-
-      p.x += p.vx;
-      p.y += p.vy;
-      p.z += p.vz;
-
-      // 3D rotation
-      const x1 = p.x * cosY + p.z * sinY;
-      const z1 = -p.x * sinY + p.z * cosY;
-      const y1 = p.y * cosX - z1 * sinX;
-      const z2 = p.y * sinX + z1 * cosX;
-
-      const depth = z2 + fov;
-      if (depth <= 20) continue;
-
-      const scale = fov / depth;
-      const sx = cx + x1 * scale;
-      const sy = cy + y1 * scale;
-
-      const alphaNorm = Math.min(Math.max((z2 + 200) / 400, 0.15), 0.95);
-      const rad = Math.max(scale * p.size, 0.8);
-
-      projected.push({ sx, sy, z2, scale, rad, alpha: alphaNorm * p.baseAlpha });
-    }
-
-    // Sort by depth for correct 3D volume layering
-    projected.sort((a, b) => b.z2 - a.z2);
-
-    // Render 3D Crystalline Connectors (Brutalist filaments)
-    ctx.lineWidth = 0.5;
-    for (let i = 0; i < projected.length; i += 2) {
-      const p1 = projected[i];
-      for (let j = i + 1; j < Math.min(i + 5, projected.length); j++) {
-        const p2 = projected[j];
-        const dist2D = Math.hypot(p1.sx - p2.sx, p1.sy - p2.sy);
-        if (dist2D < 55) {
-          const lineAlpha = (1 - dist2D / 55) * 0.18;
-          ctx.strokeStyle = `rgba(${fgRgb}, ${lineAlpha})`;
-          ctx.beginPath();
-          ctx.moveTo(p1.sx, p1.sy);
-          ctx.lineTo(p2.sx, p2.sy);
-          ctx.stroke();
-        }
-      }
-    }
-
-    // Render Volumetric Particle Nodes
-    for (let i = 0; i < projected.length; i++) {
-      const p = projected[i];
-      ctx.fillStyle = `rgba(${fgRgb}, ${p.alpha})`;
-      ctx.beginPath();
-      ctx.arc(p.sx, p.sy, p.rad, 0, Math.PI * 2);
-      ctx.fill();
-    }
-
-    animId = requestAnimationFrame(draw);
-  }
-
-  animId = requestAnimationFrame(draw);
-})();
-</script>
-
-<!-- ═══════════════════════════════════════════════════════════════════
-     ADAPTIVE SMART VIDEO QUALITY BUFFER ENGINE
-     Instant LQ Playback -> Intelligent Dwell Pre-buffer -> 4K/Master Seamless Crossfade
-     ═══════════════════════════════════════════════════════════════════ -->
-<script>
-(function initAdaptiveVideoBuffer() {
-  const cards = document.querySelectorAll('.port-card[data-hq]');
-  if (!cards.length) return;
-
-  const MAX_CONCURRENT_UPGRADES = 2;
-  let activeUpgrades = 0;
-  const upgradeQueue = [];
-
-  function processQueue() {
-    if (activeUpgrades >= MAX_CONCURRENT_UPGRADES || !upgradeQueue.length) return;
-    const nextCard = upgradeQueue.shift();
-    upgradeToHQ(nextCard);
-  }
-
-  function upgradeToHQ(card) {
-    if (!card || card.dataset.qualityState === 'upgrading' || card.dataset.qualityState === 'hq') {
-      processQueue();
-      return;
-    }
-
-    const hqSrc = card.dataset.hq;
-    const lqSrc = card.dataset.lq;
-
-    // If no distinct HQ exists or already matching, mark as HQ directly
-    if (!hqSrc || hqSrc === lqSrc) {
-      card.dataset.qualityState = 'hq';
-      processQueue();
-      return;
-    }
-
-    // Check Data Saver or slow connection
-    const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
-    if (conn && (conn.saveData || conn.effectiveType === '2g' || conn.effectiveType === 'slow-2g')) {
-      processQueue();
-      return;
-    }
-
-    card.dataset.qualityState = 'upgrading';
-    activeUpgrades++;
-
-    const lqVideo = card.querySelector('.port-video-lq');
-    const overlay = card.querySelector('.port-card-overlay');
-
-    const hqVideo = document.createElement('video');
-    hqVideo.className = 'port-video port-video-hq';
-    hqVideo.autoplay = true;
-    hqVideo.loop = true;
-    hqVideo.muted = true;
-    hqVideo.playsInline = true;
-    hqVideo.preload = 'auto';
-    hqVideo.style.opacity = '0';
-    hqVideo.src = hqSrc;
-
-    let hasSwapped = false;
-    const performSwap = () => {
-      if (hasSwapped) return;
-      hasSwapped = true;
-
-      try {
-        if (lqVideo && !isNaN(lqVideo.currentTime) && lqVideo.currentTime > 0) {
-          const duration = hqVideo.duration || lqVideo.duration || 10;
-          hqVideo.currentTime = lqVideo.currentTime % duration;
-        }
-
-        const playPromise = hqVideo.play();
-        if (playPromise !== undefined) {
-          playPromise.then(() => {
-            requestAnimationFrame(() => {
-              hqVideo.style.opacity = '1';
-              card.dataset.qualityState = 'hq';
-              activeUpgrades = Math.max(0, activeUpgrades - 1);
-              processQueue();
-
-              setTimeout(() => {
-                if (lqVideo) {
-                  lqVideo.pause();
-                  lqVideo.style.opacity = '0';
-                }
-              }, 600);
-            });
-          }).catch(() => {
-            activeUpgrades = Math.max(0, activeUpgrades - 1);
-            processQueue();
-          });
-        }
-      } catch (err) {
-        console.warn('Smart Video Buffer notice:', err);
-        activeUpgrades = Math.max(0, activeUpgrades - 1);
-        processQueue();
-      }
-    };
-
-    hqVideo.addEventListener('canplaythrough', performSwap, { once: true });
-    // Fallback: If canplay fired and buffer is progressing
-    hqVideo.addEventListener('canplay', () => {
-      setTimeout(() => { if (!hasSwapped) performSwap(); }, 800);
-    }, { once: true });
-
-    // Error recovery: keep LQ running seamlessly
-    hqVideo.addEventListener('error', () => {
-      card.dataset.qualityState = 'failed';
-      activeUpgrades = Math.max(0, activeUpgrades - 1);
-      processQueue();
-    }, { once: true });
-
-    // Insert hqVideo directly behind overlay
-    if (overlay && overlay.parentNode === card) {
-      card.insertBefore(hqVideo, overlay);
-    } else {
-      card.appendChild(hqVideo);
-    }
-  }
-
-  function enqueueUpgrade(card) {
-    if (!card || card.dataset.qualityState) return;
-    if (!upgradeQueue.includes(card)) {
-      upgradeQueue.push(card);
-      processQueue();
-    }
-  }
-
-  // Dwell Observer: 1.2s in viewport triggers upgrade
-  const dwellTimers = new WeakMap();
-
-  if ('IntersectionObserver' in window) {
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        const card = entry.target;
-        if (entry.isIntersecting) {
-          if (!card.dataset.qualityState && !dwellTimers.has(card)) {
-            const timer = setTimeout(() => {
-              enqueueUpgrade(card);
-              dwellTimers.delete(card);
-            }, 1200);
-            dwellTimers.set(card, timer);
-          }
-        } else {
-          if (dwellTimers.has(card)) {
-            clearTimeout(dwellTimers.get(card));
-            dwellTimers.delete(card);
-          }
-        }
-      });
-    }, { threshold: 0.25, rootMargin: '60px 0px' });
-
-    cards.forEach(card => observer.observe(card));
-  }
-
-  // Hover triggers immediate upgrade (0ms dwell)
-  cards.forEach(card => {
-    card.addEventListener('mouseenter', () => {
-      if (dwellTimers.has(card)) {
-        clearTimeout(dwellTimers.get(card));
-        dwellTimers.delete(card);
-      }
-      enqueueUpgrade(card);
-    }, { passive: true });
-  });
-})();
-</script>
+<!-- Player no próprio lugar -->
+<dialog class="player" id="player" aria-label="Player de vídeo">
+  <div class="player-shell">
+    <div class="player-top">
+      <span class="player-count num">01 / 07</span>
+      <button type="button" class="player-btn" data-player="close" data-pt="Fechar <span aria-hidden='true'>✕</span>" data-en="Close <span aria-hidden='true'>✕</span>">Fechar <span aria-hidden="true">✕</span></button>
+    </div>
+    <div class="player-stage"><video class="player-video" controls playsinline preload="metadata"></video></div>
+    <div class="player-bottom">
+      <div><h3 class="player-title"></h3><p class="player-meta"></p></div>
+      <div class="player-nav">
+        <button type="button" class="player-btn" data-player="prev" data-pt="<span aria-hidden='true'>←</span> Anterior" data-en="<span aria-hidden='true'>←</span> Previous"><span aria-hidden="true">←</span> Anterior</button>
+        <button type="button" class="player-btn" data-player="next" data-pt="Próximo <span aria-hidden='true'>→</span>" data-en="Next <span aria-hidden='true'>→</span>">Próximo <span aria-hidden="true">→</span></button>
+        <a class="link-arrow player-case" href="/portfolio" data-pt="Ver case completo <span class='arr' aria-hidden='true'>→</span>" data-en="See full case <span class='arr' aria-hidden='true'>→</span>">Ver case completo <span class="arr" aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<script src="/assets/js/i18n.js"></script>
+<script type="module" src="/assets/js/site.js"></script>
 </body>
 </html>
