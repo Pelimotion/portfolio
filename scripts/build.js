@@ -17,6 +17,7 @@ const itemsToCopy = [
   'style.css',
   'theme.js',
   'robots.txt',
+  '425f7a8c4dbb9bf1b374b194f80769f4.txt', // chave pública do IndexNow (Bing/Yandex)
   'sitemap.xml',
   'logo.png',
   'logo.svg',
