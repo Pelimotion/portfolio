@@ -3,6 +3,12 @@
   "trailingSlash": false,
   "redirects": [
     {
+      "source": "/",
+      "has": [{ "type": "host", "value": "www.pelimotion.art" }],
+      "destination": "https://pelimotion.art/",
+      "permanent": true
+    },
+    {
       "source": "/:path*",
       "has": [{ "type": "host", "value": "www.pelimotion.art" }],
       "destination": "https://pelimotion.art/:path*",
