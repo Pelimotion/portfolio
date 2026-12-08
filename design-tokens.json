@@ -70,8 +70,7 @@
     "full": "9999px"
   },
   "cdn": {
-    "base": "https://pelimotion-portfolio.b-cdn.net",
-    "blog_assets": "https://pelimotion-portfolio.b-cdn.net/blog/assets"
+    "base": "https://pelimotion-portfolio.b-cdn.net"
   },
   "domain": "https://pelimotion.art",
   "brand": {

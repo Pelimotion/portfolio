@@ -212,10 +212,10 @@
 @font-face { font-family: 'Instrument Serif'; font-style: italic; font-weight: 400; font-display: swap; src: url(/assets/fonts/instrument-serif-italic-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
 </style>
 <!-- assets:start (gerado por scripts/stamp-assets.mjs — não editar à mão) -->
-<script type="importmap">{"imports":{"/assets/js/cursor.js":"/assets/js/cursor.js?v=dd24afb961","/assets/js/film/engine.js":"/assets/js/film/engine.js?v=86ef36a282","/assets/js/film/hero-studio.js":"/assets/js/film/hero-studio.js?v=41e706e449","/assets/js/film/process-sets.js":"/assets/js/film/process-sets.js?v=be63d609d3","/assets/js/film/sound.js":"/assets/js/film/sound.js?v=d2b3cdd376","/assets/js/film/studio.js":"/assets/js/film/studio.js?v=fb2fb45779","/assets/js/film/targets.js":"/assets/js/film/targets.js?v=f2407b29de","/assets/js/hero-film.js":"/assets/js/hero-film.js?v=baa9538ed6","/assets/js/i18n.js":"/assets/js/i18n.js?v=f9f0bfdce4","/assets/js/kinetic.js":"/assets/js/kinetic.js?v=298d462ad0","/assets/js/mark.js":"/assets/js/mark.js?v=47d67c3b34","/assets/js/motion.js":"/assets/js/motion.js?v=56dfc105b3","/assets/js/process.js":"/assets/js/process.js?v=2ce4bded07","/assets/js/work.js":"/assets/js/work.js?v=7f381e0f37","/assets/vendor/three.core.js":"/assets/vendor/three.core.js?v=d59abc40c9","/assets/vendor/three.module.min.js":"/assets/vendor/three.module.min.js?v=5c5d191272"}}</script>
+<script type="importmap">{"imports":{"/assets/js/cursor.js":"/assets/js/cursor.js?v=dd24afb961","/assets/js/film/engine.js":"/assets/js/film/engine.js?v=86ef36a282","/assets/js/film/hero-studio.js":"/assets/js/film/hero-studio.js?v=ef66ed8b13","/assets/js/film/process-sets.js":"/assets/js/film/process-sets.js?v=be63d609d3","/assets/js/film/sound.js":"/assets/js/film/sound.js?v=d2b3cdd376","/assets/js/film/studio.js":"/assets/js/film/studio.js?v=fb2fb45779","/assets/js/film/targets.js":"/assets/js/film/targets.js?v=f2407b29de","/assets/js/hero-film.js":"/assets/js/hero-film.js?v=8a4e6b3858","/assets/js/i18n.js":"/assets/js/i18n.js?v=f9f0bfdce4","/assets/js/kinetic.js":"/assets/js/kinetic.js?v=298d462ad0","/assets/js/mark.js":"/assets/js/mark.js?v=47d67c3b34","/assets/js/motion.js":"/assets/js/motion.js?v=56dfc105b3","/assets/js/process.js":"/assets/js/process.js?v=2ce4bded07","/assets/js/work.js":"/assets/js/work.js?v=7f381e0f37","/assets/vendor/three.core.js":"/assets/vendor/three.core.js?v=d59abc40c9","/assets/vendor/three.module.min.js":"/assets/vendor/three.module.min.js?v=5c5d191272"}}</script>
 <link rel="modulepreload" href="/assets/js/motion.js?v=56dfc105b3">
 <link rel="modulepreload" href="/assets/js/cursor.js?v=dd24afb961">
-<link rel="modulepreload" href="/assets/js/hero-film.js?v=baa9538ed6">
+<link rel="modulepreload" href="/assets/js/hero-film.js?v=8a4e6b3858">
 <link rel="modulepreload" href="/assets/js/process.js?v=2ce4bded07">
 <link rel="modulepreload" href="/assets/js/work.js?v=7f381e0f37">
 <link rel="modulepreload" href="/assets/js/kinetic.js?v=298d462ad0">
@@ -350,10 +350,8 @@ html[data-theme="light"] .hf-vig { background: radial-gradient(120% 90% at 50% 4
 .hf-grain { position: absolute; inset: -50%; z-index: 2; pointer-events: none; opacity: .07; mix-blend-mode: overlay; animation: hf-grain .5s steps(4) infinite;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
 @keyframes hf-grain { 25% { transform: translate(-3%, 2%); } 50% { transform: translate(2%, -3%); } 75% { transform: translate(-1%, -2%); } }
-.hf-veil { position: absolute; inset: 0; z-index: 3; pointer-events: none; background: var(--bg); opacity: var(--veil, 0); }
 .hf-hud, .hf-title, .hf-sub, .hf-bar, .hf-hint, .hf-tags { position: absolute; z-index: 5; }
-.hf-hud, .hf-sub { opacity: calc(1 - var(--fade, 0)); }
-.hf-bar { opacity: calc(1 - var(--veil, 0)); }
+.hf-hud { opacity: calc(1 - var(--fade, 0)); }
 .hf-hud { left: var(--m); right: var(--m); top: calc(var(--nav-h) + 22px); display: flex; justify-content: space-between; align-items: center; pointer-events: none; }
 .hf-hud .label, .hf-sub .label, .hf-hint .label { color: var(--fgf3); }
 .hf-hud-l { display: flex; gap: 18px; align-items: center; }
@@ -379,6 +377,10 @@ html.js .hero [data-reveal] { transition-delay: calc(160ms + var(--i, 0) * var(-
 .hf-sub-item p { font-size: clamp(17px, 1.5vw, 23px); line-height: 1.35; letter-spacing: -.01em; color: var(--fgf); text-wrap: balance; }
 .hf-sub-item a { display: inline-block; margin-top: 12px; font-size: 14px; font-weight: 500; color: var(--fgf); border-bottom: 1px solid var(--linef); pointer-events: auto; }
 .hf-sub-item a:hover { border-bottom-color: var(--fgf); }
+.hf-sub-item a + a { margin-left: 24px; }
+.hf-sub-item .hf-sub-note { margin-top: 14px; margin-bottom: 0; }
+.hf-sub-item .hf-sub-note.is-touch { display: none; }
+@media (hover: none) { .hf-sub-item .hf-sub-note { display: none; } .hf-sub-item .hf-sub-note.is-touch { display: block; } }
 .hf-tags { inset: 0; pointer-events: none; }
 .hf-tag { position: absolute; left: 0; top: 0; opacity: 0; font: 500 10.5px/1 var(--f-sans); letter-spacing: .08em; text-transform: uppercase; color: var(--fgf2); white-space: nowrap; transition: opacity var(--t-base) var(--e-enter), color var(--t-micro) linear; will-change: transform; }
 .hf-tag.is-hover { color: var(--fgf); }
@@ -412,7 +414,7 @@ html.js .hero [data-reveal] { transition-delay: calc(160ms + var(--i, 0) * var(-
 .no-film .hf-stage { position: relative; height: auto; min-height: 100svh; display: grid; align-items: end; padding: calc(var(--nav-h) + 40px) var(--m) 56px; background: radial-gradient(80% 60% at 72% 38%, #211d19, #0b0b0b 70%); }
 html[data-theme="light"].no-film .hf-stage { background: radial-gradient(80% 60% at 72% 38%, #ece9e3, #d9d5ce 70%); }
 .no-film .hf-title { position: relative; inset: auto; opacity: 1; transform: none; filter: none; bottom: auto; }
-.no-film .hf-hud, .no-film .hf-sub, .no-film .hf-hint, .no-film .hf-bar, .no-film .hf-tags, .no-film .hf-vig, .no-film .hf-grain, .no-film .hf-veil, .no-film canvas { display: none; }
+.no-film .hf-hud, .no-film .hf-sub, .no-film .hf-hint, .no-film .hf-bar, .no-film .hf-tags, .no-film .hf-vig, .no-film .hf-grain, .no-film canvas { display: none; }
 /* movimento reduzido: o filme segue a rolagem e o mouse; sai só o que é automático */
 .reduced-motion .hf-grain, .reduced-motion .hf-hint i { animation: none; }
 
@@ -810,7 +812,6 @@ html.js .hero [data-split].is-split .wi { transform: none; transition: none; }
   <canvas id="hf-canvas" aria-hidden="true"></canvas>
   <div class="hf-vig" aria-hidden="true"></div>
   <div class="hf-grain" aria-hidden="true"></div>
-  <div class="hf-veil" aria-hidden="true"></div>
 
   <div class="hf-hud" aria-hidden="true">
     <div class="hf-hud-l"><span class="label" id="hf-sc">SC 01 · Abertura</span><span class="label" id="hf-tc">00:00:00:00</span></div>
@@ -845,6 +846,7 @@ html.js .hero [data-split].is-split .wi { transform: none; transition: none; }
     <div class="hf-sub-item" data-shot="2"><span class="label" data-pt="02 — Ideia · Criação" data-en="02 — Idea · Creation">02 — Ideia · Criação</span><p data-pt="O lugar vira ideia: um gesto que só essa marca faria." data-en="The place becomes an idea: a gesture only this brand would make.">O lugar vira ideia: um gesto que só essa marca faria.</p></div>
     <div class="hf-sub-item" data-shot="3"><span class="label" data-pt="03 — Ritmo · Direção de arte" data-en="03 — Rhythm · Art direction">03 — Ritmo · Direção de arte</span><p data-pt="A ideia ganha corpo e compasso. O ritmo é o tom de voz da marca em movimento." data-en="The idea gains body and tempo. Rhythm is the voice of a brand in motion.">A ideia ganha corpo e compasso. O ritmo é o tom de voz da marca em movimento.</p></div>
     <div class="hf-sub-item" data-shot="4"><span class="label" data-pt="04 — Presença · Sistema" data-en="04 — Presence · System">04 — Presença · Sistema</span><p data-pt="Do celular ao painel de LED, a mesma pulsação. Versões diferentes, um único tempo." data-en="From phone to LED wall, the same pulse. Different versions, a single tempo.">Do celular ao painel de LED, a mesma pulsação. Versões diferentes, um único tempo.</p><a href="#trabalhos" data-pt="Ver os trabalhos →" data-en="See the work →">Ver os trabalhos →</a></div>
+    <div class="hf-sub-item" data-shot="5"><span class="label" data-pt="Corte final · Um sistema" data-en="Final cut · One system">Corte final · Um sistema</span><p data-pt="Uma marca, todos os enquadramentos, o mesmo compasso." data-en="One brand, every frame, the same beat.">Uma marca, todos os enquadramentos, o mesmo compasso.</p><a href="#trabalhos" data-pt="Ver os trabalhos →" data-en="See the work →">Ver os trabalhos →</a><a href="/bora" data-pt="Começar um projeto →" data-en="Start a project →">Começar um projeto →</a><span class="label hf-sub-note" data-pt="Mova o cursor: a luz muda em todas as telas." data-en="Move the cursor: the light changes on every screen.">Mova o cursor: a luz muda em todas as telas.</span><span class="label hf-sub-note is-touch" data-pt="Arraste para o lado: a luz muda em todas as telas." data-en="Drag sideways: the light changes on every screen.">Arraste para o lado: a luz muda em todas as telas.</span></div>
   </div>
 
   <div class="hf-tags" aria-hidden="true">

@@ -27,7 +27,7 @@ export async function initHero() {
   ]).catch((err) => { console.error('[hero] módulos do filme falharam', err); return []; });
   const tier = studio ? detectTier() : 0;
   if (!tier) { root.classList.add('no-film'); return; }
-  const { createHeroFilm, HERO_SHOTS, FILM_SECONDS } = studio;
+  const { createHeroFilm, HERO_SHOTS, FILM_SECONDS, FINALE } = studio;
 
   const title = document.getElementById('hf-title');
   const subs = [...stage.querySelectorAll('.hf-sub-item')];
@@ -70,9 +70,9 @@ export async function initHero() {
     const out = ease.move(seg(T, 0.012, 0.05));
     stage.style.setProperty('--out', out.toFixed(4));
     title.classList.toggle('is-gone', out > 0.98);
-    stage.style.setProperty('--fade', ease.move(seg(T, 0.925, 0.04)).toFixed(4));
-    stage.style.setProperty('--veil', ease.move(seg(T, 0.965, 0.035)).toFixed(4));
-    const sub = T < 0.04 ? -1 : shot;
+    stage.style.setProperty('--fade', ease.move(seg(T, FINALE, 0.05)).toFixed(4));
+    // depois do corte final a legenda vira o cartão de encerramento (fica até a passagem para os Trabalhos)
+    const sub = T < 0.04 ? -1 : T >= FINALE ? subs.length - 1 : shot;
     if (sub !== lastSub) { lastSub = sub; subs.forEach((s, k) => s.classList.toggle('is-on', k === sub)); }
     if (shot !== lastShot) setShotUi(shot);
     hudTc.textContent = timecode(T);

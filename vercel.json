@@ -15,6 +15,26 @@
       "permanent": true
     },
     {
+      "source": "/blog",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/:path*",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/en/blog",
+      "destination": "/?lang=en",
+      "permanent": true
+    },
+    {
+      "source": "/en/blog/:path*",
+      "destination": "/?lang=en",
+      "permanent": true
+    },
+    {
       "source": "/v1",
       "destination": "/v1/",
       "permanent": true
@@ -242,46 +262,6 @@
     {
       "source": "/briefing/:slug",
       "destination": "/briefing/index.html"
-    },
-    {
-      "source": "/blog",
-      "destination": "/blog/index.html"
-    },
-    {
-      "source": "/blog/vagas",
-      "destination": "/blog/vagas/index.html"
-    },
-    {
-      "source": "/blog/eventos",
-      "destination": "/blog/eventos/index.html"
-    },
-    {
-      "source": "/blog/recursos",
-      "destination": "/blog/recursos/index.html"
-    },
-    {
-      "source": "/blog/categoria/:slug",
-      "destination": "/blog/categoria/:slug.html"
-    },
-    {
-      "source": "/blog/rss.xml",
-      "destination": "/blog/rss.xml"
-    },
-    {
-      "source": "/blog/:slug",
-      "destination": "/blog/:slug.html"
-    },
-    {
-      "source": "/blog/assets/:path*",
-      "destination": "/blog/assets/:path*"
-    },
-    {
-      "source": "/en/blog",
-      "destination": "/en/blog/index.html"
-    },
-    {
-      "source": "/en/blog/:slug",
-      "destination": "/en/blog/:slug.html"
     }
   ],
   "headers": [

@@ -24,7 +24,7 @@ Composto por subprojetos ativos coordenados sob um único domínio (`pelimotion.
 | `/ads` | Autopilot Engine e inteligência de tráfego | ESTÁVEL | `ads/index.html` |
 | `/admin` | Painel de controle de mídia e deploy hub | ESTÁVEL | `admin/index.html` |
 | `/login` | Portal de autenticação unificado Supabase | ESTÁVEL | `login/index.html` |
-| `/blog` | Portal editorial e ensaios com RSS | ESTÁVEL | `blog/index.html` |
+| `/blog` | Removido (301 → `/`) | DESATIVADO 2026-12-08 | `vercel.json` |
 | `/gigantera` | 301 Redirect para o pavilhão autoral 3D independente | PRODUÇÃO | `https://gigantera.xyz` |
 
 ---

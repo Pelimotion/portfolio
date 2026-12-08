@@ -83,7 +83,7 @@ graph TD
 | **`/ads`** | HTML5, Space Grotesk, Autopilot Engine | Painel de inteligência de tráfego e campanhas de distribuição | [`ads/index.html`](./ads/index.html) |
 | **`/admin`** | HTML5, CSS3, JS Vanilla, Bunny API | Painel de controle de mídia, deploy hub e conversor de GIFs | [`admin/index.html`](./admin/index.html) |
 | **`/login`** | HTML5, DM Mono, Supabase Auth | Portal seguro com autenticação unificada Google / Email | [`login/index.html`](./login/index.html) |
-| **`/blog`** | HTML5 procedural, RSS XML | Hub de artigos técnicos, ensaios e reflexões sobre motion branding | [`blog/index.html`](./blog/index.html) |
+| ~~`/blog`~~ | — | Removido em 2026-12-08: `/blog` e `/en/blog` redirecionam (301) para a home | [`vercel.json`](./vercel.json) |
 | **`/gigantera`** | 301 Redirect para `gigantera.xyz` | Redirecionamento permanente para o pavilhão 3D independente | [`vercel.json`](./vercel.json) |
 
 ---

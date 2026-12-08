@@ -8,7 +8,10 @@
  *   SC 03  Ideia      sobre a marcação, o contorno do símbolo é riscado no chão (trim path)
  *   SC 04  Ritmo      o desenho ganha corpo, se levanta e marca o compasso (metrônomo); o mouse gira a luz
  *   SC 05  Presença   a marca abre espaço; os formatos reais (16:9, 9:16, 1:1, UI, LED) ocupam o estúdio,
- *                     todos batendo no mesmo tempo; a câmera atravessa a tela 16:9 e passa para os Trabalhos
+ *                     todos batendo no mesmo tempo
+ *   Corte final       no tempo forte, todas as telas cortam juntas para monitores ao vivo do set: a mesma marca,
+ *                     cada formato com o seu enquadramento (plano médio, detalhe vertical, plongée, plano geral);
+ *                     a grua sobe e abre o plano geral do estúdio. O cursor move a luz em todas as telas ao mesmo tempo.
  */
 import { ease, seg, clamp, lerp } from '../motion.js';
 import { sampleOutline } from './targets.js';
@@ -23,6 +26,8 @@ export const HERO_SHOTS = [
   { id: 'presenca', start: 0.72, end: 1.0 },
 ];
 export const FILM_SECONDS = 48;
+/** o corte final: as telas deixam os trabalhos e viram monitores ao vivo do set */
+export const FINALE = 0.865;
 
 export const TEMPS = {
   precisa: { period: 1.0, amp: 0.26 },
@@ -33,11 +38,11 @@ export const TEMPS = {
 const CDN = 'https://pelimotion-portfolio.b-cdn.net/';
 /* telas: tamanho do conteúdo (mundo), posição [x, z, giro] por layout (d = desktop, m = retrato), mídia real do portfólio */
 const SCREENS = [
-  { id: 'tv', w: 3.2, h: 1.8, href: '/portfolio/suzano', file: 'Suzano/SUZANO_LETRAS_QUE_TRANSFORMAM_ALTA2', d: [0.9, -2.6, -0.04], m: [0.05, -2.6, -0.04] },
-  { id: 'stories', w: 1.12, h: 2.0, href: '/portfolio/funky-room', file: 'Funky%20Room/FUNKY%20ROOM%203%20-%20OVERVIEW', d: [4.0, -1.5, -0.3], m: [1.45, -1.4, -0.3] },
-  { id: 'feed', w: 1.3, h: 1.3, href: '/portfolio/isla', file: 'lsla/MANIFESTO/ISLA%20-%20AFTERMOVIE%20FINAL', d: [-1.75, -1.0, 0.3], m: null },
+  { id: 'tv', w: 3.2, h: 1.8, href: '/portfolio/suzano', file: 'Suzano/SUZANO_LETRAS_QUE_TRANSFORMAM_ALTA2', feed: { fov: 30, o: [0.28, 0.1, 1.7], l: [0, -0.02, 0] }, d: [0.9, -2.6, -0.04], m: [-0.35, -2.7, 0.06] },
+  { id: 'stories', w: 1.12, h: 2.0, href: '/portfolio/funky-room', file: 'Funky%20Room/FUNKY%20ROOM%203%20-%20OVERVIEW', feed: { fov: 36, o: [-0.5, -0.1, 0.62], l: [-0.22, 0.02, 0] }, d: [4.0, -1.5, -0.3], m: [1.65, -1.6, -0.35] },
+  { id: 'feed', w: 1.3, h: 1.3, href: '/portfolio/isla', file: 'lsla/MANIFESTO/ISLA%20-%20AFTERMOVIE%20FINAL', feed: { fov: 34, o: [0.62, 0.95, 0.85], l: [0.02, -0.12, 0] }, d: [-1.75, -1.0, 0.3], m: null },
   { id: 'ui', w: 0.74, h: 0.74, href: '/bora', file: null, d: [5.35, -0.3, -0.5], m: null },
-  { id: 'led', w: 8.4, h: 3.15, href: '/portfolio/bmw', file: 'BMW/BMW_MY%20APP', d: [1.5, -6.4, 0], m: null },
+  { id: 'led', w: 8.4, h: 3.15, href: '/portfolio/bmw', file: 'BMW/BMW_MY%20APP', feed: { fov: 15, o: [0.7, -0.13, 4.8], l: [0.04, 0.02, 0] }, d: [1.5, -6.4, 0], m: null },
 ];
 
 const conn = navigator.connection;
@@ -157,6 +162,65 @@ export function createHeroFilm(engine, { sound, onTick, tags = {} }) {
     scene.add(s.ao, s.spill);
   });
 
+  /* ── corte final: cada tela vira um monitor do set, com o próprio enquadramento ──
+     as telas vivem na camada 1: a câmera principal e a sombra do refletor as veem, os monitores não
+     (sem tela dentro da tela). Cada monitor renderiza o estúdio num alvo HDR; o tone mapping acontece
+     na passagem principal, então o que aparece na tela tem a mesma luz do set. */
+  camera.layers.enable(1);
+  key.shadow.camera.layers.enable(1);
+  const ppm = engine.tier >= 2 ? 240 : 150;   // pixels por metro de tela
+  screens.forEach((s) => {
+    s.g.traverse((o) => o.layers.set(1));
+    s.ao.layers.set(1); s.spill.layers.set(1);
+    if (!s.cfg.feed) return;
+    const k = Math.min(1, 1024 / (Math.max(s.cfg.w, s.cfg.h) * ppm));
+    s.rt = new THREE.WebGLRenderTarget(Math.round(s.cfg.w * ppm * k), Math.round(s.cfg.h * ppm * k), {
+      type: THREE.HalfFloatType, samples: engine.tier >= 2 ? 4 : 0,
+    });
+    s.cam = new THREE.PerspectiveCamera(s.cfg.feed.fov, s.aspect, 0.05, 60);
+    s.feedMat = new THREE.MeshBasicMaterial({ map: s.rt.texture, toneMapped: true });
+    s.feedFace = new THREE.Mesh(s.face.geometry, s.feedMat);
+    s.feedFace.position.z = 0.038;
+    s.feedFace.layers.set(1);
+    s.g.add(s.feedFace);
+  });
+  // o corte não pode engasgar: os monitores desenham o estúdio sem tone mapping (variações novas de todos
+  // os shaders) e a tela do monitor é um material novo. Compila tudo agora, junto com a abertura.
+  {
+    const f = screens.find((s) => s.rt);
+    if (f) {
+      const prev = renderer.getRenderTarget();
+      renderer.setRenderTarget(f.rt);   // compile() lê o alvo atual para escolher a variação
+      renderer.compileAsync(scene, f.cam).catch(() => {});
+      renderer.setRenderTarget(prev);
+      renderer.compileAsync(f.feedFace, camera, scene).catch(() => {});
+    }
+  }
+  const mc = new THREE.Vector3();
+  let feedN = 0;
+  const renderFeeds = (time) => {
+    const w = S * markGroup.scale.x;
+    mc.set(markGroup.position.x, H * 0.5 * markGroup.scale.x, markGroup.position.z);
+    const prev = renderer.getRenderTarget();
+    let first = true;
+    screens.forEach((s, i) => {
+      if (!s.cam || !s.g.visible) return;
+      const { o, l } = s.cfg.feed;
+      // cada câmera "opera" devagar, com o seu próprio fôlego
+      const a = reduced ? 0 : Math.sin(time * 0.17 + i * 1.9) * 0.07;
+      const ca = Math.cos(a), sa = Math.sin(a);
+      s.cam.position.set(mc.x + (o[0] * ca + o[2] * sa) * w, Math.max(0.1, mc.y + o[1] * w), mc.z + (o[2] * ca - o[0] * sa) * w);
+      s.cam.lookAt(mc.x + l[0] * w, mc.y + l[1] * w, mc.z + l[2] * w);
+      // a sombra do refletor é calculada uma vez por quadro: os monitores e a passagem principal a reaproveitam
+      renderer.shadowMap.autoUpdate = first;
+      first = false;
+      renderer.setRenderTarget(s.rt);
+      renderer.render(scene, s.cam);
+    });
+    renderer.setRenderTarget(prev);
+    if (!first) renderer.shadowMap.autoUpdate = false;
+  };
+
   function startVideo(s) {
     if (s.started || !s.cfg.file || lowData) return;
     s.started = true;
@@ -212,8 +276,9 @@ export function createHeroFilm(engine, { sound, onTick, tags = {} }) {
       { t: 0.72, p: [0.35, 1.05, 6.9], l: [0, H * 0.4, 0] },
       { t: 0.8, p: [0.4, 1.7, 10.6], l: [0.2, 0.95, -0.8] },
       { t: 0.9, p: m ? [tvX + 0.3, 1.5, 6.4] : [tvX + 0.7, 2.0, 11.4], l: m ? [tvX + 0.2, 1.0, -1.3] : [tvX + 0.6, 1.2, -2.2] },
-      { t: 0.955, p: [tvX + 0.1, 1.2, tvZ + 6.2], l: [tvX, 1.0, tvZ] },
-      { t: 1.0, p: [tvX, 1.08, tvZ + 3.0], l: [tvX, 1.02, tvZ] },
+      // corte final: a grua sobe e recua até o plano geral do estúdio (o set inteiro, a marca e os monitores)
+      { t: 0.95, p: m ? [0.15, 2.2, 7.6] : [0.9, 3.3, 13.0], l: m ? [0.1, 0.8, -1.2] : [0.7, 0.85, -2.0] },
+      { t: 1.0, p: m ? [0.05, 2.7, 8.3] : [0.6, 3.9, 13.9], l: m ? [0.05, 0.72, -1.2] : [0.5, 0.75, -2.0] },
     ];
     keyT = KEYS.map((k) => k.t);
     posCurve = new THREE.CatmullRomCurve3(KEYS.map((k) => new THREE.Vector3(...k.p)), false, 'centripetal');
@@ -244,7 +309,7 @@ export function createHeroFilm(engine, { sound, onTick, tags = {} }) {
   };
 
   /* ── estado ── */
-  const st = { temp: 'precisa', clock: 0, beatN: 0, from: 0, to: 0, kick: 0, shot: -1, hov: null, videosOn: false };
+  const st = { temp: 'precisa', clock: 0, beatN: 0, from: 0, to: 0, kick: 0, shot: -1, hov: null, videosOn: false, cut: false };
   const cp = new THREE.Vector3(), cl = new THREE.Vector3(), off = new THREE.Vector3(), fp = new THREE.Vector3(), tp3 = new THREE.Vector3();
   const ray = new THREE.Raycaster();
   const v2 = new THREE.Vector2();
@@ -275,6 +340,10 @@ export function createHeroFilm(engine, { sound, onTick, tags = {} }) {
     const P = pal();
     const shot = shotAt(T);
     if (shot !== st.shot) { st.shot = shot; sound?.tick(); }
+    renderer.shadowMap.autoUpdate = true;
+    // o corte: todas as telas trocam juntas, num tempo forte
+    const cut = T >= FINALE;
+    if (cut !== st.cut) { st.cut = cut; beat(); st.kick = 1.6; if (cut) sound?.kick(1); }
 
     /* ── timing dos acontecimentos (R = T das quatro primeiras cenas) ── */
     const R = clamp(T / 0.72, 0, 1);
@@ -340,12 +409,12 @@ export function createHeroFilm(engine, { sound, onTick, tags = {} }) {
     markGroup.position.set(lerp(0, lay.markX, presP), 0, lerp(0, lay.markZ, presP));
 
     /* ── telas ── */
-    const wantVideos = T > 0.6 && T < 0.99;
+    const wantVideos = T > 0.6 && T < FINALE + 0.02;
     if (wantVideos !== st.videosOn) { st.videosOn = wantVideos; if (wantVideos) screens.forEach(startVideo); screenVideos(wantVideos); }
     const pulse = 0.8 + 0.2 * st.kick;
     v2.set(pointer.sx, pointer.sy);
     ray.setFromCamera(v2, camera);
-    const hits = stagePres > 0.6 && T < 0.93 ? ray.intersectObjects(screenFaces, false) : [];
+    const hits = stagePres > 0.6 && !cut ? ray.intersectObjects(screenFaces, false) : [];
     const hovId = hits.length && pointer.on > 0.3 ? hits[0].object.userData.screen : null;
     st.hov = hovId ? SCREENS.find((c) => c.id === hovId).href : null;
     engine.stage.style.cursor = st.hov ? 'pointer' : '';
@@ -362,6 +431,9 @@ export function createHeroFilm(engine, { sound, onTick, tags = {} }) {
       s.g.scale.setScalar(0.96 + 0.04 * on);
       const level = (0.82 + 0.18 * s.hover) * pulse * (0.2 + 0.8 * on);
       s.mat.color.setScalar(s.mat.map ? level : 0.2 * level);
+      const live = cut && !!s.feedFace;
+      if (s.feedFace) { s.feedFace.visible = live; s.feedMat.color.setScalar(1.2 * pulse * (0.2 + 0.8 * on)); }
+      s.face.visible = !live;
       const yaw = s.g.rotation.y, sc = s.g.scale.x;
       s.ao.position.set(s.base.x, 0.003, s.base.z);
       s.ao.rotation.z = yaw;
@@ -370,10 +442,10 @@ export function createHeroFilm(engine, { sound, onTick, tags = {} }) {
       s.spill.position.set(s.base.x + Math.sin(yaw) * 1.05, 0.004, s.base.z + Math.cos(yaw) * 1.05);
       s.spill.rotation.z = yaw;
       s.spill.scale.set(s.cfg.w * 1.6 * sc, 1.9, 1);
-      s.spill.material.opacity = rig.light || !s.mat.map ? 0 : 0.085 * level * on;
+      s.spill.material.opacity = rig.light || !(s.mat.map || live) ? 0 : 0.085 * level * on;
       if (s.video && reduced && s.video.duration) {
         // movimento reduzido: o vídeo anda com a rolagem (movimento comandado pelo usuário)
-        const target = clamp((T - 0.745) / 0.255, 0, 1) * s.video.duration * 0.95;
+        const target = clamp((T - 0.745) / (FINALE - 0.745), 0, 1) * s.video.duration * 0.95;
         if (Math.abs(s.video.currentTime - target) > 0.05) s.video.currentTime = target;
       }
     });
@@ -408,14 +480,13 @@ export function createHeroFilm(engine, { sound, onTick, tags = {} }) {
     const u = curveU(T);
     posCurve.getPoint(u, cp);
     lookCurve.getPoint(u, cl);
-    // no retrato a câmera recua para caber; na travessia final ela volta a chegar perto da tela
+    // no retrato a câmera recua para caber
     const back = lerp(lay.dist, lay.dist * (lay.mobile ? 1.2 : 1), presP);
-    off.subVectors(cp, cl).multiplyScalar(lerp(back, 1, ease.move(seg(T, 0.93, 0.07))));
+    off.subVectors(cp, cl).multiplyScalar(back);
     cp.copy(cl).add(off);
-    const free = 1 - seg(T, 0.93, 0.05);
     const breathe = reduced ? 0 : 1;
-    cp.x += (pointer.sx * 0.35 + Math.sin(time * 0.23) * 0.04 * breathe) * free;
-    cp.y += (pointer.sy * 0.18 + Math.sin(time * 0.31 + 1.2) * 0.03 * breathe) * free;
+    cp.x += pointer.sx * 0.35 + Math.sin(time * 0.23) * 0.04 * breathe;
+    cp.y += pointer.sy * 0.18 + Math.sin(time * 0.31 + 1.2) * 0.03 * breathe;
     camera.position.copy(cp);
     camera.lookAt(cl);
     // a névoa acompanha a distância da câmera: no celular ela recua para enquadrar e não pode sumir no escuro
@@ -425,13 +496,16 @@ export function createHeroFilm(engine, { sound, onTick, tags = {} }) {
     screens.forEach((s) => {
       const el = tags[s.cfg.id];
       if (!el) return;
-      if (!s.enabled || s.on < 0.9 || T > 0.93) { el.style.opacity = 0; return; }
+      if (!s.enabled || s.on < 0.9 || cut) { el.style.opacity = 0; return; }
       tp3.set(s.base.x - (s.cfg.w / 2) * Math.cos(s.base.yaw), s.cfg.h + 0.12, s.base.z + (s.cfg.w / 2) * Math.sin(s.base.yaw));
       engine.project(tp3, px);
       el.style.opacity = px.visible ? 1 : 0;
       el.style.transform = `translate3d(${px.x.toFixed(1)}px, ${px.y.toFixed(1)}px, 0) translateY(-100%)`;
       el.classList.toggle('is-hover', st.hov === s.cfg.href);
     });
+
+    // monitores: só depois do corte; no nível médio, um quadro sim, outro não
+    if (cut && (engine.tier >= 2 || feedN++ % 2 === 0)) renderFeeds(time);
 
     sound?.update(T, vel);
     onTick?.({ T, shot, time });

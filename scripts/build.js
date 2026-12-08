@@ -35,7 +35,6 @@ const itemsToCopy = [
   'termos',
   'exclusao-de-dados',
   'login',
-  'blog',
   'Curriculum',
   'assets',
   'avatar',

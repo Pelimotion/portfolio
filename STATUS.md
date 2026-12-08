@@ -5,10 +5,10 @@
 
 ## 📊 SNAPSHOT ATUAL
 
-**Data:** 2026-12-07
+**Data:** 2026-12-08
 **Projeto:** Pelimotion (Landing page + /bora + Admin + Ecossistema Global)
 **Status:** 🚀 Otimização de desempenho, SEO e mobile publicada (Lighthouse local com gzip: mobile 95–97 · desktop 100 · SEO/A11y/BP 100).
-**Próxima Ação:** Felipe revisar textos marcados; medir em GPU Windows/Android; registrar o domínio no Google Search Console e enviar o sitemap; decidir o destino do /blog (fora do ar, 404).
+**Próxima Ação:** Felipe verificar o domínio no Google Search Console (DNS na Cloudflare) e enviar o sitemap; testar em aparelho real Android/Windows (BrowserStack/LambdaTest ou USB); revisar textos marcados (inclui o cartão final do hero).
 **Bloqueadores:** Nenhum.
 **Auth:** ✅ Unificado — Supabase Auth + `/shared/auth.js` + roles
 
@@ -33,6 +33,18 @@
 ---
 
 ## 📝 HISTÓRICO DE SESSÕES
+
+### 2026-12-08 (tarde) — Novo final do hero ("Corte final"), blog removido, testes Windows/Android
+**Feedback do Felipe:** o final do hero era um zoom no vídeo da Suzano (baixa resolução) que escurecia até o preto — pouco impacto, sem fechamento narrativo.
+**O que foi feito:**
+- [x] **Corte final (T ≥ 0,865):** num tempo forte, todas as telas cortam juntas dos trabalhos para *monitores ao vivo do set* — a mesma marca 3D, cada formato com o próprio enquadramento (16:9 plano médio, 9:16 detalhe vertical, 1:1 plongée em 3/4, LED 21:9 plano geral com teleobjetiva). Os monitores são render-to-texture em HDR (tone mapping na passagem principal = mesma luz do set); o cursor/arraste move o refletor e muda todas as telas ao mesmo tempo; o metrônomo bate em todas. A grua sobe e recua até o plano geral do estúdio — sem zoom, sem véu preto. Cartão final: "Uma marca, todos os enquadramentos, o mesmo compasso." + "Ver os trabalhos" / "Começar um projeto" (dica de interação por mouse ou toque).
+- [x] Custo: monitores só renderizam depois do corte (nível médio: quadro sim, quadro não), sombra calculada uma vez por quadro, variações de shader pré-compiladas na abertura (Firefox: pico no corte 183 → 83 ms em software; Chromium médio 4× CPU: 16,8 ms máx.). Celular: layout retrato ajustado (9:16 não cobre mais o 16:9).
+- [x] **Blog removido:** `en/blog/*` apagado; rewrites do blog saíram do `vercel.json` e entraram 301 `/blog*` → `/` e `/en/blog*` → `/?lang=en`; `build.js`, `design-tokens.json` (blog_assets), Deploy Hub do admin, README e CLAUDE.md atualizados; pasta local `blog/` (só assets, ignorada) movida para `_BACKUP_PARA_REMOVER/blog-local-assets`.
+- [x] **Testes de dispositivo (locais):** Windows sem GPU (SwiftShader) e GPU bloqueada → hero estático, sem erros; Android médio emulado (412 px, 4× CPU) → nível médio, 60 qps; QA 6 configurações (Chromium claro/escuro/reduzido/mobile, WebKit, Firefox) axe 0, sem erros de JS; html-validate ok.
+**Pendências:** `shared/roles.js` (sagrado, não tocado) ainda manda editores para `/blog-generator`, que não está publicado — decidir destino. Media Scanner do admin chama `/api/blog/gallery`, que não existe (já quebrado antes desta sessão).
+**Arquivos:** `assets/js/film/hero-studio.js`, `assets/js/hero-film.js`, `index.html`, `vercel.json`, `scripts/build.js`, `design-tokens.json`, `admin/admin-v4.js`, `README.md`, `CLAUDE.md`, `en/blog/*` (removidos), `STATUS.md`.
+
+---
 
 ### 2026-12-08 — Bateria de desempenho, SEO, mobile e realismo do render
 **Auditoria inicial (produção):** Lighthouse mobile 55 (TBT 6,3 s; `getPointAtLength` × 1.800 travava 4,6 s), CSS de fontes do Google bloqueando a renderização, JS sem versão sob cache imutável de 1 ano, sitemap com URLs 404 do blog, www e sem-www duplicados, `/portfolio` sem canonical.
