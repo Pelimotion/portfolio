@@ -8,7 +8,7 @@
 **Data:** 2026-12-08
 **Projeto:** Pelimotion (Landing page + /bora + Admin + Ecossistema Global)
 **Status:** 🚀 Otimização de desempenho, SEO e mobile publicada (Lighthouse local com gzip: mobile 95–97 · desktop 100 · SEO/A11y/BP 100).
-**Próxima Ação:** Felipe verificar o domínio no Google Search Console (DNS na Cloudflare) e enviar o sitemap; testar em aparelho real Android/Windows (BrowserStack/LambdaTest ou USB); revisar textos marcados (inclui o cartão final do hero).
+**Próxima Ação:** em ~1 semana ler os relatórios do Search Console/Bing (Páginas, Core Web Vitals) e corrigir o que aparecer; testar em aparelho real Android/Windows; revisar textos marcados (inclui o cartão final do hero).
 **Bloqueadores:** Nenhum.
 **Auth:** ✅ Unificado — Supabase Auth + `/shared/auth.js` + roles
 
@@ -33,6 +33,14 @@
 ---
 
 ## 📝 HISTÓRICO DE SESSÕES
+
+### 2026-12-08 (noite) — Search Console, Bing e IndexNow
+- [x] **Google Search Console:** propriedade de domínio `pelimotion.art` verificada (TXT automático via Cloudflare); sitemap enviado (status inicial "Não foi possível buscar" — arquivo validado: 200, XML ok, deve atualizar); indexação solicitada para `/` (já no Google), `/?lang=en` e `/portfolio`.
+- [x] **Bing Webmaster:** site importado do GSC (login Google), sitemap enviado (em processamento).
+- [x] **IndexNow:** chave `425f7a8c4dbb9bf1b374b194f80769f4.txt` na raiz; 38 URLs aceitas (HTTP 202).
+- **Como o agente controla o navegador:** a extensão Claude in Chrome não funciona no Vivaldi (grupos de abas incompatíveis). Usar Chromium com perfil próprio no SSD e porta de depuração: `open -na /Applications/Chromium.app --args --user-data-dir=/Volumes/PLM_SSD_01/Cache/claude-browser-profile --remote-debugging-port=9333`, e Playwright `connectOverCDP('http://127.0.0.1:9333')`. O perfil já tem login no Google/Bing.
+
+---
 
 ### 2026-12-08 (tarde) — Novo final do hero ("Corte final"), blog removido, testes Windows/Android
 **Feedback do Felipe:** o final do hero era um zoom no vídeo da Suzano (baixa resolução) que escurecia até o preto — pouco impacto, sem fechamento narrativo.
