@@ -3,10 +3,18 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Portfolio — Pelimotion</title>
+    <title>Portfólio — Pelimotion · Motion branding, CGI e campanhas</title>
     <link rel="icon" type="image/x-icon" href="/LOGO.ico">
     <link rel="shortcut icon" type="image/x-icon" href="/logo.ico">
-    <meta name="description" content="Pelimotion Brutalist Portfolio. Selected motion branding systems and visual experiences.">
+    <meta name="description" content="Portfólio da Pelimotion: motion branding, campanhas, CGI e filmes para BMW, Suzano, UniBrasil, EQI, Colcci e outras marcas.">
+    <link rel="canonical" href="https://pelimotion.art/portfolio">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Pelimotion">
+    <meta property="og:title" content="Portfólio — Pelimotion">
+    <meta property="og:description" content="Motion branding, campanhas, CGI e filmes para BMW, Suzano, UniBrasil, EQI, Colcci e outras marcas.">
+    <meta property="og:url" content="https://pelimotion.art/portfolio">
+    <meta property="og:image" content="https://pelimotion.art/assets/og-pelimotion.jpg">
+    <meta name="twitter:card" content="summary_large_image">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;700;900&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
     <style>
@@ -1148,6 +1156,16 @@
             }
         }
 
+        // SEO da SPA: título, descrição e canonical acompanham a rota (marca / projeto)
+        function setPageMeta(client, project) {
+            const base = 'https://pelimotion.art/portfolio';
+            const path = client ? '/' + slugify(client) + (project ? '/' + slugify(project) : '') : '';
+            document.title = project ? `${project} — ${client} · Pelimotion` : client ? `${client} — Portfólio Pelimotion` : 'Portfólio — Pelimotion · Motion branding, CGI e campanhas';
+            const desc = project ? `${project}, projeto da Pelimotion para ${client}: motion branding, CGI e filme.` : client ? `Projetos da Pelimotion para ${client}: motion branding, campanhas, CGI e filme.` : 'Portfólio da Pelimotion: motion branding, campanhas, CGI e filmes para BMW, Suzano, UniBrasil, EQI, Colcci e outras marcas.';
+            document.querySelector('meta[name="description"]')?.setAttribute('content', desc);
+            document.querySelector('link[rel="canonical"]')?.setAttribute('href', base + path);
+        }
+
         function handleRouting() {
             const path = window.location.pathname;
             const parts = path.split('/').filter(p => p);
@@ -1626,6 +1644,7 @@
             window.scrollTo(0,0);
             observeMasks();
             
+            setPageMeta(name);
             if (!arguments[1]) {
                 const newPath = '/portfolio/' + slugify(name);
                 history.pushState({view: 'gallery', client: name}, '', newPath);
@@ -1678,6 +1697,7 @@
         function goHome() {
             document.getElementById('view-gallery').classList.remove('active');
             document.getElementById('view-home').style.display = 'block';
+            setPageMeta();
             if (!arguments[0]) {
                 history.pushState({view: 'home'}, '', '/portfolio');
             }
@@ -1694,6 +1714,7 @@
             const title = (window._PLM_LANG === 'pt' ? item.title_pt : item.title) || item.title || '';
             document.getElementById('modal-title').textContent = title;
             document.getElementById('modal-client').textContent = currentClientName;
+            setPageMeta(currentClientName, item.title || title);
             document.getElementById('player-index-count').textContent = `${String(index + 1).padStart(2, '0')} / ${String(currentPlaylist.length).padStart(2, '0')}`;
             
             document.getElementById('modal').classList.add('active');
@@ -1713,6 +1734,7 @@
             document.getElementById('player-container').classList.remove('paused');
             
             // Revert URL to client gallery
+            setPageMeta(currentClientName);
             const newPath = '/portfolio/' + slugify(currentClientName);
             history.pushState({view: 'gallery', client: currentClientName}, '', newPath);
         }

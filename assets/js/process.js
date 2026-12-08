@@ -126,7 +126,7 @@ export async function initProcess() {
       });
       film.setWho(st.who); film.setScale(st.scale);
       canvas.addEventListener('webglcontextlost', (e) => { e.preventDefault(); engine.stop(); goStatic(); });
-      engine.start();
+      await engine.start();
       window.removeEventListener('scroll', fallbackStep);
       root.classList.add('pr-ready');
       window.__plmProcess = engine;

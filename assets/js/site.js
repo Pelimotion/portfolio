@@ -101,9 +101,12 @@ function initClock() {
       status.closest('.studio-status')?.classList.toggle('is-open', open);
     }
   };
-  tick();
-  setInterval(tick, 1000);
-  document.addEventListener('plm:lang', () => { lastStatus = ''; tick(); });
+  // o relógio mora no contato: só começa a contar quando a seção se aproxima
+  let timer = 0;
+  const run = (on) => { if (on && !timer) { tick(); timer = setInterval(tick, 1000); } else if (!on && timer) { clearInterval(timer); timer = 0; } };
+  if ('IntersectionObserver' in window) new IntersectionObserver(([e]) => run(e.isIntersecting), { rootMargin: '400px 0px' }).observe(clock);
+  else run(true);
+  document.addEventListener('plm:lang', () => { lastStatus = ''; if (timer) tick(); });
 }
 
 /* ── client roster: poster preview follows the pointer on names with a case ── */
@@ -142,9 +145,15 @@ const safe = (fn) => {
   try { fn(); } catch (err) { console.error('[pelimotion] init failed:', fn.name || 'step', err); }
 };
 
+/** o filme (Three.js, ~800 KB) começa depois do load, em ociosidade: o texto do hero pinta e responde antes */
+function afterLoadIdle(fn) {
+  const go = () => (window.requestIdleCallback || ((f) => setTimeout(f, 1)))(() => fn(), { timeout: 1200 });
+  if (document.readyState === 'complete') go(); else window.addEventListener('load', go, { once: true });
+}
+
 function boot() {
   [initSplits, initCursor, initNav, initMenu, initToggles, initSystemToggle, initWork, initRoster, initClock, initYear, initProcess,
-    initHero, () => initCounters(), () => initReveals(), initProximity].forEach(safe);
+    () => afterLoadIdle(initHero), () => initCounters(), () => initReveals(), initProximity].forEach(safe);
   document.documentElement.classList.add('js-ready');
 }
 

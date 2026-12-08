@@ -84,6 +84,10 @@ export async function initHero() {
 
   chs.forEach((c) => c.addEventListener('click', () => scrollToT(HERO_SHOTS[+c.dataset.shot].start + 0.02)));
 
+  // altura real da barra de controles → CSS (no celular ela quebra em linhas e muda com o idioma)
+  const bar = stage.querySelector('.hf-bar');
+  if (bar && 'ResizeObserver' in window) new ResizeObserver(() => stage.style.setProperty('--bar-h', `${bar.offsetHeight}px`)).observe(bar);
+
   const sound = createSound();
   let engine, hero;
   try {
@@ -120,7 +124,7 @@ export async function initHero() {
   const snd = document.getElementById('hf-snd');
   snd?.addEventListener('click', () => snd.setAttribute('aria-pressed', String(sound.toggle())));
 
-  engine.start();
+  await engine.start();
   root.classList.add('film-ready');
   window.__plmFilm = engine;   // inspeção e testes
 }

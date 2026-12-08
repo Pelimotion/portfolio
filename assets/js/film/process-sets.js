@@ -66,7 +66,7 @@ export function createProcessFilm(engine, { labelRoot, getLang, getU, onTick }) 
   rig.cyc.scale.x = 1.3;
   const { key, rim, hemi } = rig;
   const X = [0, 1, 2, 3].map((i) => i * SET_GAP);
-  const markGeo = markGeometry(THREE, { curveSegments: 10, bevelSegments: 6 });
+  const markGeo = markGeometry(THREE);
   const markFlat = markFlatGeometry(THREE);
 
   /* ── materiais por tema ── */
@@ -450,6 +450,8 @@ export function createProcessFilm(engine, { labelRoot, getLang, getU, onTick }) 
     cp.y += pointer.sy * 0.25;
     camera.position.copy(cp);
     camera.lookAt(cl);
+    // a névoa acompanha a distância da câmera: no celular ela recua para enquadrar e não pode sumir no escuro
+    { const fd = cp.distanceTo(cl); scene.fog.near = Math.max(9, fd * 0.85); scene.fog.far = Math.max(24, fd * 2.2); }
 
     const camX = cl.x;
     // luz acompanha a câmera; o cursor gira o refletor

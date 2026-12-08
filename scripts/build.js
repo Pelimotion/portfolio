@@ -1,11 +1,15 @@
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
+import { stampAssets } from './stamp-assets.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 const DIST_DIR = path.join(__dirname, '../dist');
+
+// versiona os módulos JS da home (hash de conteúdo) antes de empacotar
+console.log('  ✓ Assets versionados:', JSON.stringify(stampAssets()));
 
 // Itens estáticos a serem copiados da raiz para dist
 const itemsToCopy = [

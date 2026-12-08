@@ -8,8 +8,16 @@ import { onFrame, clamp, prefersReducedMotion } from '../motion.js';
 
 const THREE_URL = '/assets/vendor/three.module.min.js';
 
+/** devolve o controle ao navegador entre etapas pesadas (sem tarefas longas → INP e TBT baixos) */
+export const yieldToMain = () => (globalThis.scheduler?.yield ? globalThis.scheduler.yield() : new Promise((r) => setTimeout(r, 0)));
+
 /** 0 = sem filme (sem WebGL2 ou GPU por software) · 1 = médio · 2 = alto */
+let tierCache = null;
 export function detectTier() {
+  if (tierCache === null) tierCache = probeTier();
+  return tierCache;
+}
+function probeTier() {
   const q = new URLSearchParams(location.search).get('q');
   if (q === 'off') return 0;
   const probe = document.createElement('canvas');
@@ -49,12 +57,14 @@ function studioEnv(THREE, renderer) {
 
 export async function createEngine({ canvas, stage, pin, tier, fov = 30, background = 0x0b0b0b }) {
   const THREE = await import(THREE_URL);
+  await yieldToMain();
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false, powerPreference: 'high-performance', stencil: false });
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.AgXToneMapping ?? THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1;
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.VSMShadowMap;
+  await yieldToMain();
 
   const maxDpr = tier >= 2 ? 1.75 : 1.5;
   let dpr = Math.min(window.devicePixelRatio || 1, maxDpr);
@@ -62,7 +72,9 @@ export async function createEngine({ canvas, stage, pin, tier, fov = 30, backgro
   const scene = new THREE.Scene();
   scene.background = new THREE.Color(background);
   scene.fog = new THREE.Fog(background, 9, 24);
+  await yieldToMain();
   scene.environment = studioEnv(THREE, renderer);
+  await yieldToMain();
   scene.environmentIntensity = 0.35;
   const camera = new THREE.PerspectiveCamera(fov, 1, 0.1, 120);
   camera.position.set(0, 1.6, 9);
@@ -109,15 +121,26 @@ export async function createEngine({ canvas, stage, pin, tier, fov = 30, backgro
   const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
   const onMove = (e) => {
     const r = stage.getBoundingClientRect();
+    pointer.lastMove = performance.now();
+    if (e.pointerType === 'touch') {
+      // toque: arrastar na horizontal conduz luz e câmera (o vertical continua sendo a rolagem do navegador)
+      if (!touch.on) return;
+      pointer.x = clamp(touch.x0 + ((e.clientX - touch.cx) / r.width) * 2.4, -1, 1);
+      return;
+    }
     pointer.x = ((e.clientX - r.left) / r.width) * 2 - 1;
     pointer.y = -(((e.clientY - r.top) / r.height) * 2 - 1);
     pointer.onT = 1;
-    pointer.lastMove = performance.now();
   };
+  const touch = { on: false, cx: 0, x0: 0 };
+  const touchEnd = (e) => { if (e.pointerType === 'touch') touch.on = false; };
   stage.addEventListener('pointermove', onMove, { passive: true });
   stage.addEventListener('pointerleave', () => { pointer.onT = 0; });
+  stage.addEventListener('pointerup', touchEnd);
+  stage.addEventListener('pointercancel', touchEnd);
   stage.addEventListener('pointerdown', (e) => {
     if (e.target.closest('a, button, input, [role="radio"]')) return;
+    if (e.pointerType === 'touch') { touch.on = true; touch.cx = e.clientX; touch.x0 = pointer.x; pointer.lastMove = performance.now(); return; }
     onMove(e);
     pointer.clicks.push({ x: pointer.x, y: pointer.y });
   });
@@ -126,7 +149,8 @@ export async function createEngine({ canvas, stage, pin, tier, fov = 30, backgro
   const scrub = { p: 0, T: 0, vel: 0 };
   const readScroll = () => {
     const r = pin.getBoundingClientRect();
-    const range = Math.max(1, r.height - window.innerHeight);
+    // altura estável (não pula quando a barra de endereço do iOS recolhe)
+    const range = Math.max(1, r.height - (document.documentElement.clientHeight || window.innerHeight));
     scrub.p = clamp(-r.top / range, 0, 1);
   };
 
@@ -143,13 +167,17 @@ export async function createEngine({ canvas, stage, pin, tier, fov = 30, backgro
   };
 
   /* ── qualidade adaptativa ── */
-  const perf = { acc: 0, n: 0 };
+  // resolução dinâmica com histerese: desce rápido quando a GPU sofre, sobe devagar quando sobra folga
+  const perf = { acc: 0, n: 0, good: 0 };
+  const maxDprDevice = Math.min(window.devicePixelRatio || 1, maxDpr);
   const adapt = (dt) => {
     perf.acc += dt; perf.n++;
     if (perf.n < 90) return;
     const avg = perf.acc / perf.n;
     perf.acc = 0; perf.n = 0;
-    if (avg > 21 && dpr > 1) { dpr = Math.max(1, dpr - 0.25); resize(); }
+    if (avg > 21 && dpr > 1) { dpr = Math.max(1, dpr - 0.25); perf.good = 0; resize(); return; }
+    perf.good = avg < 17.5 ? perf.good + 1 : 0;
+    if (perf.good >= 4 && dpr < maxDprDevice) { dpr = Math.min(maxDprDevice, dpr + 0.25); perf.good = 0; resize(); }
   };
 
   /* ── loop ── */
@@ -162,11 +190,18 @@ export async function createEngine({ canvas, stage, pin, tier, fov = 30, backgro
   const ro = new ResizeObserver(resize);
   ro.observe(stage);
 
+  // ritmo de quadros: em aparelhos de nível médio, sem rolagem nem cursor/toque há 1,5 s, o ambiente
+  // segue a 30 qps (metade da bateria); qualquer gesto volta a 60 no mesmo quadro
+  let pending = 0;
   const frame = (now, dtMs) => {
     if (!inView) return;
+    readScroll();
+    pending += dtMs;
+    const calm = tier < 2 && Math.abs(scrub.p - scrub.T) < 1e-4 && performance.now() - pointer.lastMove > 1500 && !pointer.clicks.length;
+    if (calm && pending < 30) return;
+    dtMs = pending; pending = 0;
     const dt = Math.min(dtMs, 50) / 1000;
     time += dt;
-    readScroll();
     const prevT = scrub.T;
     scrub.T += (scrub.p - scrub.T) * (1 - Math.exp(-dt * 4.2));   // inércia da agulha
     if (Math.abs(scrub.p - scrub.T) < 1e-5) scrub.T = scrub.p;
@@ -185,7 +220,7 @@ export async function createEngine({ canvas, stage, pin, tier, fov = 30, backgro
     api.update?.({ time, dt, T: scrub.T, vel: scrub.vel, pointer, view });
     renderer.render(scene, camera);
     pointer.clicks.length = 0;
-    adapt(dtMs);
+    if (!calm) adapt(dtMs);
   };
 
   function tick() {
@@ -200,7 +235,12 @@ export async function createEngine({ canvas, stage, pin, tier, fov = 30, backgro
     stage, floorAt, setBackground, setShift, project,
     get dpr() { return dpr; },
     update: null, onResize: null, onVisible: null,
-    start() { resize(); readScroll(); scrub.T = scrub.p; running = true; tick(); },
+    /** compila os shaders em paralelo (KHR_parallel_shader_compile) antes do primeiro quadro: sem engasgo ao começar */
+    async start() {
+      resize(); readScroll(); scrub.T = scrub.p;
+      try { await renderer.compileAsync?.(scene, camera); } catch (err) { /* compila no 1º quadro */ }
+      running = true; tick();
+    },
     stop() { running = false; tick(); },
     dispose() { api.stop(); io.disconnect(); ro.disconnect(); renderer.dispose(); },
   };

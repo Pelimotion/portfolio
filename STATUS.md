@@ -7,8 +7,8 @@
 
 **Data:** 2026-12-07
 **Projeto:** Pelimotion (Landing page + /bora + Admin + Ecossistema Global)
-**Status:** 🎬 Fase "Filme" concluída e publicada: hero "O palco" (estúdio 3D real) + Processo "sala de montagem" (plano-sequência por 4 sets) na home.
-**Próxima Ação:** Felipe revisar os textos marcados abaixo (frases por tipo de cliente, papéis do time, legendas do hero) e medir em GPU Windows/Android.
+**Status:** 🚀 Otimização de desempenho, SEO e mobile publicada (Lighthouse local com gzip: mobile 95–97 · desktop 100 · SEO/A11y/BP 100).
+**Próxima Ação:** Felipe revisar textos marcados; medir em GPU Windows/Android; registrar o domínio no Google Search Console e enviar o sitemap; decidir o destino do /blog (fora do ar, 404).
 **Bloqueadores:** Nenhum.
 **Auth:** ✅ Unificado — Supabase Auth + `/shared/auth.js` + roles
 
@@ -33,6 +33,21 @@
 ---
 
 ## 📝 HISTÓRICO DE SESSÕES
+
+### 2026-12-08 — Bateria de desempenho, SEO, mobile e realismo do render
+**Auditoria inicial (produção):** Lighthouse mobile 55 (TBT 6,3 s; `getPointAtLength` × 1.800 travava 4,6 s), CSS de fontes do Google bloqueando a renderização, JS sem versão sob cache imutável de 1 ano, sitemap com URLs 404 do blog, www e sem-www duplicados, `/portfolio` sem canonical.
+**O que foi feito:**
+- [x] **Desempenho:** amostragem do contorno reescrita (4,6 s → 2 ms); fontes hospedadas no domínio (woff2 + preload); entrada do hero em CSS puro (LCP sem esperar JS); filme 3D começa após o load em ociosidade; inicialização do WebGL em etapas (`scheduler.yield`) e shaders com `compileAsync`; geometria do símbolo compartilhada e normais com chave numérica; probe de GPU em cache; relógio só conta perto do contato.
+- [x] **Cache:** `scripts/stamp-assets.mjs` (roda no `npm run build`) gera import map com hash de conteúdo + modulepreload do grafo de `site.js` — cache imutável agora é seguro.
+- [x] **Bateria/fluidez:** 30 qps em repouso nos aparelhos de nível médio (60 com rolagem/toque), resolução dinâmica com histerese (desce e sobe).
+- [x] **Render:** piso com microtextura (rugosidade + grão), sombras de contato sob o símbolo e as telas, luz das telas no piso (escuro); névoa acompanha a distância da câmera (no celular as telas e o Processo sumiam no escuro).
+- [x] **Mobile:** alvos de toque de 44 px, safe-area do iPhone, rolagem estável com a barra do iOS, arrastar na horizontal conduz luz/câmera, legenda posicionada pela altura real da barra.
+- [x] **SEO:** título/descrição novos (PT/EN), versão inglesa indexável em `/?lang=en` com hreflang + canonical por idioma, JSON-LD em @graph (Organization/ProfessionalService com catálogo de serviços, WebSite, WebPage), sitemap com 38 URLs válidas (portfólio por cliente), redirect 301 www → pelimotion.art, `/portfolio` com canonical/OG e título por rota.
+- [x] **A11y:** link focável dentro de `aria-hidden` corrigido; html-validate ok; axe 0 em 6 cenários.
+**Arquivos:** `index.html`, `vercel.json`, `sitemap.xml`, `scripts/{build.js,stamp-assets.mjs}`, `assets/fonts/*` (novo), `assets/js/{site,hero-film,process,i18n}.js`, `assets/js/film/{engine,studio,hero-studio,process-sets,targets}.js`, `legacy/V1/portfolio/index.html`, `STATUS.md`.
+**Pendências:** `/blog` em produção responde 404 (pasta gerada não está no repositório) — decidir se volta; enviar sitemap no Search Console.
+
+---
 
 ### 2026-12-07 (madrugada) — Fase "Filme" concluída: hero na home + Processo "sala de montagem" + publicação
 **O que foi feito:**

@@ -7,6 +7,7 @@
   var KEY = 'plm-lang';
   var stored = null;
   try { stored = localStorage.getItem(KEY); } catch (e) { /* storage blocked */ }
+  try { var q = new URLSearchParams(location.search).get('lang'); if (q === 'en' || q === 'pt') stored = q; } catch (e) { /* sem URLSearchParams */ }
   var current = stored === 'en' ? 'en' : 'pt';
 
   function apply(lang) {
@@ -29,6 +30,16 @@
       var on = opts[o].getAttribute('data-lang-opt') === current;
       opts[o].classList.toggle('is-active', on);
     }
+    var meta = document.querySelector('meta[name="description"][data-en-content]');
+    if (meta) meta.setAttribute('content', meta.getAttribute('data-' + current + '-content'));
+    // cada idioma tem URL própria (?lang=en) — compartilhável e indexável; mantém a âncora
+    try {
+      var url = new URL(location.href);
+      if (current === 'en') url.searchParams.set('lang', 'en'); else url.searchParams.delete('lang');
+      if (url.href !== location.href) history.replaceState(history.state, '', url);
+      var canon = document.querySelector('link[rel="canonical"]');
+      if (canon) canon.href = 'https://pelimotion.art/' + (current === 'en' ? '?lang=en' : '');
+    } catch (e) { /* URL API ausente */ }
     var btn = document.getElementById('lang-btn');
     if (btn) btn.setAttribute('aria-label', current === 'pt' ? 'PT / EN — Switch to English' : 'PT / EN — Mudar para português');
 

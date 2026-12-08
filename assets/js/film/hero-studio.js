@@ -13,7 +13,7 @@
 import { ease, seg, clamp, lerp } from '../motion.js';
 import { sampleOutline } from './targets.js';
 import { MARK, MARK_D } from '../mark.js';
-import { S, H, K, RED, ribbon, reveal, markGeometry, buildStudio } from './studio.js';
+import { S, H, K, RED, ribbon, reveal, markGeometry, buildStudio, floorBlob } from './studio.js';
 
 export const HERO_SHOTS = [
   { id: 'abertura', start: 0, end: 0.09 },
@@ -109,6 +109,9 @@ export function createHeroFilm(engine, { sound, onTick, tags = {} }) {
   pivot.add(body);
   const markGroup = new THREE.Group();
   markGroup.add(pivot);
+  // sombra de contato: assenta o símbolo no chão (a sombra do refletor sozinha deixa o objeto "flutuando")
+  const markAO = floorBlob(THREE, { opacity: 0 });
+  markGroup.add(markAO);
   scene.add(markGroup);
 
   /* ── Presença: as telas ── */
@@ -146,6 +149,13 @@ export function createHeroFilm(engine, { sound, onTick, tags = {} }) {
     return s;
   });
   const screenFaces = screens.map((s) => s.face);
+  // cada tela: sombra de contato na base e, no escuro, a luz que ela rebate no piso
+  screens.forEach((s) => {
+    s.ao = floorBlob(THREE, { opacity: 0 });
+    s.spill = floorBlob(THREE, { additive: true, color: 0xfff0e2, opacity: 0 });
+    s.ao.visible = s.spill.visible = false;
+    scene.add(s.ao, s.spill);
+  });
 
   function startVideo(s) {
     if (s.started || !s.cfg.file || lowData) return;
@@ -299,6 +309,14 @@ export function createHeroFilm(engine, { sound, onTick, tags = {} }) {
     body.scale.set(K, K, K * Math.max(0.01, growP));
     const settle = Math.sin(clamp((standP - 0.82) / 0.18, 0, 1) * Math.PI) * 0.03;
     pivot.rotation.x = lerp(-Math.PI / 2, 0, standP) + settle;
+    {
+      const x1 = Math.min(S / 2, sweep.constant), x0 = -S / 2;
+      const depth = lerp(H, 0.5, standP) * 1.15;
+      markAO.visible = body.visible && x1 > x0;
+      markAO.position.set((x0 + x1) / 2, 0.003, -(H / 2) * (1 - standP) + 0.04 * standP);
+      markAO.scale.set(Math.max(0.01, (x1 - x0) * 1.1), depth, 1);
+      markAO.material.opacity = (rig.light ? 0.32 : 0.6) * growP;
+    }
 
     /* ── metrônomo (tempo real) ── */
     st.clock += dt / tp.period;
@@ -335,6 +353,7 @@ export function createHeroFilm(engine, { sound, onTick, tags = {} }) {
       const on = s.enabled ? ease.enter(seg(stagePres, i * 0.13, 0.4)) : 0;
       s.on = on;
       s.g.visible = on > 0.002;
+      s.ao.visible = s.spill.visible = s.g.visible;
       if (!s.g.visible) return;
       s.hover += ((hovId === s.cfg.id ? 1 : 0) - s.hover) * (1 - Math.exp(-dt * 10));
       // sobe do chão com atraso entre as telas; o hover levanta um pouco
@@ -343,6 +362,15 @@ export function createHeroFilm(engine, { sound, onTick, tags = {} }) {
       s.g.scale.setScalar(0.96 + 0.04 * on);
       const level = (0.82 + 0.18 * s.hover) * pulse * (0.2 + 0.8 * on);
       s.mat.color.setScalar(s.mat.map ? level : 0.2 * level);
+      const yaw = s.g.rotation.y, sc = s.g.scale.x;
+      s.ao.position.set(s.base.x, 0.003, s.base.z);
+      s.ao.rotation.z = yaw;
+      s.ao.scale.set(s.cfg.w * 1.12 * sc, 0.5, 1);
+      s.ao.material.opacity = (rig.light ? 0.3 : 0.55) * on;
+      s.spill.position.set(s.base.x + Math.sin(yaw) * 1.05, 0.004, s.base.z + Math.cos(yaw) * 1.05);
+      s.spill.rotation.z = yaw;
+      s.spill.scale.set(s.cfg.w * 1.6 * sc, 1.9, 1);
+      s.spill.material.opacity = rig.light || !s.mat.map ? 0 : 0.085 * level * on;
       if (s.video && reduced && s.video.duration) {
         // movimento reduzido: o vídeo anda com a rolagem (movimento comandado pelo usuário)
         const target = clamp((T - 0.745) / 0.255, 0, 1) * s.video.duration * 0.95;
@@ -390,6 +418,8 @@ export function createHeroFilm(engine, { sound, onTick, tags = {} }) {
     cp.y += (pointer.sy * 0.18 + Math.sin(time * 0.31 + 1.2) * 0.03 * breathe) * free;
     camera.position.copy(cp);
     camera.lookAt(cl);
+    // a névoa acompanha a distância da câmera: no celular ela recua para enquadrar e não pode sumir no escuro
+    { const fd = cp.distanceTo(cl); scene.fog.near = Math.max(9, fd * 0.85); scene.fog.far = Math.max(24, fd * 2.2); }
 
     /* ── tags HTML das telas ── */
     screens.forEach((s) => {
