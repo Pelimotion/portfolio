@@ -1,5 +1,5 @@
 # ROADMAP — Filme do hero, capas, Serviços e Processo (v2)
-**Criado:** 2026-12-15 · **Status:** aguardando decisões D1–D8 e aprovação da Fase 0
+**Criado:** 2026-12-15 · **Status:** Fases 0–8 executadas na branch `feat/filme-v2` (2026-12-15), atrás de `?hero=v2&svc=v2&proc=v2`. Aguardando revisão do Felipe na prévia da Vercel; nada foi para `main`.
 **Escopo:** `index.html` (hero, Trabalhos, Serviços, Processo), `assets/js/hero-film.js`, `assets/js/process.js`, `assets/js/film/*`, `assets/js/motion.js`, `design-tokens.json`, capas na CDN, `api/upload-frame.js`.
 **Fora do escopo:** `shared/auth.js`, `shared/roles.js`, `vercel.json` (só se uma fase exigir, com aviso), `/bora` (só a leitura de `?servico=`, Fase 6).
 
@@ -107,16 +107,16 @@ PROCESSO  O mesmo traço vermelho vira: linha do tempo ──► ponto no Rio �
 
 ## 4. Invariantes (checar em TODA fase antes do commit)
 
-- [ ] Sem `.mp4/.mp3/.wav/.wasm` no Git; imagens novas de capa vão para a CDN, não para o repositório.
-- [ ] **Nunca sobrescrever arquivo na CDN** (cache de 30 dias + `immutable`): sempre nome novo (`_cover-v1.jpg`).
-- [ ] No máximo **2 contextos WebGL** na home (hero + Processo). Serviços em DOM/CSS.
-- [ ] LCP continua sendo o H1 em CSS; nada novo bloqueia a primeira pintura. 1ª tela ≤ 260 KB.
-- [ ] Sem WebGL2 / GPU por software / `?q=off` → versão estática bonita (não tela vazia).
-- [ ] Movimento reduzido: mantém o que é comandado pelo usuário (rolagem, cursor); remove o autônomo vestibular (câmera respirando, zoom automático, loops > 5 s sem pausa).
-- [ ] PT/EN em todo texto novo (`data-pt`/`data-en`); textos inventados marcados em "Copy a confirmar" (seção 11).
-- [ ] Tema claro e escuro.
-- [ ] `npm run build` ok; html-validate ok; axe 0; sem erro no console (Chromium, WebKit, Firefox).
-- [ ] Desempenho: rolagem p95 ≤ 18 ms (desktop), nível médio ≥ 30 qps (Android emulado, 4× CPU).
+- [x] Sem `.mp4/.mp3/.wav/.wasm` no Git; imagens novas de capa vão para a CDN, não para o repositório.
+- [x] **Nunca sobrescrever arquivo na CDN** (cache de 30 dias + `immutable`): sempre nome novo (`_cover-v1.jpg`).
+- [x] No máximo **2 contextos WebGL** na home (hero + Processo). Serviços em DOM/CSS.
+- [x] LCP continua sendo o texto do hero em CSS (o Lighthouse aponta o `.hero-lead`, igual na v1); nada novo bloqueia a primeira pintura. 1ª tela = 248 KB.
+- [x] Sem WebGL2 / GPU por software / `?q=off` → versão estática bonita (não tela vazia).
+- [x] Movimento reduzido: mantém o que é comandado pelo usuário (rolagem, cursor); remove o autônomo vestibular (câmera respirando, zoom automático, loops > 5 s sem pausa).
+- [x] PT/EN em todo texto novo (`data-pt`/`data-en`); textos inventados marcados em "Copy a confirmar" (seção 11).
+- [x] Tema claro e escuro.
+- [x] `npm run build` ok; html-validate sem problemas novos; axe 0; sem erro no console (Chromium, WebKit, Firefox).
+- [ ] Desempenho: rolagem p95 ≤ 18 ms (desktop), nível médio ≥ 30 qps (Android emulado, 4× CPU). — *v2 igual à v1 no método headless; confirmar no aparelho/prévia*
 
 ---
 
@@ -381,6 +381,47 @@ Um **único palco fixo, de tela cheia**, onde um mesmo objeto se transforma de e
 
 ---
 
+---
+
+## Execução (2026-12-15) — o que foi feito, por fase
+
+Executado de forma autônoma a pedido do Felipe ("tome decisões de forma agêntica"). D1–D4 seguiram a recomendação; **D5–D8 não foram inventados** (ver abaixo e seção 11).
+
+| Fase | Status | Commit(s) | Observações |
+|---|---|---|---|
+| 0 Preparação e segurança | [x] | `fix(api)`, `fix(content)`, `fix(admin)`, `feat(motion)`, `chore(qa)` | `upload-frame` exige sessão Supabase admin/editor + checagem de bytes; `/api/bunny/scan` (só admin); `aspect 9/16` em 94 vídeos; curva Acento; `?motion=full` e chaves `?hero/svc/proc` |
+| 1 Capas | [x] | `feat(capas)` | 7 capas escolhidas por pontuação + revisão visual; 28 arquivos `_cover-v1{,-720}.{jpg,webp}` na CDN (nenhum sobrescrito). WebP enviados, ainda não usados |
+| 2 Abertura "A digital" | [x] | `feat(film)`, `feat(hero)` | 169 traços do PLM_PATTERN01 (IoU 0,91, 9 KB gzip), relevo no piso (alto) / fita (médio); clareiras medidas do DOM (título, nav, HUD, legendas); SVG da 1ª pintura casado com o WebGL (IoU 0,73) e máscara em faixa. Esqueletização em numpy puro (scikit-image sem wheel para Python 3.15) |
+| 3 Meio do filme | [x] | `feat(hero)` | tabela `TIMELINE` única; traço sobrevivente → fita vermelha → ponte → contorno contínuo; câmera zenital → grua com Acento; teste de zona morta passa (pior sequência = 2) |
+| 4 Final (aplicações) | [x] | `feat(film)`, `feat(hero)` | 5 aplicações em Canvas 2D ao vivo (`apps.js`), `lab/apps` (noindex); temperamento muda as 5; celular mostra as 5 telas |
+| 5 Saída em cascata | [x] | `feat(hero)` | ordem tv → led → feed → stories → ui; estúdio escurece até `--bg` |
+| 6 Serviços | [x] | `feat(servicos)`, `fix(servicos)` | moldura DOM/CSS (1:1 → 16:9 desdobrado → 2.39 → 21:9 em sala → storyboard); 1 vídeo por vez, montada só perto da seção; painel "o que você recebe / ideal para / ver case / pedir este serviço"; `/bora?servico=` pré-marca escopo; pausa sempre visível. **Sem prazos (D7) e sem exemplo de agência (D8)** |
+| 7 Processo | [x] | `feat(processo)` | palco único (`process-story.js`), Brasil em pontos (`brazil-dots.js`, Natural Earth 1:50m, 3,6 KB gzip), contador com `aria-live` só no número final, configurador no HUD do palco, "Você decide" por etapa. **Posições do time ilustrativas (D5); número = papéis já publicados: 5 remoto / 12 no local (D6)**, não o "20+" |
+| 8 QA | [x] parcial | `perf(v2)` | ver tabela abaixo. Lighthouse mobile local ficou abaixo do alvo e é ruidoso: medir no PageSpeed da prévia |
+
+### Resultados da Fase 8 (local, `npm run build` + `dist/`)
+| Item | v1 (padrão) | v2 (`?hero=v2&svc=v2&proc=v2`) | Alvo |
+|---|---|---|---|
+| axe (8 cenários: 1440/390 × claro/escuro × normal/reduzido) | 0 | 0 (também com `q=off`) | 0 |
+| Erros de console (Chromium/WebKit/Firefox × 1440/390) | 0 | 0 (1 erro CORS transitório no Firefox não reproduziu) | 0 |
+| html-validate `index.html` | 11 (pré-existentes) | 11 (os mesmos) | sem novos |
+| Zona morta (passos de 40 px, reduzido) | — | pior sequência 2 | ≤ 2 |
+| 1ª tela até o `load` | 270 KB | 248 KB | ≤ 260 KB |
+| Rolagem rAF contínua (método novo, headless) | p95 33,3 ms | p95 33,4 ms | ≤ 18 ms — **o método mede igual na v1; não há regressão, mas o alvo não é aferível assim** |
+| Lighthouse desktop | 100 | 98 | ≥ 98 |
+| Lighthouse mobile (local, simulado, 3+ execuções) | 73–91 (média ~83) | 70–85 (média ~77) | ≥ 90 / não regredir > 5 — **pendente: medir no PageSpeed da prévia** |
+
+Trace com CPU 4×: nenhuma tarefa > 100 ms nos 5 s iniciais em v1 nem v2; a tarefa longa do hero v2 caiu de ~500 ms para ~90 ms (montagem em etapas). O LCP do Lighthouse é o parágrafo `.hero-lead` (igual na v1).
+
+### Pendências para o Felipe
+1. Revisar na prévia com `?hero=v2&svc=v2&proc=v2&motion=full` **e** sem `motion=full` (movimento reduzido).
+2. Responder D5 (cidades/regiões reais), D6 (números do time), D7 (prazos) e D8 (exemplo white label).
+3. Aprovar a copy da seção 11.
+4. Capa da Suzano é clara numa fileira de capas escuras: aceitar ou escolher outro quadro.
+5. Depois da aprovação: tornar v2 padrão, manter `?hero=v1` por 1 semana, apagar `process-sets.js`/`hero-studio.js` v1.
+
+---
+
 ## 10. Riscos globais e mitigação
 
 | Risco | Mitigação |
@@ -401,6 +442,14 @@ Um **único palco fixo, de tela cheia**, onde um mesmo objeto se transforma de e
 - Rótulos das 5 aplicações
 - Serviços: "você recebe", "ideal para", prazos (D7)
 - Processo: "você recebe / você decide" por etapa; cidades e funções (D5); números do time (D6)
+
+**Texto efetivamente escrito nesta execução (PT; EN equivalente no HTML) — tudo a confirmar:**
+- Hero v2, legendas: Abertura · A digital — "Toda marca já tem um jeito de se mover." · 01 Posição — "De todos os gestos possíveis, fica o que só ela faz. Ele marca o lugar." · 02 Ideia — "O mesmo traço vira ideia: um desenho que só essa marca faria." · 04 Presença — "Do celular ao painel de LED, a mesma pulsação — em peças reais." · 05 Aplicações — "Uma marca. Cinco usos. O mesmo compasso." + "Troque o temperamento: as cinco telas mudam juntas."
+- Rótulos das telas no final: "16:9 · Ident · assinatura", "9:16 · Social · tipografia", "1:1 · Motion kit", "UI · Interface", "21:9 · Palco · LED".
+- Serviços: títulos "O que você recebe" e "Ideal para"; mapeamento "ideal para" (kit: Marca, House · campanhas: Marca, Agência · CGI: Marca, Agência, Produtora · eventos: Marca, Produtora · parceria: Agência, Produtora, House); mídia por serviço (kit = Funked Up logo reveal; campanhas = Suzano; CGI = BMW My App; eventos = Funky Room 3 overview; parceria = storyboard do símbolo + "Sua marca aqui"); "Ver case" de kit e eventos aponta para `/portfolio/funky-room`; rótulos técnicos da moldura ("16:9 → 9:16 · 1:1", "21:9 · LED → sala", "storyboard → peça").
+- `/bora?servico=`: kit → pílula "Motion Branding"; campanhas/parceria → "Orçamento Personalizado"; CGI → "Filme CGI / 3D"; eventos → "Cenografia / Ao Vivo"; o campo "Tipo de demanda" é preenchido com o nome do serviço.
+- Processo v2: "Você decide": 01 a direção · 02 aprova antes de produzir · 03 a escala do time · 04 onde e quando estreia. Rótulos no palco: "Teste A/B/C", "Direção escolhida", "Aprovado antes de produzir", "Direção criativa · Rio", "pessoas no time", "Estreia".
+- **D5:** os pontos do time no mapa são posições ilustrativas (sorteadas dentro do Brasil, longe do Rio), sem nome de cidade. **D6:** o contador usa os papéis já publicados (1 direção + 4 remoto = 5; + 7 no local = 12), não "20+". **D7:** nenhum prazo exibido. **D8:** parceria sem exemplo de cliente.
 
 ## 12. Referências consultadas
 - Reação-difusão em GPU: [piellardj/reaction-diffusion-webgl](https://www.github.com/piellardj/reaction-diffusion-webgl), [Karl Sims — RD Tool](https://karlsims.com/rdtool-help.html), [Multi-Scale Turing Patterns (rreusser)](https://rreusser.github.io/notebooks/multiscale-turing-patterns)

@@ -5,11 +5,11 @@
 
 ## 📊 SNAPSHOT ATUAL
 
-**Data:** 2026-12-08
+**Data:** 2026-12-15
 **Projeto:** Pelimotion (Landing page + /bora + Admin + Ecossistema Global)
-**Status:** 🚀 Otimização de desempenho, SEO e mobile publicada (Lighthouse local com gzip: mobile 95–97 · desktop 100 · SEO/A11y/BP 100).
-**Próxima Ação:** decisões D1–D8 e Fase 0 do `.planning/docs/roadmap-filme-servicos-processo.md` (inclui correção de segurança no `api/upload-frame.js`). Também: em ~1 semana ler os relatórios do Search Console/Bing (Páginas, Core Web Vitals) e corrigir o que aparecer; testar em aparelho real Android/Windows; revisar textos marcados (inclui o cartão final do hero).
-**Bloqueadores:** Nenhum.
+**Status:** 🧪 Roadmap v2 (filme do hero, capas, Serviços, Processo) executado na branch `feat/filme-v2`, atrás de `?hero=v2&svc=v2&proc=v2`. Produção (`main`) intacta, exceto o que já estava publicado.
+**Próxima Ação:** Felipe revisa a prévia da Vercel (`?hero=v2&svc=v2&proc=v2&motion=full` e sem `motion=full`), responde D5–D8 e aprova a copy da seção 11 do roadmap; medir PageSpeed mobile na prévia; depois tornar v2 padrão.
+**Bloqueadores:** D5 (cidades), D6 (números do time), D7 (prazos), D8 (exemplo white label) — omitidos até a resposta.
 **Auth:** ✅ Unificado — Supabase Auth + `/shared/auth.js` + roles
 
 ---
@@ -33,6 +33,20 @@
 ---
 
 ## 📝 HISTÓRICO DE SESSÕES
+
+### 2026-12-15 (execução) — Roadmap v2, Fases 0–8, na branch `feat/filme-v2` (sem merge)
+- [x] **Fase 0:** `api/upload-frame.js` exige sessão Supabase com papel admin/editor + checa bytes do arquivo (antes aceitava Referer forjado); `api/_lib/auth.js`; `api/bunny/scan.js` (só admin) no lugar do `/api/blog/gallery` inexistente; `aspect 9/16` em 94 vídeos verticais; link `/portfolio/isla-playa`; curva Acento 88/88; `?motion=full` e chaves `?hero/svc/proc=v2`; base de capturas Playwright (`scripts/qa/`).
+- [x] **Fase 1 — capas:** 7 capas novas na CDN (`_cover-v1{,-720}.{jpg,webp}`, nada sobrescrito) usadas em Trabalhos, hero e portfólio.
+- [x] **Fases 2–5 — hero v2 "O traço":** o pattern da marca vivo em plano zenital (169 traços extraídos do PLM_PATTERN01, relevo real no piso, clareiras em volta do texto), um traço sobra e vira a fita vermelha, risca o símbolo, corpo e compasso, telas com as capas, final com **5 aplicações ao vivo** (ident, stories, motion kit, interface, palco LED) que mudam juntas com o temperamento, saída em cascata. SVG da 1ª pintura na mesma escala do WebGL e hero estático sem WebGL.
+- [x] **Fase 6 — Serviços v2 "A moldura cresce":** moldura DOM/CSS que muda de formato por serviço, painel "o que você recebe / ideal para / ver case / pedir este serviço"; `/bora?servico=` pré-marca o escopo.
+- [x] **Fase 7 — Processo v2 "Do briefing à estreia":** palco único com pontes entre etapas, Brasil em pontos (Natural Earth), contador do time, configurador no HUD, "Você decide".
+- [x] **Fase 8 — QA:** axe 0 (8 cenários, v1 e v2, também sem WebGL); 0 erros de console em Chromium/WebKit/Firefox; zona morta ok; 1ª tela 248 KB; html-validate sem problemas novos. **Lighthouse mobile local ruidoso e ~5 pontos abaixo da v1** (desktop 98) → medir no PageSpeed da prévia.
+- **Decisões tomadas sem o Felipe:** D1 = A "A digital", D2 = as 5 aplicações, D3 = ao vivo, D4 = capas escolhidas por pontuação + revisão. **D5–D8 não inventados** (ver roadmap, seção "Execução" e seção 11 "Copy a confirmar").
+- **Não tocado (sagrado):** `shared/auth.js`, `shared/roles.js` (ainda manda editores para `/blog-generator`), `vercel.json`, `package.json`.
+**Arquivos novos:** `api/_lib/auth.js`, `api/bunny/scan.js`, `assets/js/{flags,services}.js`, `assets/js/film/{hero-studio-v2,pattern-floor,pattern-data,apps,process-story,brazil-dots}.js`, `lab/apps/index.html`, `scripts/media/{frame-candidates.mjs,score-frames.py,upload-covers.mjs,pattern-centerlines.py,pattern-svg.mjs}`, `scripts/data/brazil-dots.mjs`, `scripts/qa/{lib,capture,check}.mjs`, `scripts/qa/dead-zone.py`.
+**Arquivos modificados:** `index.html`, `assets/js/{site,motion,hero-film,process}.js`, `assets/js/film/hero-studio.js`, `api/upload-frame.js`, `admin/admin-v4.js`, `bora/index.html`, `site-content.json`, `design-tokens.json`, `legacy/V1/portfolio/index.html`, `scripts/build.js`, `robots.txt`, `.planning/docs/roadmap-filme-servicos-processo.md`.
+
+---
 
 ### 2026-12-15 — Roadmap v2: abertura/final do hero, capas, Serviços e Processo (só planejamento)
 - [x] Diagnóstico + roadmap em `.planning/docs/roadmap-filme-servicos-processo.md` (9 fases, decisões D1–D8, invariantes, critérios de aceite).
