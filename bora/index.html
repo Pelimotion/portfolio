@@ -1055,9 +1055,29 @@
       document.documentElement.style.setProperty('--mouse-y', `${e.clientY}px`);
     }, { passive: true });
 
+    // Serviço vindo da home (/bora?servico=<id>): pré-marca o escopo e o tipo de demanda
+    const SERVICE_PRESET = {
+      kit: { topic: 'Motion Branding', pt: 'Motion system / motion kit', en: 'Motion system / motion kit' },
+      campanhas: { topic: 'Orçamento Personalizado', pt: 'Campanha e desdobramentos', en: 'Campaign & roll-outs' },
+      cgi: { topic: 'Filme CGI / 3D', pt: 'CGI e filme', en: 'CGI & film' },
+      eventos: { topic: 'Cenografia / Ao Vivo', pt: 'Evento / experiência', en: 'Event / experience' },
+      parceria: { topic: 'Orçamento Personalizado', pt: 'Parceria (agência / produtora)', en: 'Partnership (agency / production co.)' },
+    };
+    function applyServicePreset() {
+      let id = '';
+      try { id = new URLSearchParams(location.search).get('servico') || ''; } catch (e) { return; }
+      const preset = SERVICE_PRESET[id];
+      if (!preset) return;
+      const pill = [...document.querySelectorAll('.wa-pill')].find((p) => p.getAttribute('data-topic') === preset.topic);
+      if (pill) pill.click();
+      const scopeInput = document.getElementById('brief-scope');
+      if (scopeInput && !scopeInput.value) scopeInput.value = currentLang === 'en' ? preset.en : preset.pt;
+    }
+
     // Initialize bilingual state
     document.addEventListener('DOMContentLoaded', () => {
       applyLang(currentLang);
+      applyServicePreset();
     });
   </script>
 </body>
