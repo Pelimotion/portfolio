@@ -8,7 +8,7 @@
 **Data:** 2026-12-08
 **Projeto:** Pelimotion (Landing page + /bora + Admin + Ecossistema Global)
 **Status:** 🚀 Otimização de desempenho, SEO e mobile publicada (Lighthouse local com gzip: mobile 95–97 · desktop 100 · SEO/A11y/BP 100).
-**Próxima Ação:** em ~1 semana ler os relatórios do Search Console/Bing (Páginas, Core Web Vitals) e corrigir o que aparecer; testar em aparelho real Android/Windows; revisar textos marcados (inclui o cartão final do hero).
+**Próxima Ação:** decisões D1–D8 e Fase 0 do `.planning/docs/roadmap-filme-servicos-processo.md` (inclui correção de segurança no `api/upload-frame.js`). Também: em ~1 semana ler os relatórios do Search Console/Bing (Páginas, Core Web Vitals) e corrigir o que aparecer; testar em aparelho real Android/Windows; revisar textos marcados (inclui o cartão final do hero).
 **Bloqueadores:** Nenhum.
 **Auth:** ✅ Unificado — Supabase Auth + `/shared/auth.js` + roles
 
@@ -33,6 +33,15 @@
 ---
 
 ## 📝 HISTÓRICO DE SESSÕES
+
+### 2026-12-15 — Roadmap v2: abertura/final do hero, capas, Serviços e Processo (só planejamento)
+- [x] Diagnóstico + roadmap em `.planning/docs/roadmap-filme-servicos-processo.md` (9 fases, decisões D1–D8, invariantes, critérios de aceite).
+- Conceito proposto: "O traço" — a abertura vira o pattern da marca vivo em plano zenital que se desfaz num traço vermelho; final com 5 aplicações diferentes geradas ao vivo (ident, stories, motion kit, interface, palco LED); saída em cascata; Serviços como "moldura que cresce"; Processo num palco único com mapa do Brasil (time 1 → 20+). Nova curva "Acento" 88/88 = `cubic-bezier(0.88,0,0.12,1)`.
+- Encontrado: **`api/upload-frame.js` aceita upload sem login só com Referer forjado** (corrigir na Fase 0); `/portfolio/isla` (hero) não existe; `aspect` errado em 3 vídeos verticais no `site-content.json`; Media Scanner do admin chama endpoint inexistente.
+- Capas: formatos corretos; o problema é a escolha do quadro (análise por cartão no roadmap).
+**Nenhum código alterado.** Próximo: Felipe responde D1–D8 e aprova a Fase 0.
+
+---
 
 ### 2026-12-08 (noite) — Search Console, Bing e IndexNow
 - [x] **Google Search Console:** propriedade de domínio `pelimotion.art` verificada (TXT automático via Cloudflare); sitemap enviado (status inicial "Não foi possível buscar" — arquivo validado: 200, XML ok, deve atualizar); indexação solicitada para `/` (já no Google), `/?lang=en` e `/portfolio`.
