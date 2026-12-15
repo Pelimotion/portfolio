@@ -42,6 +42,7 @@ const itemsToCopy = [
   'shared',
   'en',
   'legacy',
+  'lab',
   'penumbra',
   'site-content.json',
   'design-tokens.json',

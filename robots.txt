@@ -3,5 +3,6 @@ Allow: /
 Disallow: /admin
 Disallow: /login
 Disallow: /api/
+Disallow: /lab/
 
 Sitemap: https://pelimotion.art/sitemap.xml
