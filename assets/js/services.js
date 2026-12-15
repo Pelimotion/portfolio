@@ -129,7 +129,8 @@ function build(section, wrap, items) {
     playBtn.textContent = on ? (lang() === 'en' ? 'Pause preview' : 'Pausar prévia') : (lang() === 'en' ? 'Play preview' : 'Reproduzir prévia');
     playBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
   };
-  if (!canAutoplay) wrap.append(playBtn);
+  wrap.append(playBtn);   // sempre: vídeo em loop precisa de pausa (WCAG 2.2.2)
+  let userPaused = false;
 
   const videoOf = (id) => layers[id]?.querySelector('video') || null;
   function play(v) {
@@ -138,12 +139,12 @@ function build(section, wrap, items) {
     if (!v) return;
     if (!v.src) v.src = v.dataset.src;
     const p = v.play();
-    if (p?.catch) p.catch(() => {});
+    if (p?.then) p.then(playLabel, () => {});
   }
   playBtn.addEventListener('click', () => {
     const v = videoOf(active);
     if (!v) return;
-    if (playing === v && !v.paused) v.pause(); else play(v);
+    if (playing === v && !v.paused) { v.pause(); userPaused = true; } else { userPaused = false; play(v); }
     playLabel();
   });
 
@@ -179,7 +180,7 @@ function build(section, wrap, items) {
     frame.classList.remove('is-folded');
     foldTimer = setTimeout(() => { extras[id].classList.add('is-on'); frame.classList.add('is-folded'); }, reduced ? 0 : UNIT * 6);
     const v = videoOf(id);
-    if (canAutoplay) play(v); else { if (playing) playing.pause(); playing = null; }
+    if (canAutoplay && !userPaused) play(v); else { if (playing) playing.pause(); playing = null; }
     playBtn.hidden = !v;
     playLabel();
   }
@@ -193,7 +194,8 @@ function build(section, wrap, items) {
   // pausa quando a seção sai da tela
   new IntersectionObserver(([e]) => {
     if (!e.isIntersecting && playing) playing.pause();
-    else if (e.isIntersecting && canAutoplay && active) play(videoOf(active));
+    else if (e.isIntersecting && canAutoplay && !userPaused && active) play(videoOf(active));
+    playLabel();
   }, { rootMargin: '0px' }).observe(section);
 
   window.addEventListener('resize', size, { passive: true });
