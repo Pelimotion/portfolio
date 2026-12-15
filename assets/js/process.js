@@ -5,6 +5,9 @@
  * a seção vira lista editorial (o texto do configurador continua funcionando).
  */
 import { clamp, prefersReducedMotion, lang } from './motion.js';
+import { flag } from './flags.js';
+
+const V2 = flag('proc') === 'v2';
 
 const ENTRY = {
   marca: { pt: 'Direto com a marca: cuidamos do movimento de ponta a ponta — da estratégia à última peça veiculada.', en: 'Directly with the brand: we take motion end to end — from strategy to the last piece on air.' },
@@ -109,12 +112,33 @@ export async function initProcess() {
   setStep(0);
   window.addEventListener('scroll', fallbackStep, { passive: true });
 
+  /* ── v2: contador do time (01 → N) e configurador dentro do palco ── */
+  const countEl = root.querySelector('.pr-count');
+  const countN = countEl?.querySelector('.pr-count-n');
+  const countLive = document.getElementById('pr-count-live');
+  let liveTimer = 0;
+  function paintTeam({ count, total, show }) {
+    if (!countEl) return;
+    countEl.classList.toggle('is-on', show);
+    if (countN) countN.textContent = String(count).padStart(2, '0');
+    // leitor de tela: só o número final, e só depois que a contagem para
+    clearTimeout(liveTimer);
+    if (show && count === total && countLive) liveTimer = setTimeout(() => {
+      countLive.textContent = lang() === 'en' ? `Team: ${total} people` : `Time: ${total} pessoas`;
+    }, 600);
+  }
+  // o configurador só entra no palco quando o filme existe (sem WebGL ele fica acima da lista editorial)
+  const dockConfig = () => {
+    const cfg = document.querySelector('#processo .pr-config');
+    if (cfg && stage) { stage.append(cfg); cfg.classList.add('pr-config--hud'); }
+  };
+
   /* ── filme: carrega só perto da seção ── */
   let started = false;
   const boot = async () => {
     if (started) return; started = true;
     try {
-      const [{ detectTier, createEngine }, mod] = await Promise.all([import('./film/engine.js'), import('./film/process-sets.js')]);
+      const [{ detectTier, createEngine }, mod] = await Promise.all([import('./film/engine.js'), V2 ? import('./film/process-story.js') : import('./film/process-sets.js')]);
       sets = mod;
       setLists(false);
       const tier = detectTier();
@@ -123,12 +147,14 @@ export async function initProcess() {
       film = mod.createProcessFilm(engine, {
         labelRoot, getLang: lang, getU,
         onTick: ({ u, step }) => { setStep(step); paintClips(u); },
+        onTeam: V2 ? paintTeam : undefined,
       });
       film.setWho(st.who); film.setScale(st.scale);
       canvas.addEventListener('webglcontextlost', (e) => { e.preventDefault(); engine.stop(); goStatic(); });
       await engine.start();
       window.removeEventListener('scroll', fallbackStep);
       root.classList.add('pr-ready');
+      if (V2) dockConfig();
       window.__plmProcess = engine;
     } catch (err) {
       console.error('[processo] filme indisponível, mantendo lista editorial', err);
