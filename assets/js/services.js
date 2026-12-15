@@ -87,12 +87,19 @@ export function initServices() {
   if (!section || !list) return;
   const items = [...list.querySelectorAll('.service[data-svc]')];
   if (!items.length) return;
-  const reduced = prefersReducedMotion();
-
-  // palco ao lado da lista (desktop) — decorativo, o conteúdo está no texto
+  // a moldura (pôsteres e vídeo) só é montada perto da seção: não pesa na primeira tela
   const wrap = el('div', 'svc-wrap');
   list.before(wrap);
   wrap.append(list);
+  if (!('IntersectionObserver' in window)) { build(section, wrap, items); return; }
+  const near = new IntersectionObserver(([e]) => { if (e.isIntersecting) { near.disconnect(); build(section, wrap, items); } }, { rootMargin: '900px 0px' });
+  near.observe(section);
+}
+
+function build(section, wrap, items) {
+  const reduced = prefersReducedMotion();
+
+  // palco ao lado da lista (desktop) — decorativo, o conteúdo está no texto
   const stage = el('div', 'svc-stage');
   stage.setAttribute('aria-hidden', 'true');
   const frame = el('div', 'svc-frame');

@@ -21,6 +21,7 @@ import { MARK, MARK_D } from '../mark.js';
 import { S, H, K, RED, ribbon, reveal, markGeometry, buildStudio, floorBlob } from './studio.js';
 import { createPatternFloor, pointAt } from './pattern-floor.js';
 import { createApps } from './apps.js';
+import { yieldToMain } from './engine.js';
 
 /** fonte única dos tempos do filme (T = agulha da rolagem, 0..1) */
 export const TIMELINE = {
@@ -126,7 +127,7 @@ function resampleXZ(list, n) {
   return out;
 }
 
-export function createHeroFilm(engine, { sound, onTick, tags = {} }) {
+export async function createHeroFilm(engine, { sound, onTick, tags = {} }) {
   const { THREE, scene, camera, renderer } = engine;
   const reduced = engine.reduced;
   renderer.localClippingEnabled = true;
@@ -136,6 +137,7 @@ export function createHeroFilm(engine, { sound, onTick, tags = {} }) {
   const pal = () => rig.pal;
   const _cyc = new THREE.Color();
 
+  await yieldToMain();   // montagem em etapas: nenhuma tarefa longa no celular
   /* ── SC 01: o pattern no piso ── */
   const floor = createPatternFloor(engine, { size: ZENITH.pattern, color: pal().ink, red: RED });
   scene.add(floor.mesh);
@@ -155,6 +157,7 @@ export function createHeroFilm(engine, { sound, onTick, tags = {} }) {
   let dMax = 0;
   const dist = strokes.map((st) => { const d = Math.hypot(st.c[0] - surv.c[0], st.c[1] - surv.c[1]); dMax = Math.max(dMax, d); return d; });
 
+  await yieldToMain();   // montagem em etapas: nenhuma tarefa longa no celular
   /* ── SC 02: a marcação de cena (o traço que sobra, morfado) ── */
   const tapeList = [];
   {
@@ -214,6 +217,7 @@ export function createHeroFilm(engine, { sound, onTick, tags = {} }) {
   nib.castShadow = true;
   scene.add(line, nib);
 
+  await yieldToMain();   // montagem em etapas: nenhuma tarefa longa no celular
   /* ── SC 04: o corpo ── */
   const geo = markGeometry(THREE);
   const sweep = new THREE.Plane(new THREE.Vector3(-1, 0, 0), 0);
@@ -229,6 +233,7 @@ export function createHeroFilm(engine, { sound, onTick, tags = {} }) {
   markGroup.add(markAO);
   scene.add(markGroup);
 
+  await yieldToMain();   // montagem em etapas: nenhuma tarefa longa no celular
   /* ── SC 05–06: as telas (trabalhos reais → aplicações ao vivo) ── */
   const apps = createApps(THREE, { tier: engine.tier });
   const loader = new THREE.TextureLoader();
@@ -301,6 +306,7 @@ export function createHeroFilm(engine, { sound, onTick, tags = {} }) {
     else if (!play && !s.video.paused) s.video.pause();
   });
 
+  await yieldToMain();   // montagem em etapas: nenhuma tarefa longa no celular
   /* ── poeira no feixe ── */
   let dust = null;
   if (engine.tier >= 2 && !reduced) {

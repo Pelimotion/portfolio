@@ -103,7 +103,7 @@ export async function initHero() {
   let engine, hero;
   try {
     engine = await createEngine({ canvas, stage, pin, tier });
-    hero = createHeroFilm(engine, { sound, onTick: ui, tags });
+    hero = await createHeroFilm(engine, { sound, onTick: ui, tags });
   } catch (err) {
     console.error('[hero] filme indisponível, mantendo hero estático', err);
     root.classList.add('no-film');
