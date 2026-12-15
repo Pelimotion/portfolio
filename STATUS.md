@@ -8,7 +8,7 @@
 **Data:** 2026-12-15
 **Projeto:** Pelimotion (Landing page + /bora + Admin + Ecossistema Global)
 **Status:** 🧪 Roadmap v2 (filme do hero, capas, Serviços, Processo) executado na branch `feat/filme-v2`, atrás de `?hero=v2&svc=v2&proc=v2`. Produção (`main`) intacta, exceto o que já estava publicado.
-**Próxima Ação:** Felipe revisa a prévia da Vercel (`?hero=v2&svc=v2&proc=v2&motion=full` e sem `motion=full`), responde D5–D8 e aprova a copy da seção 11 do roadmap; medir PageSpeed mobile na prévia; depois tornar v2 padrão.
+**Próxima Ação:** Felipe revisa o hero "O gesto" na prévia (`?hero=v2`); depois revisa a prévia da Vercel (`?hero=v2&svc=v2&proc=v2&motion=full` e sem `motion=full`), responde D5–D8 e aprova a copy da seção 11 do roadmap; medir PageSpeed mobile na prévia; depois tornar v2 padrão.
 **Bloqueadores:** D5 (cidades), D6 (números do time), D7 (prazos), D8 (exemplo white label) — omitidos até a resposta.
 **Auth:** ✅ Unificado — Supabase Auth + `/shared/auth.js` + roles
 
@@ -33,6 +33,18 @@
 ---
 
 ## 📝 HISTÓRICO DE SESSÕES
+
+### 2026-12-15 (noite) — Hero v2 refeito: "O gesto" (branch `feat/filme-v2`, atrás de `?hero=v2`)
+**Feedback do Felipe:** pattern quebrado/torto, câmera abrupta e sem motivo, cena do traço vermelho sem sentido (fita + cruz + linha branca), logo 3D em loop pobre, final poluído e tela preta antes de Trabalhos.
+- [x] **Pattern fiel:** campo de distância (SDF) do PLM_PATTERN01 original (`scripts/media/pattern-sdf.py` → `assets/patterns/pattern01-sdf.webp`, 216 KB, sem perdas; IoU 0,979 contra 0,907 do esqueleto). Relevo e normais saem do campo; clareiras afinam os traços até a linha de centro. SVG da 1ª pintura agora com os contornos reais (`pattern-svg.mjs`, ~10 KB gzip).
+- [x] **Narrativa nova** (`hero-studio-v2.js`): Impressão (zenital, luz rasante) → Escolha (fora do círculo os traços secam, dentro escorrem e viram o símbolo; único vermelho no tempo da escolha) → Relevo (o símbolo se ergue pela linha de base e a câmera acompanha, lente 22°→34°) → Compasso (sem loop: uma luz percorre o traço a cada tempo, corpo com mola no cursor) → Telas (5 peças reais sobem do piso, sem rótulos/aplicações) → Corte (o estúdio vira a cor da página, o símbolo desce no piso, as três 16:9 pousam exatamente nos três primeiros cartões de Trabalhos). Sem quadro vazio no fim.
+- [x] Fita, cruz, linha branca, metrônomo em loop, 5 aplicações e rótulos saíram do hero v2 (`apps.js` continua no repositório, sem uso no hero).
+- [x] Repouso de rolagem em JS (assenta só a ±2,2% de um quadro de leitura; `?snap=0` desliga). Filme 640vh (celular 540vh).
+- [x] QA: axe 0 (8 cenários), 0 erros de console (Chromium/WebKit/Firefox × 1440/390), html-validate sem problemas novos, sem WebGL ok, movimento reduzido ok. 1ª tela 249–282 KB (medição ruidosa; antes 249–271) — no limite de 260.
+**Copy a confirmar:** legendas novas (Impressão / Escolha / Relevo / Compasso / Telas).
+**Próximo:** Felipe revisa a prévia; ajustar sobras da dissolução em T≈0,19; medir PageSpeed mobile.
+
+---
 
 ### 2026-12-15 (execução) — Roadmap v2, Fases 0–8, na branch `feat/filme-v2` (sem merge)
 - [x] **Fase 0:** `api/upload-frame.js` exige sessão Supabase com papel admin/editor + checa bytes do arquivo (antes aceitava Referer forjado); `api/_lib/auth.js`; `api/bunny/scan.js` (só admin) no lugar do `/api/blog/gallery` inexistente; `aspect 9/16` em 94 vídeos verticais; link `/portfolio/isla-playa`; curva Acento 88/88; `?motion=full` e chaves `?hero/svc/proc=v2`; base de capturas Playwright (`scripts/qa/`).

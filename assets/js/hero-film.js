@@ -34,6 +34,8 @@ export async function initHero() {
   const NAMES = studio.SHOT_NAMES || SHOT_NAMES;
   const UI_OUT = studio.UI_OUT ?? 2;              // v2: legendas e barra saem durante a cascata
   const EXIT = studio.TIMELINE?.exit;
+  const V2 = VERSION === '2';
+  const { STAGE_OUT, SNAPS } = studio;
 
   const title = document.getElementById('hf-title');
   const mine = (el) => !el.dataset.v || el.dataset.v === VERSION;
@@ -77,10 +79,13 @@ export async function initHero() {
     const out = ease.move(seg(T, 0.012, 0.05));
     stage.style.setProperty('--out', out.toFixed(4));
     title.classList.toggle('is-gone', out > 0.98);
-    stage.style.setProperty('--fade', ease.move(seg(T, EXIT ? EXIT[0] : FINALE, 0.05)).toFixed(4));
-    if (EXIT) {
+    if (V2) {
+      // v2: legendas e barra saem antes do corte; o estúdio vira a página e os cartões de Trabalhos assumem
+      stage.style.setProperty('--fade', ease.move(seg(T, UI_OUT - 0.03, 0.03)).toFixed(4));
       stage.style.setProperty('--exit', ease.move(seg(T, UI_OUT - 0.02, 0.03)).toFixed(4));
-      stage.style.setProperty('--exit-bg', ease.move(seg(T, 0.965, 0.035)).toFixed(4));
+      stage.style.setProperty('--stage-out', ease.move(seg(T, STAGE_OUT[0], STAGE_OUT[1])).toFixed(4));
+    } else {
+      stage.style.setProperty('--fade', ease.move(seg(T, EXIT ? EXIT[0] : FINALE, 0.05)).toFixed(4));
     }
     // depois do corte final a legenda vira o cartão de encerramento (fica até a passagem para os Trabalhos)
     const sub = T < 0.04 || T >= UI_OUT ? -1 : T >= FINALE ? subs.length - 1 : shot;
@@ -134,6 +139,28 @@ export async function initHero() {
   });
   const snd = document.getElementById('hf-snd');
   snd?.addEventListener('click', () => snd.setAttribute('aria-pressed', String(sound.toggle())));
+
+  /* v2: pontos de repouso — quando a rolagem para a poucos passos de um quadro de leitura, assenta nele.
+     Só perto (±2,2% do filme), nunca no topo, nunca durante um toque; ?snap=0 desliga (testes). */
+  if (V2 && SNAPS?.length && new URLSearchParams(location.search).get('snap') !== '0') {
+    let timer = 0, touching = false, settling = false;
+    addEventListener('touchstart', () => { touching = true; }, { passive: true });
+    addEventListener('touchend', () => { touching = false; arm(); }, { passive: true });
+    const settle = () => {
+      if (touching || settling) return;
+      const range = pin.offsetHeight - window.innerHeight;
+      const T = (window.scrollY - filmTop()) / range;
+      if (T < 0.03 || T > 0.8) return;
+      let best = null;
+      for (const s of SNAPS) if (Math.abs(s - T) < 0.022 && (best === null || Math.abs(s - T) < Math.abs(best - T))) best = s;
+      if (best === null || Math.abs(best - T) * range < 6) return;
+      settling = true;
+      window.scrollTo({ top: filmTop() + best * range, behavior: reduced ? 'auto' : 'smooth' });
+      setTimeout(() => { settling = false; }, 700);
+    };
+    function arm() { clearTimeout(timer); timer = setTimeout(settle, 180); }
+    addEventListener('scroll', () => { if (!settling) arm(); }, { passive: true });
+  }
 
   await engine.start();
   root.classList.add('film-ready');

@@ -1,84 +1,93 @@
 /**
- * Filme do hero v2 — "O traço".  (?hero=v2 até a aprovação; v1 segue em hero-studio.js)
- * Um único fio atravessa o filme: o traço tubular do pattern da marca.
+ * Filme do hero v2 — "O gesto".  (?hero=v2 até a aprovação; v1 segue em hero-studio.js)
+ * O pattern é o conjunto de todos os gestos da marca; o símbolo é o gesto escolhido entre eles.
+ * Uma ideia só, do começo ao fim; o vermelho aparece uma única vez, no tempo da escolha.
  *
- *   SC 01  A digital     plano zenital do piso: o pattern da marca vivo (rasteja; a cada 4 tempos uma onda),
- *                        com uma clareira atrás do título; o cursor abre caminho, o toque solta a onda
- *   SC 02  Posição       os traços recolhem em onda; sobra um, que fica vermelho e vira a marcação de cena;
- *                        a câmera inclina do zenital para a grua (Acento) e revela que aquilo era o piso do estúdio
- *   SC 03  Ideia         a ponta vermelha segue da marcação e risca o contorno do símbolo (traço contínuo)
- *   SC 04  Ritmo         o desenho ganha corpo, se levanta e marca o compasso (metrônomo)
- *   SC 05  Presença      os formatos reais (capas e prévias dos trabalhos) ocupam o estúdio
- *   SC 06  Aplicações    no tempo forte, cada tela vira um uso diferente do mesmo sistema, gerado ao vivo:
- *                        ident, social, motion kit, interface, palco LED — todos no mesmo compasso
- *   Saída                as telas sobem uma a uma (Acento, 50% de sobreposição) e o estúdio escurece até a cor da página
+ *   SC 01  Impressão   o pattern fiel ao original, em relevo, parado. Quem se mexe é a luz rasante (cursor).
+ *                      Câmera zenital, teleobjetiva: a marca como superfície impressa.
+ *   SC 02  Escolha     a luz se fecha; fora do círculo os traços afinam até sumir, dentro eles escorrem e se
+ *                      fundem num traço só — o contorno do símbolo, com a mesma espessura e o mesmo material.
+ *                      No tempo em que fecha, acende vermelho e volta. A câmera se aproxima do que foi escolhido.
+ *   SC 03  Relevo      o traço ganha volume e o símbolo se ergue pela linha de base. A câmera é consequência:
+ *                      acompanha a subida, desce em arco até 3/4 baixo e abre a lente (22° → 34°): o plano
+ *                      gráfico vira espaço.
+ *   SC 04  Compasso    sem loop: a cada tempo uma luz percorre o traço do símbolo (o gesto sendo tocado); o corpo
+ *                      responde ao cursor com mola. O temperamento muda a velocidade e a curva da luz.
+ *   SC 05  Telas       a câmera recua e as peças reais sobem do piso, uma por vez, atrás do símbolo.
+ *   SC 06  Corte       o estúdio vira a cor da página, o símbolo volta para dentro do piso, as três telas 16:9 se
+ *                      alinham e pousam exatamente nos três primeiros cartões de Trabalhos (corte casado).
+ *                      Nenhum quadro vazio: o que sobra na tela é o próprio site.
  *
  * Todos os tempos vivem em TIMELINE (fonte única: hero-film.js lê daqui).
  */
 import { ease, seg, clamp, lerp } from '../motion.js';
-import { sampleOutline } from './targets.js';
-import { MARK, MARK_D } from '../mark.js';
-import { S, H, K, RED, ribbon, reveal, markGeometry, buildStudio, floorBlob } from './studio.js';
-import { createPatternFloor, pointAt } from './pattern-floor.js';
-import { createApps } from './apps.js';
+import { sampleOutline, MARK_DEPTH } from './targets.js';
+import { MARK } from '../mark.js';
+import { S, H, K, RED, markGeometry, buildStudio, floorBlob } from './studio.js';
+import { createPatternField, markSdf } from './pattern-field.js';
 import { yieldToMain } from './engine.js';
 
 /** fonte única dos tempos do filme (T = agulha da rolagem, 0..1) */
 export const TIMELINE = {
-  opening: [0, 0.10],
-  recall: [0.095, 0.075],      // [início, duração] — os traços recolhem em onda
-  morph: [0.15, 0.06],         // o último traço vira a marcação
-  tilt: [0.10, 0.10],          // zenital → grua
-  cross: [0.205, 0.02],
-  draw: [0.228, 0.13],         // a ponta risca o contorno
-  lineOut: [0.42, 0.06],
-  sweep: [0.375, 0.055],
-  grow: [0.38, 0.06],
-  stand: [0.44, 0.08],
-  rhythm: [0.51, 0.04],
-  pres: [0.60, 0.06],          // a marca abre espaço
-  screens: [0.62, 0.12],       // as telas entram
-  apps: 0.78,                  // o corte para as aplicações
-  exit: [0.92, 0.08],          // saída em cascata
-  dark: [0.955, 0.045],
-  uiOut: 0.95,                 // legendas e barra saem
+  dissolve: [0.10, 0.11],      // [início, duração] — fora do círculo os traços secam
+  morph: [0.13, 0.085],        // dentro, o campo vira o símbolo
+  red: [0.208, 0.042],         // o único vermelho: o tempo da escolha
+  push: [0.09, 0.16],          // câmera se aproxima (zenital)
+  grow: [0.255, 0.035],        // o traço ganha volume
+  stand: [0.285, 0.115],       // o símbolo se ergue
+  rise: [0.272, 0.16],         // a câmera acompanha a subida
+  rhythm: [0.42, 0.04],        // a luz começa a percorrer o traço
+  pull: [0.565, 0.11],         // recuo que revela
+  screens: [0.60, 0.15],       // as telas sobem do piso (escalonadas)
+  uiOut: 0.78,                 // legendas e barra saem
+  arrange: [0.79, 0.07],     // as 16:9 se alinham; o resto desce
+  stageOut: [0.795, 0.085],    // o estúdio vira a cor da página
+  front: [0.79, 0.11],        // câmera frontal, teleobjetiva (rima com a abertura)
+  fly: [0.88, 0.11],           // as telas pousam onde os cartões de Trabalhos vão estar
 };
 export const HERO_SHOTS = [
-  { id: 'digital', start: 0, end: 0.10 },
-  { id: 'posicao', start: 0.10, end: 0.22 },
-  { id: 'ideia', start: 0.22, end: 0.38 },
-  { id: 'ritmo', start: 0.38, end: 0.60 },
-  { id: 'presenca', start: 0.60, end: 0.78 },
-  { id: 'aplicacoes', start: 0.78, end: 1.0 },
+  { id: 'impressao', start: 0, end: 0.12 },
+  { id: 'escolha', start: 0.12, end: 0.26 },
+  { id: 'relevo', start: 0.26, end: 0.44 },
+  { id: 'compasso', start: 0.44, end: 0.58 },
+  { id: 'telas', start: 0.58, end: 0.79 },
+  { id: 'corte', start: 0.79, end: 1.0 },
 ];
 export const SHOT_NAMES = [
-  { pt: 'A digital', en: 'The print' }, { pt: 'Posição', en: 'Position' }, { pt: 'Ideia', en: 'Idea' },
-  { pt: 'Ritmo', en: 'Rhythm' }, { pt: 'Presença', en: 'Presence' }, { pt: 'Aplicações', en: 'Applications' },
+  { pt: 'Impressão', en: 'Print' }, { pt: 'Escolha', en: 'Choice' }, { pt: 'Relevo', en: 'Relief' },
+  { pt: 'Compasso', en: 'Beat' }, { pt: 'Telas', en: 'Screens' }, { pt: 'Trabalhos', en: 'Work' },
 ];
-export const FILM_SECONDS = 56;
-export const FINALE = TIMELINE.apps;
+/** pontos de repouso da rolagem (encaixe suave por proximidade): cada cena tem um quadro que se lê parado */
+export const SNAPS = [0.065, 0.236, 0.432, 0.51, 0.752];
+export const FILM_SECONDS = 48;
+export const FINALE = 2;                 // sem cartão de encerramento: o site assume
 export const UI_OUT = TIMELINE.uiOut;
+export const STAGE_OUT = TIMELINE.stageOut;
 
 export const TEMPS = {
-  precisa: { period: 1.0, amp: 0.26 },
-  fluida: { period: 1.9, amp: 0.3 },
-  energica: { period: 0.5, amp: 0.18 },
+  precisa: { period: 1.0 },
+  fluida: { period: 1.9 },
+  energica: { period: 0.5 },
 };
 
 /** enquadramento zenital (o SVG da primeira pintura usa a mesma conta) */
 export const ZENITH = { fov: 22, vhLandscape: 5, vhPortrait: 7, pattern: 13 };
-const zenH = (vh) => vh / (2 * Math.tan((ZENITH.fov * Math.PI) / 360));
+const DEG = Math.PI / 180;
+const zenH = (vh) => vh / (2 * Math.tan((ZENITH.fov * DEG) / 2));
+/** curva suave da câmera (sem disparo): smootherstep */
+const glide = (t) => { t = clamp(t, 0, 1); return t * t * t * (t * (t * 6 - 15) + 10); };
 
 const CDN = 'https://pelimotion-portfolio.b-cdn.net/';
+/** card = índice do cartão na 1ª linha de Trabalhos (as três 16:9 pousam neles) */
 const SCREENS = [
-  { id: 'tv', w: 3.2, h: 1.8, href: '/portfolio/suzano', file: 'Suzano/SUZANO_LETRAS_QUE_TRANSFORMAM_ALTA2', t: 56.5, d: [0.9, -2.6, -0.04], m: [-0.35, -2.7, 0.06] },
-  { id: 'stories', w: 1.12, h: 2.0, href: '/portfolio/funky-room', file: 'Funky%20Room/FUNKY%20ROOM%203%20-%20OVERVIEW', t: 16.4, d: [4.0, -1.5, -0.3], m: [1.65, -1.6, -0.35] },
-  { id: 'feed', w: 1.3, h: 1.3, href: '/portfolio/isla-playa', file: 'lsla/MANIFESTO/ISLA%20-%20AFTERMOVIE%20FINAL', t: 38.6, d: [-1.75, -1.0, 0.3], m: [-2.0, -1.0, 0.32] },
-  { id: 'ui', w: 0.74, h: 0.74, href: '/bora', file: null, d: [5.35, -0.3, -0.5], m: [1.05, 0.35, -0.4] },
-  { id: 'led', w: 8.4, h: 3.15, href: '/portfolio/bmw', file: 'BMW/BMW_MY%20APP', t: 101.0, d: [1.5, -6.4, 0], m: [0.2, -6.6, 0] },
+  { id: 'tv', w: 3.2, h: 1.8, card: 0, href: '/portfolio/suzano', file: 'Suzano/SUZANO_LETRAS_QUE_TRANSFORMAM_ALTA2', t: 56.5, d: [-4.3, -2.1, 0.36], m: [-1.05, -2.5, 0.2] },
+  { id: 'bmw', w: 3.2, h: 1.8, card: 1, href: '/portfolio/bmw', file: 'BMW/BMW_MY%20APP', t: 101.0, d: [0, -3.3, 0], m: [1.05, -3.9, -0.15] },
+  { id: 'colcci', w: 3.2, h: 1.8, card: 2, href: '/portfolio/colcci', file: 'Colcci/AMC_TEXTIL_V02', t: 10.2, d: [4.3, -2.1, -0.36], m: [-0.4, -5.4, 0.1] },
+  { id: 'stories', w: 1.12, h: 2.0, href: '/portfolio/funky-room', file: 'Funky%20Room/FUNKY%20ROOM%203%20-%20OVERVIEW', t: 16.4, d: [-6.7, -0.6, 0.6], m: [1.55, -0.9, -0.4] },
+  { id: 'feed', w: 1.3, h: 1.3, href: '/portfolio/isla-playa', file: 'lsla/MANIFESTO/ISLA%20-%20AFTERMOVIE%20FINAL', t: 38.6, d: [6.7, -0.6, -0.6], m: [-1.6, -1.0, 0.4] },
 ];
-/** ordem de saída = ordem da grade de Trabalhos (16:9 primeiro), para as telas "virarem" os cartões */
-const EXIT_ORDER = ['tv', 'led', 'feed', 'stories', 'ui'];
+/** as 16:9 em fila antes de pousar (a grade se forma no palco) */
+const ROW = { d: [[-3.55, -2.2], [0, -2.2], [3.55, -2.2]], m: [[0, -1.8], [0, -3.7], [0, -5.6]] };
 
 const conn = navigator.connection;
 const lowData = !!(conn && (conn.saveData || /(^|-)2g$/.test(conn.effectiveType || '')));
@@ -94,192 +103,108 @@ function cover(tex, srcAspect, dstAspect) {
   tex.needsUpdate = true;
 }
 
-/** reescreve uma fita (gerada por ribbon) com novos pontos e largura, sem alocar */
-function writeRibbon(g, pts, width, y = 0.006) {
-  const a = g.attributes.position.array;
-  const n = pts.length / 2;
-  for (let i = 0; i < n; i++) {
-    const i0 = Math.max(0, i - 1), i1 = Math.min(n - 1, i + 1);
-    let tx = pts[i1 * 2] - pts[i0 * 2], tz = pts[i1 * 2 + 1] - pts[i0 * 2 + 1];
-    const l = Math.hypot(tx, tz) || 1; tx /= l; tz /= l;
-    const nx = -tz * width * 0.5, nz = tx * width * 0.5;
-    const o = i * 6;
-    a[o] = pts[i * 2] + nx; a[o + 1] = y; a[o + 2] = pts[i * 2 + 1] + nz;
-    a[o + 3] = pts[i * 2] - nx; a[o + 4] = y; a[o + 5] = pts[i * 2 + 1] - nz;
-  }
-  g.attributes.position.needsUpdate = true;
-  g.computeBoundingSphere();
-}
-/** reamostra uma polilinha [[x, z], …] em n pontos igualmente espaçados → Float32Array */
-function resampleXZ(list, n) {
-  const cum = [0];
-  for (let i = 1; i < list.length; i++) cum.push(cum[i - 1] + Math.hypot(list[i][0] - list[i - 1][0], list[i][1] - list[i - 1][1]));
-  const L = cum[cum.length - 1];
-  const out = new Float32Array(n * 2);
-  let j = 0;
-  for (let i = 0; i < n; i++) {
-    const d = (L * i) / (n - 1);
-    while (j < list.length - 2 && cum[j + 1] < d) j++;
-    const f = (d - cum[j]) / Math.max(1e-9, cum[j + 1] - cum[j]);
-    out[i * 2] = list[j][0] + (list[j + 1][0] - list[j][0]) * f;
-    out[i * 2 + 1] = list[j][1] + (list[j + 1][1] - list[j][1]) * f;
-  }
-  return out;
-}
-
-export async function createHeroFilm(engine, { sound, onTick, tags = {} }) {
+export async function createHeroFilm(engine, { sound, onTick }) {
   const { THREE, scene, camera, renderer } = engine;
   const reduced = engine.reduced;
   renderer.localClippingEnabled = true;
 
   const rig = buildStudio(engine);
-  const { key, rim, torch, hemi } = rig;
+  const { key, rim, torch, hemi, stageMat } = rig;
   const pal = () => rig.pal;
-  const _cyc = new THREE.Color();
+  stageMat.transparent = true;                      // o estúdio some na cor da página (SC 06)
+  const _c1 = new THREE.Color(), _c2 = new THREE.Color();
+  const pageBg = new THREE.Color();
+  const readPageBg = () => {
+    const v = getComputedStyle(document.documentElement).getPropertyValue('--bg').trim();
+    try { pageBg.setStyle(v || '#0a0a0a', THREE.SRGBColorSpace); } catch { pageBg.setHex(pal().bg); }
+  };
+  readPageBg();
 
-  await yieldToMain();   // montagem em etapas: nenhuma tarefa longa no celular
-  /* ── SC 01: o pattern no piso ── */
-  const floor = createPatternFloor(engine, { size: ZENITH.pattern, color: pal().ink, red: RED });
-  scene.add(floor.mesh);
-  const strokes = floor.strokes;
-  const win = strokes.map((st) => ({ a: 0, b: st.L, ca: 0, cb: st.L, ph: (st.id * 2.399) % (Math.PI * 2) }));
-  // o traço que sobra: comprimento médio, perto do canto onde a marcação começa
-  const survivor = (() => {
-    let best = 0, bd = 1e9;
-    strokes.forEach((st, i) => {
-      if (st.L < 1.6 || st.L > 4.5) return;
-      const d = Math.hypot(st.c[0] + 2.2, st.c[1] - 1.4);
-      if (d < bd) { bd = d; best = i; }
-    });
-    return best;
-  })();
-  const surv = strokes[survivor];
-  let dMax = 0;
-  const dist = strokes.map((st) => { const d = Math.hypot(st.c[0] - surv.c[0], st.c[1] - surv.c[1]); dMax = Math.max(dMax, d); return d; });
+  /* ── layout (o símbolo no piso tem a espessura do tubo do pattern) ── */
+  const lay = { mobile: false, aspect: 1.6, G: 1.25, zh: zenH(ZENITH.vhLandscape), shiftY: 0 };
+  const sdf = markSdf({ width: 720, pad: 48, dilate: 5 });   // dilata o bisel do volume (5 unidades do path)
+  const symRect = () => {
+    const k = lay.G * K;                                    // m por unidade do path
+    const symZ = (lay.G * H) / 2;                           // linha de base do símbolo (o centro fica na origem)
+    const cx = MARK.x + MARK.w / 2;
+    return {
+      x0: (sdf.rect.x - cx) * k, x1: (sdf.rect.x + sdf.rect.w - cx) * k,
+      z0: (sdf.rect.y - MARK.y - MARK.h) * k + symZ, z1: (sdf.rect.y + sdf.rect.h - MARK.y - MARK.h) * k + symZ,
+      half: (19 + 5) * k, symZ,
+    };
+  };
 
-  await yieldToMain();   // montagem em etapas: nenhuma tarefa longa no celular
-  /* ── SC 02: a marcação de cena (o traço que sobra, morfado) ── */
-  const tapeList = [];
-  {
-    const p0 = [-9.5, 3.4], p1 = [-5.2, 4.6], p2 = [-2.4, 0.2], p3 = [-0.35, 0.62];
-    const bz = (t, a, b, c, d) => { const u = 1 - t; return u * u * u * a + 3 * u * u * t * b + 3 * u * t * t * c + t * t * t * d; };
-    for (let i = 0; i <= 400; i++) { const t = i / 400; tapeList.push([bz(t, p0[0], p1[0], p2[0], p3[0]), bz(t, p0[1], p1[1], p2[1], p3[1])]); }
-  }
-  const NM = 220;
-  const tapeN = resampleXZ(tapeList, NM);
-  const survN = new Float32Array(NM * 2);
-  { const p = [0, 0]; for (let i = 0; i < NM; i++) { pointAt(surv, (surv.L * i) / (NM - 1), p); survN[i * 2] = p[0]; survN[i * 2 + 1] = p[1]; } }
-  // começa pela ponta mais próxima do início da fita (a morfose não cruza o traço sobre si mesmo)
-  if (Math.hypot(survN[0] - tapeN[0], survN[1] - tapeN[1]) > Math.hypot(survN[NM * 2 - 2] - tapeN[0], survN[NM * 2 - 1] - tapeN[1])) {
-    for (let i = 0; i < NM / 2; i++) for (let c = 0; c < 2; c++) { const t = survN[i * 2 + c]; survN[i * 2 + c] = survN[(NM - 1 - i) * 2 + c]; survN[(NM - 1 - i) * 2 + c] = t; }
-  }
-  const morphPts = new Float32Array(NM * 2);
-  const threadGeo = ribbon(THREE, Array.from({ length: NM }, (_, i) => [survN[i * 2], survN[i * 2 + 1]]), floor.width);
-  const tapeMat = new THREE.MeshStandardMaterial({ color: RED, roughness: 0.75, transparent: true, polygonOffset: true, polygonOffsetFactor: -3 });
-  const thread = new THREE.Mesh(threadGeo, tapeMat);
-  thread.receiveShadow = true;
-  thread.visible = false;
-  const capGeo = new THREE.CircleGeometry(0.5, 24).rotateX(-Math.PI / 2);
-  const capA = new THREE.Mesh(capGeo, tapeMat), capB = new THREE.Mesh(capGeo, tapeMat);
-  capA.position.y = capB.position.y = 0.006;
-  const crossGeoA = ribbon(THREE, [[-0.28, 0.62], [0.28, 0.62]], 0.05, 0.007);
-  const crossGeoB = ribbon(THREE, [[0, 0.34], [0, 0.9]], 0.05, 0.007);
-  const crossA = new THREE.Mesh(crossGeoA, tapeMat);
-  const crossB = new THREE.Mesh(crossGeoB, tapeMat);
-  scene.add(thread, capA, capB, crossA, crossB);
+  await yieldToMain();
+  /* ── SC 01–02: o pattern no piso (SDF) ── */
+  const sr0 = symRect();
+  const field = await createPatternField(engine, { size: ZENITH.pattern, color: pal().ink, red: RED, symbol: { ...sr0, sdf } });
+  scene.add(field.mesh);
+  field.mat.userData.tex = field.u.uPat.value;
+  field.u.uPat.value.flipY = false;
+  field.u.uPat.value.needsUpdate = true;
 
-  /* ── SC 03: a ponta segue da marcação e risca o contorno (um traço contínuo) ── */
-  const outline = sampleOutline(1800);
-  const outPts = [];
-  for (let i = 0; i < outline.length / 2; i++) outPts.push([outline[i * 2] * S, -(outline[i * 2 + 1] * S + H / 2)]);
-  const linePts = [];
-  {
-    // ponte: sai do centro da cruz na direção do fim da fita e entra no contorno pela tangente dele
-    const a = [-0.35, 0.62], b = outPts[0];
-    const ta = [tapeN[NM * 2 - 2] - tapeN[NM * 2 - 6], tapeN[NM * 2 - 1] - tapeN[NM * 2 - 5]];
-    const la = Math.hypot(...ta); ta[0] /= la; ta[1] /= la;
-    const tb = [outPts[4][0] - b[0], outPts[4][1] - b[1]];
-    const lb = Math.hypot(...tb); tb[0] /= lb; tb[1] /= lb;
-    const k = Math.hypot(b[0] - a[0], b[1] - a[1]) * 0.5;
-    const c1 = [a[0] + ta[0] * k, a[1] + ta[1] * k], c2 = [b[0] - tb[0] * k, b[1] - tb[1] * k];
-    for (let i = 0; i < 90; i++) {
-      const t = i / 90, u = 1 - t;
-      linePts.push([u * u * u * a[0] + 3 * u * u * t * c1[0] + 3 * u * t * t * c2[0] + t * t * t * b[0], u * u * u * a[1] + 3 * u * u * t * c1[1] + 3 * u * t * t * c2[1] + t * t * t * b[1]]);
-    }
-    linePts.push(...outPts);
-  }
-  const lineGeo = ribbon(THREE, linePts, 0.016, 0.006);
-  const lineMat = new THREE.MeshStandardMaterial({ color: pal().ink, roughness: 0.6, transparent: true, polygonOffset: true, polygonOffsetFactor: -3 });
-  const line = new THREE.Mesh(lineGeo, lineMat);
-  line.receiveShadow = true;
-  const nibMat = new THREE.MeshStandardMaterial({ color: RED, roughness: 0.45 });
-  const nib = new THREE.Mesh(new THREE.SphereGeometry(0.035, 16, 12), nibMat);
-  nib.castShadow = true;
-  scene.add(line, nib);
-
-  await yieldToMain();   // montagem em etapas: nenhuma tarefa longa no celular
-  /* ── SC 04: o corpo ── */
+  await yieldToMain();
+  /* ── SC 03–04: o corpo ── */
   const geo = markGeometry(THREE);
-  const sweep = new THREE.Plane(new THREE.Vector3(-1, 0, 0), 0);
+  const floorClip = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0.0005);   // abaixo do piso não existe (subir/descer)
   const bodyMat = new THREE.MeshPhysicalMaterial({
-    color: pal().body, roughness: 0.46, metalness: 0, clearcoat: 0.18, clearcoatRoughness: 0.5, sheen: 0.2, sheenRoughness: 0.8,
-    clippingPlanes: [sweep], clipShadows: true,
+    color: pal().body, roughness: 0.34, metalness: 0, clearcoat: 0.6, clearcoatRoughness: 0.28, sheen: 0.35, sheenRoughness: 0.6,
+    clippingPlanes: [floorClip], clipShadows: true,
   });
   const body = new THREE.Mesh(geo, bodyMat);
   body.castShadow = true; body.receiveShadow = true;
   const pivot = new THREE.Group(); pivot.add(body);
   const markGroup = new THREE.Group(); markGroup.add(pivot);
   const markAO = floorBlob(THREE, { opacity: 0 });
-  markGroup.add(markAO);
-  scene.add(markGroup);
+  scene.add(markGroup, markAO);
+  const thick = (MARK_DEPTH * MARK.w + 14) * K;            // espessura do volume (m, antes da escala G)
 
-  await yieldToMain();   // montagem em etapas: nenhuma tarefa longa no celular
-  /* ── SC 05–06: as telas (trabalhos reais → aplicações ao vivo) ── */
-  const apps = createApps(THREE, { tier: engine.tier });
+  // a luz que percorre o traço (filha do pivô: acompanha o símbolo de pé)
+  const outline = sampleOutline(720);
+  const glint = new THREE.PointLight(0xfff1e2, 0, 1.4, 2);
+  pivot.add(glint);
+  const glintAt = (u, out) => {
+    const n = outline.length / 2;
+    const f = ((u % 1) + 1) % 1 * n;
+    const i = Math.floor(f) % n, j = (i + 1) % n, a = f - Math.floor(f);
+    out.set(lerp(outline[i * 2], outline[j * 2], a) * S, lerp(outline[i * 2 + 1], outline[j * 2 + 1], a) * S + H / 2, thick + 0.16);
+    return out;
+  };
+
+  await yieldToMain();
+  /* ── SC 05–06: as telas (trabalhos reais) ── */
   const loader = new THREE.TextureLoader();
   loader.setCrossOrigin('anonymous');
+  const screenClip = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0.0005);   // sobem do piso; no pouso, sem corte
   const screens = SCREENS.map((cfg) => {
     const g = new THREE.Group();
-    const slabMat = new THREE.MeshStandardMaterial({ color: 0x0e0e0e, roughness: 0.55, metalness: 0.2 });
+    const slabMat = new THREE.MeshStandardMaterial({ color: 0x0e0e0e, roughness: 0.55, metalness: 0.2, clippingPlanes: [screenClip] });
     const slab = new THREE.Mesh(new THREE.BoxGeometry(cfg.w + 0.07, cfg.h + 0.07, 0.07), slabMat);
     slab.castShadow = true; slab.receiveShadow = true;
-    const mat = new THREE.MeshBasicMaterial({ color: 0x777777, toneMapped: false });
+    const mat = new THREE.MeshBasicMaterial({ color: 0x222222, toneMapped: false, fog: false, clippingPlanes: [screenClip] });
     const face = new THREE.Mesh(new THREE.PlaneGeometry(cfg.w, cfg.h), mat);
     face.position.z = 0.037;
     face.userData.screen = cfg.id;
     g.add(slab, face);
     g.visible = false;
     scene.add(g);
-    const s = { cfg, g, slabMat, face, mat, video: null, started: false, hover: 0, on: 0, aspect: cfg.w / cfg.h, enabled: false, base: { x: 0, z: 0, yaw: 0 }, work: null };
-    const app = apps.items[cfg.id];
-    s.appTex = app.tex;
-    if (cfg.id === 'ui') {
-      const cv = document.createElement('canvas'); cv.width = cv.height = 256;
-      const x = cv.getContext('2d');
-      x.fillStyle = '#101010'; x.fillRect(0, 0, 256, 256);
-      const k = 190 / MARK.w;
-      x.setTransform(k, 0, 0, k, 33 - MARK.x * k, 128 - (MARK.y + MARK.h / 2) * k);
-      x.fillStyle = '#e7e3dc'; x.fill(new Path2D(MARK_D));
-      const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; s.work = t; mat.map = t; mat.color.setHex(0xffffff);
-    } else if (cfg.file) {
-      loader.load(`${CDN}${cfg.file}_cover-v1-720.jpg`, (t) => {
-        t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4;
-        cover(t, t.image.width / t.image.height, s.aspect);
-        if (!s.video?.vtex) { s.work = t; if (!st.apps) { mat.map = t; mat.needsUpdate = true; } }
-      }, undefined, () => {});
-    }
-    // a aplicação ocupa a tela inteira na proporção do canvas (cover)
-    cover(app.tex, app.canvas.width / app.canvas.height, s.aspect);
-    return s;
-  });
-  const screenFaces = screens.map((s) => s.face);
-  screens.forEach((s) => {
+    const s = { cfg, g, slab, slabMat, face, mat, video: null, started: false, cover: null, hover: 0, on: 0, aspect: cfg.w / cfg.h, enabled: false, base: { x: 0, z: 0, yaw: 0 }, showing: null };
+    loader.load(`${CDN}${cfg.file}_cover-v1-720.jpg`, (t) => {
+      t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4;
+      cover(t, t.image.width / t.image.height, s.aspect);
+      s.cover = t;
+    }, undefined, () => {});
     s.ao = floorBlob(THREE, { opacity: 0 });
     s.spill = floorBlob(THREE, { additive: true, color: 0xfff0e2, opacity: 0 });
     s.ao.visible = s.spill.visible = false;
     scene.add(s.ao, s.spill);
+    return s;
   });
-  const tagsRoot = Object.values(tags)[0]?.parentElement || null;
+  const screenFaces = screens.map((s) => s.face);
+  const setMap = (s, tex) => {
+    if (s.showing === tex) return;
+    s.showing = tex; s.mat.map = tex; s.mat.needsUpdate = true;
+  };
 
   function startVideo(s) {
     if (s.started || !s.cfg.file || lowData) return;
@@ -294,8 +219,6 @@ export async function createHeroFilm(engine, { sound, onTick, tags = {} }) {
       t.colorSpace = THREE.SRGBColorSpace;
       cover(t, v.videoWidth / v.videoHeight, s.aspect);
       v.vtex = t;
-      s.work = t;
-      if (!st.apps) { s.mat.map = t; s.mat.needsUpdate = true; }
     }, { once: true });
     v.addEventListener('error', () => { s.video = null; });
     if (!reduced) v.play().catch(() => {});
@@ -306,424 +229,349 @@ export async function createHeroFilm(engine, { sound, onTick, tags = {} }) {
     else if (!play && !s.video.paused) s.video.pause();
   });
 
-  await yieldToMain();   // montagem em etapas: nenhuma tarefa longa no celular
-  /* ── poeira no feixe ── */
+  /* ── poeira no feixe (só nível alto, só escuro) ── */
   let dust = null;
   if (engine.tier >= 2 && !reduced) {
-    const N = 420;
+    const N = 360;
     const dp = new Float32Array(N * 3);
     for (let i = 0; i < N; i++) dp.set([(Math.random() - 0.5) * 12, Math.random() * 5, (Math.random() - 0.5) * 7], i * 3);
     const dg = new THREE.BufferGeometry();
     dg.setAttribute('position', new THREE.BufferAttribute(dp, 3));
-    dust = new THREE.Points(dg, new THREE.PointsMaterial({ color: 0xfff1e2, size: 0.018, transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending }));
+    dust = new THREE.Points(dg, new THREE.PointsMaterial({ color: 0xfff1e2, size: 0.016, transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending }));
     dust.userData.base = dp.slice();
     scene.add(dust);
   }
 
-  /* ── layout e câmera ── */
-  const lay = { mobile: false, markX: -3.3, markZ: 0.6, markS: 0.6, tvX: 0.9, tvZ: -2.9, dist: 1, shiftY: 0, zh: zenH(ZENITH.vhLandscape) };
-  let posCurve, lookCurve, keyT = [];
-  const buildCamera = () => {
-    const m = lay.mobile;
-    const { tvX, zh } = lay;
-    const KEYS = [
-      { t: 0.0, p: [0, zh + 0.9, 0.012], l: [0, 0, 0] },
-      { t: 0.10, p: [0, zh, 0.01], l: [0, 0, 0] },
-      { t: 0.20, p: [-2.6, 7.4, 6.8], l: [-1.6, 0, 0.6] },
-      { t: 0.27, p: [0.4, 7.9, 5.4], l: [0, 0, -0.2] },
-      { t: 0.33, p: [1.9, 6.1, 4.6], l: [0, 0, -0.85] },
-      { t: 0.40, p: [2.6, 3.4, 5.6], l: [0, 0.15, -0.7] },
-      { t: 0.47, p: [1.3, 1.8, 6.8], l: [0, 0.55, -0.3] },
-      { t: 0.53, p: [0, 1.2, 7.8], l: [0, H * 0.4, 0] },
-      { t: 0.60, p: [0.35, 1.05, 6.9], l: [0, H * 0.4, 0] },
-      { t: 0.68, p: [0.4, 1.7, 10.6], l: [0.2, 0.95, -0.8] },
-      { t: 0.76, p: m ? [tvX + 0.3, 1.5, 6.4] : [tvX + 0.7, 2.0, 11.4], l: m ? [tvX + 0.2, 1.0, -1.3] : [tvX + 0.6, 1.2, -2.2] },
-      { t: 0.86, p: m ? [0.15, 2.2, 7.6] : [0.9, 2.9, 12.6], l: m ? [0.1, 0.8, -1.2] : [0.7, 0.95, -2.0] },
-      { t: 0.92, p: m ? [0.05, 2.5, 8.1] : [0.7, 3.3, 13.4], l: m ? [0.05, 0.85, -1.2] : [0.55, 0.9, -2.0] },
-      { t: 1.0, p: m ? [0.05, 2.52, 8.12] : [0.7, 3.32, 13.42], l: m ? [0.05, 0.86, -1.2] : [0.55, 0.91, -2.0] },
-    ];
-    keyT = KEYS.map((k) => k.t);
-    posCurve = new THREE.CatmullRomCurve3(KEYS.map((k) => new THREE.Vector3(...k.p)), false, 'centripetal');
-    lookCurve = new THREE.CatmullRomCurve3(KEYS.map((k) => new THREE.Vector3(...k.l)), false, 'centripetal');
-  };
-  const curveU = (T) => {
-    let i = 0;
-    while (i < keyT.length - 2 && T >= keyT[i + 1]) i++;
-    let f = clamp((T - keyT[i]) / (keyT[i + 1] - keyT[i]), 0, 1);
-    if (i === 1) f = ease.accent(f);              // zenital → grua: segurar, mover, segurar
-    return (i + f) / (keyT.length - 1);
-  };
+  /* ── os cartões de Trabalhos (destino do corte casado) ── */
+  const cardEls = () => [...document.querySelectorAll('#trabalhos .work-row.r169')].slice(0, 1).flatMap((r) => [...r.querySelectorAll('.work-media')]);
+  let cards = [];
+  const pinEl = document.getElementById('hero-pin');
 
+  /* ── layout ── */
+  const fitDist = (w, h, fovDeg) => {
+    const tv = Math.tan((fovDeg * DEG) / 2);
+    return Math.max(w / 2 / (tv * lay.aspect), h / 2 / tv);
+  };
   engine.onResize = (view) => {
     lay.mobile = view.aspect < 0.9;
-    const need = S / (0.84 * 2 * Math.tan((30 * Math.PI) / 360) * view.aspect);
-    lay.dist = Math.max(1, need / 7.6);
-    lay.markX = lay.mobile ? -1.55 : -3.3;
-    lay.markZ = lay.mobile ? 1.2 : 0.6;
-    lay.markS = lay.mobile ? 0.42 : 0.6;
-    lay.shiftY = lay.mobile ? -0.13 : 0;
+    lay.aspect = view.aspect;
+    lay.G = lay.mobile ? 0.94 : 1.25;
     lay.zh = zenH(lay.mobile ? ZENITH.vhPortrait : ZENITH.vhLandscape);
+    lay.shiftY = lay.mobile ? -0.1 : 0;
+    const r = symRect();
+    field.setSymbol(r);
+    lay.symZ = r.symZ;
     const k = lay.mobile ? 'm' : 'd';
-    screens.forEach((s) => {
-      const p = s.cfg[k];
-      s.enabled = !!p;
-      if (p) s.base = { x: p[0], z: p[1], yaw: p[2] };
-    });
-    lay.tvX = screens[0].base.x; lay.tvZ = screens[0].base.z;
+    screens.forEach((s) => { const p = s.cfg[k]; s.enabled = !!p; if (p) s.base = { x: p[0], z: p[1], yaw: p[2] }; });
+    const Ws = S * lay.G, Hs = H * lay.G;
+    lay.dPush = fitDist(Ws * 1.45, Hs * 2.3, ZENITH.fov);
+    lay.dSym = fitDist(Ws * 1.75, Hs * 2.9, 34);
+    lay.dPull = fitDist(lay.mobile ? 6.4 : 17, lay.mobile ? 7.5 : 6, 34);
+    lay.dFront = fitDist(lay.mobile ? 4.2 : 11.6, lay.mobile ? 9 : 4, 28);
+    cards = cardEls();
     st.shift = NaN;
-    buildCamera();
-    measureTitle();
+    measureClear();
   };
 
-  /* ── clareiras: cada bloco de texto/controle da abertura projetado no piso (zenital = escala linear);
-        os traços recuam pelo próprio caminho e passam entre as linhas do título ── */
-  const titleEl = document.getElementById('hf-title');
+  /* ── clareiras: os blocos de texto da abertura projetados no piso; os traços afinam até a linha de centro ── */
   const CLEAR_SEL = ['#hf-title .hero-eyebrow .label', '#hf-title .hero-title > span', '#hf-title .hero-lead', '#hf-title .hero-actions .btn',
-    '.hf-hud .label', '.hf-rail', '.hf-ch', '.hf-ctrl', '.nav-links', '.nav-logo', '.nav-tools', '.hf-hint', '.hf-sub-item[data-v="2"] p', '.hf-sub-item[data-v="2"] .label'];
-  const clear = { rects: [], world: [] };
-  function measureTitle() {
+    '.hf-hud .label', '.hf-rail', '.hf-ctrl', '.nav-links', '.nav-logo', '.nav-tools', '.hf-hint', '.hf-sub-item[data-v="2"] p', '.hf-sub-item[data-v="2"] .label'];
+  const clear = { rects: [], out: [] };
+  function measureClear() {
     const sr = engine.stage.getBoundingClientRect();
-    clear.rects = [];
+    const groups = new Map();
     for (const sel of CLEAR_SEL) {
       document.querySelectorAll(sel).forEach((e) => {
         const r = e.getBoundingClientRect();
         if (r.width < 2 || r.height < 2) return;
-        const title = !!e.closest('#hf-title');
-        clear.rects.push({ l: (r.left - sr.left) / sr.width, r: (r.right - sr.left) / sr.width, t: (r.top - sr.top) / sr.height, b: (r.bottom - sr.top) / sr.height, title });
+        // título e legendas viram um bloco cada; o resto fica como está
+        const g = e.closest('#hf-title') ? 'title' : e.closest('.hf-sub') ? 'sub' : `${sel}#${groups.size}`;
+        const q = groups.get(g);
+        if (q) { q.l = Math.min(q.l, r.left); q.r = Math.max(q.r, r.right); q.t = Math.min(q.t, r.top); q.b = Math.max(q.b, r.bottom); }
+        else groups.set(g, { l: r.left, r: r.right, t: r.top, b: r.bottom, title: g === 'title' });
       });
     }
-    clear.world = clear.rects.map(() => ({ x0: 0, x1: 0, z0: 0, z1: 0, title: false }));
+    clear.rects = [...groups.values()].slice(0, 16).map((q) => ({ l: (q.l - sr.left) / sr.width, r: (q.r - sr.left) / sr.width, t: (q.t - sr.top) / sr.height, b: (q.b - sr.top) / sr.height, title: q.title }));
+    clear.out = clear.rects.map(() => ({ x0: 0, z0: 0, x1: 0, z1: 0, k: 0 }));
   }
   const tmpA = new THREE.Vector3(), tmpB = new THREE.Vector3();
-  function clearWorld() {
-    if (!clear.rects.length) return false;
+  function updateClear(titleK, allK) {
     clear.rects.forEach((q, i) => {
       engine.floorAt(q.l * 2 - 1, -(q.t * 2 - 1), tmpA);
       engine.floorAt(q.r * 2 - 1, -(q.b * 2 - 1), tmpB);
-      const w = clear.world[i];
-      w.x0 = Math.min(tmpA.x, tmpB.x); w.x1 = Math.max(tmpA.x, tmpB.x);
-      w.z0 = Math.min(tmpA.z, tmpB.z); w.z1 = Math.max(tmpA.z, tmpB.z);
-      w.title = q.title;
+      const o = clear.out[i];
+      o.x0 = Math.min(tmpA.x, tmpB.x); o.x1 = Math.max(tmpA.x, tmpB.x);
+      o.z0 = Math.min(tmpA.z, tmpB.z); o.z1 = Math.max(tmpA.z, tmpB.z);
+      o.k = (q.title ? titleK : 1) * allK;
     });
-    return true;
+    field.setRects(clear.out);
   }
-  document.addEventListener('plm:lang', () => requestAnimationFrame(measureTitle));
-  if (document.fonts?.ready) document.fonts.ready.then(measureTitle);
+  document.addEventListener('plm:lang', () => requestAnimationFrame(measureClear));
+  if (document.fonts?.ready) document.fonts.ready.then(measureClear);
 
   /* ── estado ── */
-  const st = { temp: 'precisa', clock: 0, beatN: 0, from: 0, to: 0, kick: 0, shot: -1, hov: null, videosOn: false, apps: false, waveT: -99, waveX: 0, waveZ: 0, shift: NaN, fov: 0 };
-  const cp = new THREE.Vector3(), cl = new THREE.Vector3(), off = new THREE.Vector3(), fp = new THREE.Vector3(), tp3 = new THREE.Vector3();
+  const st = { temp: 'precisa', clock: 0, beatN: 0, kick: 0, shot: -1, hov: null, videosOn: false, shift: NaN, fov: 0, rotY: 0, velY: 0, rotX: 0, velX: 0, cards: false };
+  const cp = new THREE.Vector3(), cl = new THREE.Vector3(), fp = new THREE.Vector3(), gp = new THREE.Vector3();
+  const q1 = new THREE.Quaternion(), e1 = new THREE.Euler(), v3 = new THREE.Vector3(), fwd = new THREE.Vector3();
   const ray = new THREE.Raycaster();
   const v2 = new THREE.Vector2();
-  const px = {};
 
   rig.onTheme = (p) => {
     bodyMat.color.setHex(p.body);
-    bodyMat.roughness = rig.light ? 0.38 : 0.46;
-    bodyMat.clearcoat = rig.light ? 0.55 : 0.18;
-    lineMat.color.setHex(p.ink);
-    floor.mat.color.setHex(p.ink);
+    bodyMat.roughness = rig.light ? 0.3 : 0.34;
+    bodyMat.clearcoat = rig.light ? 0.8 : 0.6;
+    field.mat.color.setHex(p.ink);
     screens.forEach((s) => s.slabMat.color.setHex(rig.light ? 0x1a1a19 : 0x0e0e0e));
+    readPageBg();
   };
   rig.onTheme(pal(), rig.light);
   engine.onVisible = (v) => screenVideos(v && st.videosOn);
 
-  const beat = () => {
-    st.beatN++;
-    st.from = st.to;
-    st.to = st.beatN % 2 ? 1 : -1;
-    st.clock = 0;
-    st.kick = 1;
-  };
-
-  /* ── o pattern vivo: rastejar + onda + clareira + recolher ── */
-  const WAVE_PERIOD = 4;          // tempos
-  let waveClock = 0;
-  function animatePattern(time, dt, T, pointer, recallP, morphP, redK) {
-    const live = !reduced;
-    const titleK = 1 - seg(T, 0.012, 0.05);              // a clareira some junto com o título
-    const hasClear = recallP < 1 && clearWorld();
-    const breathe = live ? Math.sin(time * 1.3) * 0.08 : 0;
-    const m = 0.1 + breathe * 0.5;
-    engine.floorAt(pointer.sx, pointer.sy, fp);
-    const curR = (0.75 + 0.1 * breathe) * pointer.on * (1 - recallP);
-    // onda a cada 4 tempos (a partir do centro ou do cursor), ou no clique/toque
-    if (live) {
-      waveClock += dt / TEMPS[st.temp].period;
-      if (waveClock >= WAVE_PERIOD) { waveClock -= WAVE_PERIOD; st.waveT = time; st.waveX = pointer.on > 0.3 ? fp.x : 0; st.waveZ = pointer.on > 0.3 ? fp.z : 0; }
-    }
-    const speed = 7.5;                                    // m/s
-    const beatS = TEMPS[st.temp].period;
-    const n = strokes.length;
-    const kDt = live ? 1 - Math.exp(-dt * 5) : 1;   // reduzido: sem tempo autônomo, vai direto ao alvo
-    for (let i = 0; i < n; i++) {
-      const sk = strokes[i], w = win[i], L = sk.L;
-      // alvo pela clareira: maior trecho contínuo fora do título e do cursor
-      let ta = 0, tb = L;
-      if (hasClear || curR > 0.05) {
-        const { pts, len } = sk;
-        let bestA = 0, bestB = -1, runA = -1;
-        for (let k = 0; k < len.length; k++) {
-          const x = pts[k * 2], z = pts[k * 2 + 1];
-          let inside = false;
-          if (hasClear) {
-            for (let q = 0; q < clear.world.length && !inside; q++) {
-              const c = clear.world[q];
-              if (c.title && titleK < 0.5) continue;      // o título saiu: a clareira dele fecha
-              inside = x > c.x0 - m && x < c.x1 + m && z > c.z0 - m && z < c.z1 + m;
-            }
-          }
-          if (!inside && curR > 0.05) inside = Math.hypot(x - fp.x, z - fp.z) < curR;
-          if (!inside) { if (runA < 0) runA = len[k]; if (len[k] - runA > bestB - bestA) { bestA = runA; bestB = len[k]; } }
-          else runA = -1;
-        }
-        if (bestB < 0) { const mid = L / 2; ta = mid; tb = mid - 1e-3; } else { ta = bestA; tb = bestB; }
-      }
-      w.ca += (ta - w.ca) * kDt; w.cb += (tb - w.cb) * kDt;
-      let a = w.ca, b = w.cb;
-      // rastejar: a janela anda pelo próprio caminho (ciclo de 8 tempos, fase por traço)
-      if (live) {
-        const c = 0.09 * L;
-        const om = (Math.PI * 2) / (beatS * 8);
-        a += c * (0.5 + 0.5 * Math.sin(time * om + w.ph));
-        b -= c * (0.5 + 0.5 * Math.sin(time * om + w.ph + 2.1));
-      }
-      // onda: recua até 30% e volta, com Acento (segura → move → segura)
-      const age = time - st.waveT - Math.hypot(sk.c[0] - st.waveX, sk.c[1] - st.waveZ) / speed;
-      if (age > 0 && age < beatS * 1.6) {
-        const q = age / (beatS * 1.6);
-        const k = ease.accent(seg(q, 0, 0.4)) * (1 - ease.accent(seg(q, 0.5, 0.5)));
-        const mid = (a + b) / 2;
-        a = lerp(a, mid, k * 0.3); b = lerp(b, mid, k * 0.3);
-      }
-      // recolher (SC 02): de fora para dentro, em direção ao traço que sobra
-      let hide = b < a;
-      let red = 0;
-      if (i === survivor) {
-        red = redK;
-        if (morphP > 0) hide = true;
-      } else if (recallP > 0) {
-        const delay = (1 - dist[i] / dMax) * 0.55;
-        const p = ease.accent(seg(recallP, delay, 0.45));
-        const mid = (a + b) / 2;
-        a = lerp(a, mid, p); b = lerp(b, mid, p);
-        if (p > 0.995) hide = true;
-      }
-      if (hide) floor.set(i, 1, 0, 0); else floor.set(i, a, b, red);
-    }
-    floor.commit();
-  }
+  const beat = () => { st.beatN++; st.clock = 0; st.kick = 1; };
 
   engine.update = ({ time, dt, T, vel, pointer }) => {
     const tp = TEMPS[st.temp];
     const P = pal();
     const shot = shotAt(T);
     if (shot !== st.shot) { st.shot = shot; sound?.tick(); }
-    renderer.shadowMap.autoUpdate = true;
-    const appsOn = T >= TIMELINE.apps;
-    if (appsOn !== st.apps) {
-      st.apps = appsOn; beat(); st.kick = 1.6; if (appsOn) sound?.kick(1);
-      screens.forEach((s) => { const m = appsOn ? s.appTex : s.work; if (m) { s.mat.map = m; s.mat.color.setScalar(1); s.mat.needsUpdate = true; } });
-      tagsRoot?.classList.toggle('is-apps', appsOn);
-    }
 
     /* ── tempos ── */
-    const recallP = tl(T, 'recall');
-    const morphP = ease.accent(tl(T, 'morph'));
-    const tiltP = ease.accent(tl(T, 'tilt'));
-    const redK = ease.move(seg(T, 0.13, 0.03));
-    const crossP = ease.enter(tl(T, 'cross'));
-    const drawP = ease.move(tl(T, 'draw'));
+    const titleK = 1 - ease.move(seg(T, 0.012, 0.05));
+    const dissP = ease.move(tl(T, 'dissolve'));
+    const morphP = tl(T, 'morph');
+    const redK = Math.sin(clamp(tl(T, 'red'), 0, 1) * Math.PI) ** 0.7;
+    const pushP = glide(tl(T, 'push'));
     const growP = ease.move(tl(T, 'grow'));
-    const sweepP = ease.move(tl(T, 'sweep'));
-    const standP = ease.accent(tl(T, 'stand'));
+    const standP = tl(T, 'stand');
+    const riseP = glide(tl(T, 'rise'));
     const rhythm = tl(T, 'rhythm');
-    const outro = tl(T, 'lineOut');
-    const presP = ease.move(tl(T, 'pres'));
-    const stagePres = tl(T, 'screens');
-    const exitP = tl(T, 'exit');
-    const darkP = ease.move(tl(T, 'dark'));
+    const pullP = glide(tl(T, 'pull'));
+    const stageOut = ease.move(tl(T, 'stageOut'));
+    const arrangeP = ease.move(tl(T, 'arrange'));
+    const frontP = glide(tl(T, 'front'));
+    const flyP = ease.move(tl(T, 'fly'));
 
     /* ── metrônomo (tempo real) ── */
     st.clock += dt / tp.period;
-    if (st.clock >= 1) { beat(); if (rhythm > 0.5) sound?.kick(st.beatN % 4 === 0 ? 0.9 : 0.5); }
+    if (st.clock >= 1) { beat(); if (rhythm > 0.5 && pullP < 0.5) sound?.kick(st.beatN % 4 === 0 ? 0.9 : 0.5); }
     for (let i = 0; i < pointer.clicks.length; i++) {
       if (st.hov) { window.location.assign(st.hov); break; }
-      if (T < 0.1) { engine.floorAt(pointer.clicks[i].x, pointer.clicks[i].y, fp); st.waveT = time; st.waveX = fp.x; st.waveZ = fp.z; }
       beat(); sound?.kick(0.8);
+      st.velY += (pointer.sx >= 0 ? 1 : -1) * 1.6;         // o toque empurra o corpo (mola)
     }
-
-    /* ── SC 01–02: pattern, recolher, morfose ── */
-    floor.mesh.visible = recallP < 1 || morphP < 0.01;
-    if (floor.mesh.visible) animatePattern(time, dt, T, pointer, recallP, morphP, redK);
-    floor.mat.opacity = 1;
-    // quando o título sai, o pattern baixa o contraste para a legenda ler por cima (volta ao tom cheio no traço vermelho)
-    const dimK = seg(T, 0.02, 0.05) * (1 - seg(T, 0.095, 0.04)) * 0.62;
-    floor.mat.color.setHex(P.ink).lerp(_cyc.setHex(P.cyc), dimK);
-
-    thread.visible = morphP > 0 && standP < 1;
-    if (thread.visible) {
-      for (let i = 0; i < NM; i++) {
-        const k = ease.accent(seg(morphP, (i / NM) * 0.25, 0.75));
-        morphPts[i * 2] = lerp(survN[i * 2], tapeN[i * 2], k);
-        morphPts[i * 2 + 1] = lerp(survN[i * 2 + 1], tapeN[i * 2 + 1], k);
-      }
-      const wdt = lerp(floor.width, 0.05, morphP);
-      writeRibbon(threadGeo, morphPts, wdt);
-      capA.scale.setScalar(wdt); capB.scale.setScalar(wdt);
-      capA.position.x = morphPts[0]; capA.position.z = morphPts[1];
-      capB.position.x = morphPts[NM * 2 - 2]; capB.position.z = morphPts[NM * 2 - 1];
-    }
-    capA.visible = capB.visible = thread.visible;
-    tapeMat.opacity = 1 - standP;
-    reveal(crossGeoA, crossP); reveal(crossGeoB, seg(T, TIMELINE.cross[0] + 0.006, 0.016));
-    crossA.visible = crossB.visible = crossP > 0.001 && standP < 1;
-
-    reveal(lineGeo, drawP);
-    lineMat.opacity = 1 - outro;
-    line.visible = drawP > 0.001 && outro < 1;
-    const ni = Math.min(linePts.length - 1, Math.round(drawP * (linePts.length - 1)));
-    nib.position.set(linePts[ni][0], 0.035, linePts[ni][1]);
-    nib.visible = drawP > 0.002 && drawP < 0.998;
-
-    /* ── SC 04: corpo ── */
-    body.visible = growP > 0.002;
-    sweep.constant = sweepP >= 1 ? 1e3 : lerp(-S / 2 - 0.3, S / 2 + 0.3, sweepP);
-    body.scale.set(K, K, K * Math.max(0.01, growP));
-    const settle = Math.sin(clamp((standP - 0.82) / 0.18, 0, 1) * Math.PI) * 0.03;
-    pivot.rotation.x = lerp(-Math.PI / 2, 0, standP) + settle;
-    {
-      const x1 = Math.min(S / 2, sweep.constant), x0 = -S / 2;
-      const depth = lerp(H, 0.5, standP) * 1.15;
-      markAO.visible = body.visible && x1 > x0;
-      markAO.position.set((x0 + x1) / 2, 0.003, -(H / 2) * (1 - standP) + 0.04 * standP);
-      markAO.scale.set(Math.max(0.01, (x1 - x0) * 1.1), depth, 1);
-      markAO.material.opacity = (rig.light ? 0.32 : 0.6) * growP;
-    }
-    const ph = clamp(st.clock, 0, 1);
-    let m;
-    if (st.temp === 'fluida') m = Math.sin((st.beatN + ph) * Math.PI);
-    else if (st.temp === 'energica') m = lerp(st.from, st.to, ease.enter(clamp(ph / 0.16, 0, 1)));
-    else m = lerp(st.from, st.to, ease.move(clamp(ph / 0.5, 0, 1)));
-    const amp = tp.amp * (reduced ? 0.45 : 1) * rhythm;
     st.kick *= Math.exp(-dt * 6);
-    pivot.rotation.y = m * amp + pointer.sx * 0.22 * standP;
-    pivot.position.y = st.temp === 'energica' ? Math.abs(Math.sin(ph * Math.PI)) * 0.035 * rhythm * (reduced ? 0 : 1) : 0;
-    markGroup.scale.setScalar(lerp(1, lay.markS, presP));
-    markGroup.position.set(lerp(0, lay.markX, presP), 0, lerp(0, lay.markZ, presP));
+
+    /* ── SC 01–02: o campo ── */
+    const fieldOn = growP < 1;
+    field.mesh.visible = fieldOn;
+    if (fieldOn) {
+      if (morphP < 1) updateClear(titleK, 1 - seg(T, 0.185, 0.03));
+      else field.setRects([]);
+      const u = field.u;
+      // o raio fecha da borda do pattern até envolver o símbolo
+      const R0 = S * lay.G * 0.62;
+      u.uDiss.value = lerp(6.2, R0, dissP);
+      u.uDissBand.value = lerp(2.4, 0.9, dissP);
+      u.uMorph.value = morphP;
+      u.uMorphR.value = S * lay.G * 0.75;
+      u.uSymOnly.value = seg(T, TIMELINE.morph[0] + TIMELINE.morph[1] - 0.01, 0.012);
+      u.uRed.value = redK;
+      u.uFade.value = 1 - seg(T, TIMELINE.grow[0] + 0.006, 0.022);
+      // enquanto a legenda divide a tela com o pattern cheio, o contraste baixa (volta no fechamento)
+      const dimK = seg(T, 0.02, 0.04) * (1 - seg(T, 0.17, 0.04)) * 0.42;
+      field.mat.color.setHex(P.ink).lerp(_c1.setHex(P.cyc), dimK);
+    }
+
+    /* ── SC 03–04: o corpo ── */
+    markGroup.scale.setScalar(lay.G);
+    const sinkP = ease.move(seg(T, TIMELINE.stageOut[0], 0.06));
+    markGroup.position.set(0, -sinkP * (H * lay.G + 0.2), lay.symZ);
+    body.visible = growP > 0.002 && sinkP < 1;
+    body.scale.set(K, K, K * Math.max(0.02, growP));
+    // ergue pela linha de base: Travessia com um assentamento pequeno no fim (peso)
+    const sp = ease.move(clamp(standP / 0.92, 0, 1));
+    const settle = Math.sin(clamp((standP - 0.86) / 0.14, 0, 1) * Math.PI) * 0.025;
+    // mola: o corpo segue o cursor com inércia (sem loop automático)
+    const tgtY = (pointer.sx * 0.32 + (reduced ? 0 : 0)) * sp * (1 - stageOut);
+    const tgtX = -pointer.sy * 0.06 * sp * (1 - stageOut);
+    const kS = 26, cS = 2 * 0.45 * Math.sqrt(kS);
+    const ddt = Math.min(dt, 1 / 30);
+    st.velY += ((tgtY - st.rotY) * kS - st.velY * cS) * ddt; st.rotY += st.velY * ddt;
+    st.velX += ((tgtX - st.rotX) * kS - st.velX * cS) * ddt; st.rotX += st.velX * ddt;
+    pivot.rotation.set(lerp(-Math.PI / 2, 0, sp) + settle + st.rotX, st.rotY * sp, 0);
+    {
+      const Ws = S * lay.G, Hs = H * lay.G;
+      markAO.visible = body.visible;
+      markAO.position.set(0, 0.003, lay.symZ - (Hs / 2) * (1 - sp) + 0.05 * sp);
+      markAO.scale.set(Ws * 1.08, lerp(Hs, 0.55, sp) * 1.15, 1);
+      markAO.material.opacity = (rig.light ? 0.32 : 0.6) * growP * (1 - sinkP) * (1 - stageOut);
+    }
+    // a luz percorre o traço: 1/8 do contorno por tempo, com a curva do temperamento
+    {
+      let u;
+      if (reduced) u = clamp((T - TIMELINE.rhythm[0]) / (TIMELINE.pull[0] + TIMELINE.pull[1] - TIMELINE.rhythm[0]), 0, 1) * 2;
+      else {
+        const ph = clamp(st.clock, 0, 1);
+        const f = st.temp === 'fluida' ? ph : st.temp === 'energica' ? ease.enter(clamp(ph / 0.3, 0, 1)) : ease.accent(clamp(ph / 0.7, 0, 1));
+        u = (st.beatN + f) / 8;
+      }
+      glintAt(u, gp);
+      glint.position.copy(gp);
+      glint.distance = 1.6;
+      glint.intensity = rhythm * (1 - pullP * 0.6) * (1 - stageOut) * (rig.light ? 1.6 : 2.6) * (0.85 + 0.3 * st.kick) * sp;
+      glint.visible = glint.intensity > 0.01;
+    }
 
     /* ── SC 05–06: telas ── */
-    const wantVideos = T > 0.56 && T < TIMELINE.apps + 0.02;
+    const wantVideos = T > 0.55 && T < TIMELINE.fly[0];
     if (wantVideos !== st.videosOn) { st.videosOn = wantVideos; if (wantVideos) screens.forEach(startVideo); screenVideos(wantVideos); }
-    const pulse = 0.8 + 0.2 * st.kick;
     v2.set(pointer.sx, pointer.sy);
     ray.setFromCamera(v2, camera);
-    const hits = stagePres > 0.6 && exitP < 0.05 ? ray.intersectObjects(screenFaces, false) : [];
+    const hits = pullP > 0.9 && arrangeP < 0.02 ? ray.intersectObjects(screenFaces, false) : [];
     const hovId = hits.length && pointer.on > 0.3 ? hits[0].object.userData.screen : null;
-    st.hov = hovId && !appsOn ? SCREENS.find((c) => c.id === hovId).href : hovId && appsOn ? '/bora' : null;
+    st.hov = hovId ? SCREENS.find((c) => c.id === hovId).href : null;
     engine.stage.style.cursor = st.hov ? 'pointer' : '';
-    // compasso das aplicações: o mesmo metrônomo; com movimento reduzido, a rolagem é o relógio
-    let ab, aph;
-    if (reduced) { const v = clamp((T - TIMELINE.apps) / (TIMELINE.exit[0] - TIMELINE.apps), 0, 1) * 8; ab = Math.floor(v * 4) % 4; aph = (v * 4) % 1; }
-    else { ab = st.beatN % 4; aph = ph; }
-    const appState = { beat: ab, ph: aph, bar: (ab + aph) / 4, temp: st.temp, px: pointer.sx, py: pointer.sy, L: document.documentElement.lang?.startsWith('en') ? 'en' : 'pt' };
-    const drawApps = appsOn && exitP < 1 && (engine.tier >= 2 || (st.appFrame = (st.appFrame || 0) + 1) % 2 === 0);
-    screens.forEach((s) => {
-      const on = s.enabled ? ease.enter(seg(stagePres, SCREENS.indexOf(s.cfg) * 0.13, 0.4)) : 0;
-      s.on = on;
-      // saída em cascata: sobe para fora do quadro, girando de leve para a câmera
-      const ei = EXIT_ORDER.indexOf(s.cfg.id);
-      const ex = ease.accent(seg(exitP, ei * 0.1, 0.5));
-      s.g.visible = on > 0.002 && ex < 0.999;
-      s.ao.visible = s.spill.visible = s.g.visible;
+    // o corte: os cartões chegam exatamente onde as telas estão (T = 1) e assumem no mesmo quadro
+    const handed = T >= 0.997;
+    if (handed !== st.cards) { st.cards = handed; document.documentElement.classList.toggle('hf-handed', handed); }
+    if (flyP > 0 && !cards.length) cards = cardEls();
+    const sr = engine.stage.getBoundingClientRect();
+    screenClip.constant = flyP > 0 ? 100 : 0.0005;
+    const rowK = lay.mobile ? 'm' : 'd';
+    screens.forEach((s, idx) => {
+      const [t0, dur] = TIMELINE.screens;
+      const on = s.enabled ? ease.move(seg(T, t0 + idx * (dur - 0.05) / 4, 0.05)) : 0;
+      const is169 = s.cfg.card !== undefined;
+      const down = is169 ? 0 : ease.move(seg(T, TIMELINE.arrange[0], 0.05));
+      const vis = on * (1 - down);
+      s.on = vis;
+      const card = is169 ? cards[s.cfg.card] : null;
+      const fly = card ? flyP : 0;
+      s.g.visible = vis > 0.002 && !(card && handed);
+      s.ao.visible = s.spill.visible = s.g.visible && stageOut < 1;
       if (!s.g.visible) return;
-      if (drawApps) apps.draw(s.cfg.id, appState, time);
+      // a peça: vídeo ao vivo no palco; capa (= pôster do cartão) no pouso, para o corte casar
+      const tex = fly > 0 ? s.cover : (s.video?.vtex || s.cover);
+      if (tex) setMap(s, tex);
       s.hover += ((hovId === s.cfg.id ? 1 : 0) - s.hover) * (1 - Math.exp(-dt * 10));
-      s.g.position.set(s.base.x, s.cfg.h / 2 + 0.035 - (1 - on) * s.cfg.h * 0.55 + s.hover * 0.06 + ex * (s.cfg.h + 6.5), s.base.z);
-      s.g.rotation.y = s.base.yaw * (1 - ex) + (reduced ? 0 : pointer.sx * 0.05) * on;
-      s.g.rotation.x = -0.35 * ex;
-      s.g.scale.setScalar(0.96 + 0.04 * on);
-      const level = (0.82 + 0.18 * s.hover) * pulse * (0.2 + 0.8 * on) * (1 - 0.6 * darkP);
-      s.mat.color.setScalar(s.mat.map ? level : 0.2 * level);
-      const yaw = s.g.rotation.y, sc = s.g.scale.x;
-      s.ao.position.set(s.base.x, 0.003, s.base.z);
+      // posição no palco (com a fila da SC 06)
+      let bx = s.base.x, bz = s.base.z, yaw = s.base.yaw;
+      if (is169) { const rp = ROW[rowK][s.cfg.card]; bx = lerp(bx, rp[0], arrangeP); bz = lerp(bz, rp[1], arrangeP); yaw = lerp(yaw, 0, arrangeP); }
+      const y = s.cfg.h / 2 + 0.035 - (1 - vis) * (s.cfg.h + 0.12) + s.hover * 0.05;
+      s.g.position.set(bx, y, bz);
+      e1.set(0, yaw + (reduced ? 0 : pointer.sx * 0.04) * vis * (1 - arrangeP), 0);
+      s.g.quaternion.setFromEuler(e1);
+      s.g.scale.set(1, 1, 1);
+      s.slab.scale.set(1, 1, 1);
+      // pouso: a tela vai exatamente para o retângulo do cartão (mesma tela do navegador)
+      if (fly > 0 && card) {
+        const r = card.getBoundingClientRect();
+        const lift = pinEl.getBoundingClientRect().top + pinEl.offsetHeight - innerHeight;   // quanto o cartão ainda sobe até T = 1
+        const nx = ((r.left + r.width / 2 - sr.left) / sr.width) * 2 - 1;
+        const ny = -(((r.top - lift + r.height / 2 - sr.top) / sr.height) * 2 - 1);
+        camera.getWorldDirection(fwd);
+        v3.set(nx, ny, 0.5).unproject(camera).sub(camera.position).normalize();
+        const D = 7;
+        const t = D / Math.max(1e-3, v3.dot(fwd));
+        const wpp = (2 * D * Math.tan((camera.fov * DEG) / 2)) / (sr.height * (camera.view?.enabled ? camera.view.height / camera.view.fullHeight : 1));
+        cp.copy(camera.position).addScaledVector(v3, t);
+        s.g.position.lerp(cp, fly);
+        s.g.quaternion.slerp(camera.quaternion, fly);
+        s.g.scale.set(lerp(1, (r.width * wpp) / s.cfg.w, fly), lerp(1, (r.height * wpp) / s.cfg.h, fly), 1);
+        const shrink = lerp(1, s.cfg.w / (s.cfg.w + 0.07), fly);
+        s.slab.scale.set(shrink, lerp(1, s.cfg.h / (s.cfg.h + 0.07), fly), 1);
+      }
+      // brilho: o palco tem luz de cena; no pouso, a imagem fica exatamente como o cartão (nível 1)
+      const level = lerp((0.84 + 0.16 * s.hover) * (0.25 + 0.75 * vis), 1, Math.max(fly, stageOut));
+      s.mat.color.setScalar(s.mat.map ? level : 0.18 * level);
+      const sc = s.g.scale.x;
+      s.ao.position.set(bx, 0.003, bz);
       s.ao.rotation.z = yaw;
       s.ao.scale.set(s.cfg.w * 1.12 * sc, 0.5, 1);
-      s.ao.material.opacity = (rig.light ? 0.3 : 0.55) * on * (1 - ex);
-      s.spill.position.set(s.base.x + Math.sin(yaw) * 1.05, 0.004, s.base.z + Math.cos(yaw) * 1.05);
+      s.ao.material.opacity = (rig.light ? 0.3 : 0.55) * vis * (1 - stageOut);
+      s.spill.position.set(bx + Math.sin(yaw) * 1.05, 0.004, bz + Math.cos(yaw) * 1.05);
       s.spill.rotation.z = yaw;
-      s.spill.scale.set(s.cfg.w * 1.6 * sc, 1.9, 1);
-      s.spill.material.opacity = rig.light || !s.mat.map ? 0 : 0.085 * level * on * (1 - ex);
-      if (s.video && reduced && s.video.duration && !appsOn) {
-        const target = clamp((T - 0.62) / (TIMELINE.apps - 0.62), 0, 1) * s.video.duration * 0.95;
+      s.spill.scale.set(s.cfg.w * 1.6, 1.9, 1);
+      s.spill.material.opacity = rig.light || !s.mat.map ? 0 : 0.08 * vis * (1 - stageOut);
+      if (s.video && reduced && s.video.duration && fly === 0) {
+        const target = clamp((T - 0.6) / 0.2, 0, 1) * s.video.duration * 0.95;
         if (Math.abs(s.video.currentTime - target) > 0.05) s.video.currentTime = target;
       }
     });
 
+    /* ── o estúdio vira a página ── */
+    stageMat.opacity = 1 - stageOut;
+    stageMat.depthWrite = stageOut < 0.5;
+    rig.cyc.visible = stageOut < 0.999;
+    _c2.setHex(P.bg).lerp(pageBg, stageOut);
+    scene.background.copy(_c2); scene.fog.color.copy(_c2);
+
     /* ── luz ── */
-    const az = -0.95 + pointer.sx * 0.95 * (0.35 + 0.65 * standP);
-    const el = 0.8 + pointer.sy * 0.2;
+    // abertura: luz rasante que segue o cursor (revela o relevo); depois, refletor de estúdio
+    const az = -0.95 + pointer.sx * 0.95 * (0.5 + 0.5 * riseP);
+    const el = lerp(0.42 + pointer.sy * 0.12, 0.8 + pointer.sy * 0.2, riseP);
     const Rr = 12;
-    const lx = lerp(0, 1.4, presP);
+    const lx = lerp(0, 0.8, pullP) * (1 - frontP);
     key.position.set(lx + Math.sin(az) * Math.cos(el) * Rr, Math.sin(el) * Rr, Math.cos(az) * Math.cos(el) * Rr * 0.75);
     key.target.position.set(lx, 0, -0.5);
-    const graphic = 1 - tiltP;                        // abertura: luz gráfica, uniforme (piso impresso)
-    key.angle = lerp(0.62, 0.4, tiltP);
-    key.intensity = P.key * lerp(0.75, 1, tiltP) * (1 + st.kick * 0.06 * rhythm) * (1 - 0.85 * darkP);
-    rim.intensity = P.rim * (0.3 + 0.7 * standP) * (1 - darkP);
-    hemi.intensity = lerp(P.hemi, P.hemi * (rig.light ? 1.6 : 5), graphic) * (1 - 0.8 * darkP);
+    key.angle = lerp(0.62, 0.42, riseP);
+    key.intensity = P.key * lerp(0.9, 1, riseP) * (1 - 0.7 * stageOut);
+    rim.intensity = P.rim * (0.25 + 0.75 * sp) * (1 - stageOut);
+    hemi.intensity = lerp(P.hemi * (rig.light ? 1.5 : 3.2), P.hemi, riseP) * (1 - 0.5 * stageOut);
+    engine.floorAt(pointer.sx, pointer.sy, fp);
     torch.position.set(fp.x * 0.85, 6.5, fp.z + 2.2);
     torch.target.position.copy(fp);
-    torch.intensity = pointer.on * P.torch * 0.4 * (1 - 0.6 * standP) * (1 - darkP);
+    torch.intensity = pointer.on * P.torch * 0.3 * (1 - riseP) * (1 - dissP * 0.6);
     if (dust) {
-      dust.material.opacity = (rig.light ? 0 : 0.55) * tiltP * (1 - darkP);
-      const a = dust.geometry.attributes.position, b = dust.userData.base;
-      for (let i = 0; i < a.count; i++) {
-        a.array[i * 3] = b[i * 3] + Math.sin(time * 0.11 + i) * 0.25;
-        a.array[i * 3 + 1] = b[i * 3 + 1] + Math.sin(time * 0.07 + i * 1.7) * 0.2;
-        a.array[i * 3 + 2] = b[i * 3 + 2] + Math.cos(time * 0.09 + i * 0.6) * 0.25;
+      dust.material.opacity = (rig.light ? 0 : 0.45) * riseP * (1 - stageOut);
+      dust.visible = dust.material.opacity > 0.01;
+      if (dust.visible) {
+        const a = dust.geometry.attributes.position, b = dust.userData.base;
+        for (let i = 0; i < a.count; i++) {
+          a.array[i * 3] = b[i * 3] + Math.sin(time * 0.11 + i) * 0.25;
+          a.array[i * 3 + 1] = b[i * 3 + 1] + Math.sin(time * 0.07 + i * 1.7) * 0.2;
+          a.array[i * 3 + 2] = b[i * 3 + 2] + Math.cos(time * 0.09 + i * 0.6) * 0.25;
+        }
+        a.needsUpdate = true;
       }
-      a.needsUpdate = true;
     }
 
-    /* ── câmera ── */
-    const fov = lerp(ZENITH.fov, 30, tiltP);
-    if (Math.abs(fov - st.fov) > 1e-3) { st.fov = fov; camera.fov = fov; camera.updateProjectionMatrix(); }
-    const shiftY = lerp(0, lay.shiftY, tiltP);
-    if (shiftY !== st.shift) { st.shift = shiftY; engine.setShift(0, shiftY); }
-    const u = curveU(T);
-    posCurve.getPoint(u, cp);
-    lookCurve.getPoint(u, cl);
-    const back = lerp(1, lerp(lay.dist, lay.dist * (lay.mobile ? 1.2 : 1), presP), tiltP);
-    off.subVectors(cp, cl).multiplyScalar(back);
-    cp.copy(cl).add(off);
-    const breathe = reduced ? 0 : 1;
-    cp.x += (pointer.sx * 0.35 + Math.sin(time * 0.23) * 0.04 * breathe) * tiltP;
-    cp.y += (pointer.sy * 0.18 + Math.sin(time * 0.31 + 1.2) * 0.03 * breathe) * tiltP;
+    /* ── câmera: alvo, azimute, elevação, distância e lente — cada fase com o seu motivo ── */
+    const Hs = H * lay.G;
+    // zenital → aproxima (escolha) → acompanha a subida (relevo) → recua (telas) → frontal (corte)
+    let elev = lerp(89.4, lerp(13, 15.5, pullP), riseP);
+    elev = lerp(elev, lay.mobile ? 6 : 4, frontP);
+    let azim = lerp(0, lerp(-21, -7, pullP), riseP);
+    azim = lerp(azim, 0, frontP);
+    let fov = lerp(ZENITH.fov, 34, riseP);
+    fov = lerp(fov, 28, frontP);
+    let dist = lerp(lay.zh + 0.9, lay.dPush, pushP);
+    dist = lerp(dist, lay.dSym, riseP);
+    dist = lerp(dist, lay.dPull, pullP);
+    dist = lerp(dist, lay.dFront, frontP);
+    // compasso: a câmera chega 4% mais perto, guiada pela rolagem (vida sem loop)
+    dist *= 1 - 0.04 * seg(T, 0.44, 0.13) * (1 - pullP);
+    cl.set(0, lerp(0, Hs * 0.48, riseP), lerp(0, lay.symZ * 0.6, riseP));
+    cl.lerp(v3.set(0, lay.mobile ? 1.4 : 0.95, lay.mobile ? -2.4 : -1.3), pullP);
+    cl.lerp(v3.set(0, lay.mobile ? 1.9 : 0.95, lay.mobile ? -3.7 : -2.2), frontP);
+    const live = (1 - frontP) * riseP;
+    azim += (pointer.sx * 7 + (reduced ? 0 : Math.sin(time * 0.21) * 0.6)) * live;
+    elev += (pointer.sy * 2.5 + (reduced ? 0 : Math.sin(time * 0.29 + 1.2) * 0.35)) * live;
+    const ce = Math.cos(elev * DEG);
+    cp.set(cl.x + Math.sin(azim * DEG) * ce * dist, cl.y + Math.sin(elev * DEG) * dist, cl.z + Math.cos(azim * DEG) * ce * dist);
     camera.position.copy(cp);
     camera.lookAt(cl);
-    { const fd = cp.distanceTo(cl); scene.fog.near = Math.max(9, fd * 0.85); scene.fog.far = Math.max(24, fd * 2.2); }
-
-    /* ── rótulos HTML das telas (trabalho → aplicação) ── */
-    screens.forEach((s) => {
-      const elT = tags[s.cfg.id];
-      if (!elT) return;
-      if (!s.enabled || s.on < 0.9 || exitP > 0.02) { elT.style.opacity = 0; return; }
-      tp3.set(s.base.x - (s.cfg.w / 2) * Math.cos(s.base.yaw), s.cfg.h + 0.12, s.base.z + (s.cfg.w / 2) * Math.sin(s.base.yaw));
-      engine.project(tp3, px);
-      elT.style.opacity = px.visible ? 1 : 0;
-      const vw = engine.stage.clientWidth, tw = elT.offsetWidth || 0;
-      const tx = clamp(px.x, 8, Math.max(8, vw - tw - 8));          // rótulo nunca sai pela borda (retrato)
-      elT.style.transform = `translate3d(${tx.toFixed(1)}px, ${px.y.toFixed(1)}px, 0) translateY(-100%)`;
-      elT.classList.toggle('is-hover', hovId === s.cfg.id);
-    });
+    if (Math.abs(fov - st.fov) > 1e-3) { st.fov = fov; camera.fov = fov; camera.updateProjectionMatrix(); }
+    const shiftY = lay.shiftY * riseP * (1 - frontP);
+    if (Math.abs(shiftY - st.shift) > 1e-5 || Number.isNaN(st.shift)) { st.shift = shiftY; engine.setShift(0, shiftY); }
+    { const fd = dist; scene.fog.near = Math.max(9, fd * 0.85); scene.fog.far = Math.max(24, fd * 2.2); }
 
     sound?.update(T, vel);
     onTick?.({ T, shot, time });
   };
 
   return {
-    setTemp(t) { if (TEMPS[t]) st.temp = t; },
+    setTemp(t) { if (TEMPS[t]) { st.temp = t; st.velY += 0.9; } },
     beat() { beat(); },
   };
 }
