@@ -614,9 +614,16 @@ async function handleFrameUpload(input, clientKey, idx, slot) {
         toast(`Uploading Capa ${slot + 1}...`);
         
         try {
+            const sess = window.supabaseClient
+                ? (await window.supabaseClient.auth.getSession()).data.session
+                : null;
+            if (!sess) throw new Error('Sessão expirada. Faça login de novo.');
             const res = await fetch('/api/upload-frame', {
                 method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Authorization': `Bearer ${sess.access_token}`
+                },
                 body: JSON.stringify({
                     filename: file.name,
                     contentType: file.type,
