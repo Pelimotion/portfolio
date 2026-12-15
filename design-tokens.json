@@ -96,6 +96,11 @@
         "name": "Travessia",
         "value": "cubic-bezier(0.65, 0, 0.35, 1)",
         "use": "transições entre estados, morph de formato"
+      },
+      "accent": {
+        "name": "Acento",
+        "value": "cubic-bezier(0.88, 0, 0.12, 1)",
+        "use": "só eventos (cortes, passagens entre etapas, entradas de grupo); segurar → mover → segurar, escalonamento 1u com sobreposição de 50%"
       }
     },
     "durations": {

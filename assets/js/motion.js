@@ -3,9 +3,11 @@
  * Fonte única dos tokens de movimento da landing (espelhados em design-tokens.json → "motion").
  *
  *  Unidade base: 120ms
- *  Curvas:   enter (Arranque) · exit (Saída) · move (Travessia)
+ *  Curvas:   enter (Arranque) · exit (Saída) · move (Travessia) · accent (Acento, 88/88 — só eventos)
  *  Durações: micro = 1u · base = 4u · scene = 8u · stagger = 0.5u
  */
+
+import { forceFullMotion } from './flags.js';
 
 export const UNIT = 120;
 
@@ -13,6 +15,8 @@ export const CURVES = {
   enter: { id: 'enter', pt: 'Arranque', en: 'Launch', p: [0.16, 1, 0.3, 1] },
   exit: { id: 'exit', pt: 'Saída', en: 'Exit', p: [0.7, 0, 0.84, 0] },
   move: { id: 'move', pt: 'Travessia', en: 'Transit', p: [0.65, 0, 0.35, 1] },
+  // Influência 88% de entrada e saída (After Effects). Só em eventos: cortes, passagens, entradas de grupo.
+  accent: { id: 'accent', pt: 'Acento', en: 'Accent', p: [0.88, 0, 0.12, 1] },
 };
 
 export const DURATIONS = {
@@ -24,7 +28,20 @@ export const DURATIONS = {
 export const STAGGER = UNIT / 2;
 
 export const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
-export const prefersReducedMotion = () => reducedMotionQuery.matches;
+// ?motion=full (revisão) ignora a preferência do sistema, no JS e no CSS.
+export const prefersReducedMotion = () => !forceFullMotion && reducedMotionQuery.matches;
+
+if (forceFullMotion) {
+  document.documentElement.classList.add('motion-full');
+  for (const sheet of document.styleSheets) {
+    let rules;
+    try { rules = sheet.cssRules; } catch { continue; }
+    for (let i = rules.length - 1; i >= 0; i--) {
+      const r = rules[i];
+      if (r instanceof CSSMediaRule && /prefers-reduced-motion:\s*reduce/.test(r.conditionText || r.media.mediaText)) sheet.deleteRule(i);
+    }
+  }
+}
 
 export const finePointer = () => window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
@@ -64,6 +81,7 @@ export const ease = {
   enter: bezier(...CURVES.enter.p),
   exit: bezier(...CURVES.exit.p),
   move: bezier(...CURVES.move.p),
+  accent: bezier(...CURVES.accent.p),
 };
 
 export const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
@@ -193,8 +211,8 @@ function buildPanel() {
       <button type="button" class="sys-close" data-system-toggle aria-label="${L === 'en' ? 'Close' : 'Fechar'}">×</button>
     </header>
     <p class="sys-intro">${L === 'en'
-      ? 'Every animation on this page follows 3 curves and 3 durations built on a 120ms unit. This is what we deliver to brands: rules, not one-off effects.'
-      : 'Toda animação desta página segue 3 curvas e 3 durações sobre uma unidade de 120ms. É isso que entregamos para marcas: regras, não efeitos soltos.'}</p>
+      ? 'Every animation on this page follows 4 curves and 3 durations built on a 120ms unit. This is what we deliver to brands: rules, not one-off effects.'
+      : 'Toda animação desta página segue 4 curvas e 3 durações sobre uma unidade de 120ms. É isso que entregamos para marcas: regras, não efeitos soltos.'}</p>
     <div class="sys-section">${curveRows}</div>
     <div class="sys-section">${durRows}</div>
     <p class="sys-foot">${L === 'en' ? 'Unit' : 'Unidade'} 120ms · stagger 60ms · <span id="sys-count">0</span> ${L === 'en' ? 'tagged elements' : 'elementos marcados'}</p>`;
