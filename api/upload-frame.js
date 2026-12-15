@@ -2,6 +2,8 @@
 // Exige sessão Supabase válida (Authorization: Bearer <access_token>) com
 // profiles.role ∈ ALLOWED_ROLES. Não há mais caminho por Origin/Referer.
 
+import { bearerToken, getCallerRole } from './_lib/auth.js';
+
 const MAX_BYTES = 10 * 1024 * 1024; // 10 MB decodificado
 const ALLOWED_ROLES = ['admin', 'editor'];
 const ZONE = 'pelimotion-portfolio';
@@ -18,33 +20,10 @@ function sniffImageType(buf) {
   return null;
 }
 
-async function getCallerRole(token) {
-  const url = process.env.SUPABASE_URL || process.env.VITE_SUPABASE_URL;
-  const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
-  const anonKey = process.env.SUPABASE_ANON_KEY || serviceKey;
-  if (!url || !serviceKey) throw new Error('Supabase server credentials missing');
-
-  const userResp = await fetch(`${url}/auth/v1/user`, {
-    headers: { Authorization: `Bearer ${token}`, apikey: anonKey },
-  });
-  if (!userResp.ok) return null;
-  const user = await userResp.json();
-  if (!user?.id) return null;
-
-  const profResp = await fetch(
-    `${url}/rest/v1/profiles?id=eq.${encodeURIComponent(user.id)}&select=role`,
-    { headers: { Authorization: `Bearer ${serviceKey}`, apikey: serviceKey } }
-  );
-  if (!profResp.ok) return null;
-  const rows = await profResp.json();
-  return Array.isArray(rows) ? rows[0]?.role ?? null : null;
-}
-
 export default async function handler(req, res) {
   if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed' });
 
-  const authHeader = req.headers.authorization || '';
-  const token = authHeader.startsWith('Bearer ') ? authHeader.slice(7).trim() : '';
+  const token = bearerToken(req);
   if (!token) return res.status(401).json({ error: 'Unauthorized' });
 
   const { filename, base64Data } = req.body || {};

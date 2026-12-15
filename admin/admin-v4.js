@@ -1383,7 +1383,13 @@ async function openMediaScanner() {
     document.querySelectorAll('.ms-tab').forEach((t, i) => t.classList.toggle('active', i === 0));
 
     try {
-        const res = await fetch('/api/blog/gallery?mode=scan');
+        const sess = window.supabaseClient
+            ? (await window.supabaseClient.auth.getSession()).data.session
+            : null;
+        if (!sess) throw new Error('Sessão expirada. Faça login de novo.');
+        const res = await fetch('/api/bunny/scan', {
+            headers: { 'Authorization': `Bearer ${sess.access_token}` }
+        });
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         _mediaScanData = await res.json();
         renderMediaGrid(_mediaScanTab);
