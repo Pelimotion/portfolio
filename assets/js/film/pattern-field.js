@@ -45,28 +45,45 @@ function edt(grid, w, h) {
   return out;
 }
 
-/** SDF do símbolo (rasterizado do path) em 8 bits, mesma codificação do pattern; px por unidade do path = k */
+/** SDF do símbolo (rasterizado do path), em px da textura, ponto flutuante.
+ *  Rasteriza em 2× com anti-serrilhado, desloca a distância pela cobertura (borda subpixel) e reduz 2×2:
+ *  com 8 bits e borda binária o relevo saía com degraus ("rugas"). */
 export function markSdf({ width = 720, pad = 48, dilate = 0 } = {}) {
+  const SS = 2;
   const k = width / (MARK.w + pad * 2);
   const w = width, h = Math.round((MARK.h + pad * 2) * k);
-  const cv = document.createElement('canvas'); cv.width = w; cv.height = h;
+  const W = w * SS, Hh = h * SS, kk = k * SS;
+  const cv = document.createElement('canvas'); cv.width = W; cv.height = Hh;
   const x = cv.getContext('2d', { willReadFrequently: true });
-  x.setTransform(k, 0, 0, k, (pad - MARK.x) * k, (pad - MARK.y) * k);
+  x.setTransform(kk, 0, 0, kk, (pad - MARK.x) * kk, (pad - MARK.y) * kk);
   x.fillStyle = '#fff';
   x.fill(new Path2D(MARK_D));
-  const px = x.getImageData(0, 0, w, h).data;
-  const inside = new Uint8Array(w * h), outside = new Uint8Array(w * h);
-  for (let i = 0; i < w * h; i++) { const a = px[i * 4 + 3] > 127; inside[i] = a ? 1 : 0; outside[i] = a ? 0 : 1; }
-  const dOut = edt(inside, w, h);       // fora: distância até o dentro
-  const dIn = edt(outside, w, h);       // dentro: distância até o fora
-  const RANGE = PATTERN_SDF.range;
-  const data = new Uint8Array(w * h);
-  for (let i = 0; i < w * h; i++) {
-    const s = (inside[i] ? -(dIn[i] - 0.5) : dOut[i] - 0.5) - dilate * k;
-    data[i] = Math.max(0, Math.min(255, Math.round(128 + s * (127 / RANGE))));
+  const px = x.getImageData(0, 0, W, Hh).data;
+  const inside = new Uint8Array(W * Hh), outside = new Uint8Array(W * Hh);
+  for (let i = 0; i < W * Hh; i++) { const a = px[i * 4 + 3] > 127; inside[i] = a ? 1 : 0; outside[i] = a ? 0 : 1; }
+  const dOut = edt(inside, W, Hh);
+  const dIn = edt(outside, W, Hh);
+  const big = new Float32Array(W * Hh);
+  for (let i = 0; i < W * Hh; i++) {
+    const a = px[i * 4 + 3] / 255;
+    // distância com sinal + correção subpixel pela cobertura do anti-serrilhado
+    big[i] = (inside[i] ? -dIn[i] : dOut[i]) + (inside[i] ? 0.5 : -0.5) - (a - 0.5) * 0.9;
   }
-  // retângulo coberto, em unidades do path
+  const data = new Uint16Array(w * h);
+  for (let y = 0; y < h; y++) for (let xx = 0; xx < w; xx++) {
+    const i = (y * SS) * W + xx * SS;
+    const v = (big[i] + big[i + 1] + big[i + W] + big[i + W + 1]) / (4 * SS) - dilate * k;   // px da textura final
+    data[y * w + xx] = toHalf(v);
+  }
   return { data, w, h, pxPerUnit: k, rect: { x: MARK.x - pad, y: MARK.y - pad, w: MARK.w + pad * 2, h: MARK.h + pad * 2 } };
+}
+const f32 = new Float32Array(1), u32 = new Uint32Array(f32.buffer);
+function toHalf(v) {
+  f32[0] = v; const x = u32[0];
+  const sign = (x >> 16) & 0x8000, e = ((x >> 23) & 0xff) - 112, m = x & 0x7fffff;
+  if (e <= 0) return sign;
+  if (e >= 31) return sign | 0x7bff;
+  return sign | (e << 10) | (m >> 13);
 }
 
 /**
@@ -86,7 +103,7 @@ export async function createPatternField(engine, { size = 13, cx = 0, cz = 0, co
   const pxW = size / PATTERN_SDF.w;                         // m por px da textura do pattern
   const half = PATTERN_SDF.half * 1.08 * pxW;               // meia espessura do tubo (m)
 
-  const st = new THREE.DataTexture(symbol.sdf.data, symbol.sdf.w, symbol.sdf.h, THREE.RedFormat, THREE.UnsignedByteType);
+  const st = new THREE.DataTexture(symbol.sdf.data, symbol.sdf.w, symbol.sdf.h, THREE.RedFormat, THREE.HalfFloatType);
   st.minFilter = THREE.LinearFilter; st.magFilter = THREE.LinearFilter; st.flipY = false; st.needsUpdate = true;
   const symPx = (symbol.x1 - symbol.x0) / symbol.sdf.w;     // m por px da textura do símbolo
 
@@ -98,7 +115,7 @@ export async function createPatternField(engine, { size = 13, cx = 0, cz = 0, co
   const rects = Array.from({ length: MAX_RECTS }, () => new THREE.Vector4(0, 0, 0, 0));
   const u = {
     uPat: { value: tex }, uPatR: { value: new THREE.Vector4(cx - size / 2, cz - depth / 2, size, depth) }, uPatK: { value: (PATTERN_SDF.range / 127) * pxW * 255 },
-    uSym: { value: st }, uSymR: { value: new THREE.Vector4(symbol.x0, symbol.z0, symbol.x1 - symbol.x0, symbol.z1 - symbol.z0) }, uSymK: { value: (PATTERN_SDF.range / 127) * symPx * 255 },
+    uSym: { value: st }, uSymR: { value: new THREE.Vector4(symbol.x0, symbol.z0, symbol.x1 - symbol.x0, symbol.z1 - symbol.z0) }, uSymK: { value: symPx },
     uHalf: { value: half }, uHalfS: { value: symbol.half }, uRelief: { value: relief },
     uRects: { value: rects }, uRectK: { value: new Float32Array(MAX_RECTS) }, uRectN: { value: 0 }, uMargin: { value: 0.32 },
     uC: { value: new THREE.Vector2(0, 0) }, uDiss: { value: 99 }, uDissBand: { value: 1.6 },
@@ -140,8 +157,8 @@ export async function createPatternField(engine, { size = 13, cx = 0, cz = 0, co
           float hP = uHalf * k;
           float dPt = dP + uHalf * 1.45 * (1.0 - k);
           vec2 uvS = (w - uSymR.xy) / uSymR.zw;
-          float dS = (texture2D(uSym, uvS).r - 0.50196) * uSymK;
-          if (uvS.x < 0.0 || uvS.y < 0.0 || uvS.x > 1.0 || uvS.y > 1.0) dS = 0.498 * uSymK;
+          float dS = min(texture2D(uSym, uvS).r * uSymK, 0.15);
+          if (uvS.x < 0.0 || uvS.y < 0.0 || uvS.x > 1.0 || uvS.y > 1.0) dS = 0.15;
           // fundir: começa perto do símbolo e se espalha (os traços vizinhos escorrem para ele)
           float front = uMorph * uMorphR;
           float rr = length((w - uC) * vec2(0.62, 1.0)) + (vnoise(w * 2.3 + 7.0) - 0.5) * 0.35;
@@ -189,7 +206,7 @@ export async function createPatternField(engine, { size = 13, cx = 0, cz = 0, co
     /** retângulo do símbolo no piso (m) e meia espessura do traço dele */
     setSymbol({ x0, z0, x1, z1, half: hs }) {
       u.uSymR.value.set(x0, z0, x1 - x0, z1 - z0);
-      u.uSymK.value = (PATTERN_SDF.range / 127) * ((x1 - x0) / symbol.sdf.w) * 255;
+      u.uSymK.value = (x1 - x0) / symbol.sdf.w;
       u.uHalfS.value = hs;
     },
     dispose() { g.dispose(); mat.dispose(); tex.dispose(); st.dispose(); },

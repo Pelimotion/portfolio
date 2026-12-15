@@ -34,6 +34,19 @@
 
 ## 📝 HISTÓRICO DE SESSÕES
 
+### 2026-12-15 (noite, rev. 2) — Hero v2: rugas, vermelho e passagem para Trabalhos (branch `feat/filme-v2`)
+**Feedback do Felipe:** "rugas" no relevo do símbolo; vermelho entrando/saindo de repente; passagem hero ⇄ Trabalhos estranha (barra preta, saltos, lacunas).
+- [x] **Rugas:** campo de distância do símbolo refeito em 2× com correção subpixel e guardado em meia precisão (antes 8 bits → degraus no relevo). Relevo liso em T 0,17–0,30.
+- [x] **Vermelho removido** do hero v2 (a escolha agora é só pela forma).
+- [x] **Corte casado contínuo:** a passagem é função da posição real da rolagem (sem classe, ida = volta). As telas 3D 16:9 usam **o mesmo `<video>` dos cartões** de Trabalhos (`crossorigin` nos 3 primeiros), então no corte palco e página mostram o mesmo quadro; o título "Sistemas…" só aparece quando já anda junto com os cartões (nunca por cima das telas).
+- [x] **Final sem restos:** o símbolo deita pela linha de base e o relevo recolhe para o piso (a subida ao contrário); antes afundava e deixava "pedrinhas" quando o piso sumia.
+- [x] Fundo do pino no tema claro: o último 100vh já é a cor da página (axe deixou de acusar contraste nos cartões).
+- [x] QA: passagem quadro a quadro (roda, 90 px, ida e volta) em Chromium claro, WebKit escuro, Firefox escuro, celular 390 e rolagem rápida (300 px): sem quadro vazio, sem erros. axe 0 (8 cenários), 0 erros de console (6 configs), 1ª tela 259 KB. Rolagem p95 da máquina de teste ruidosa (50 ms agora; 66 ms no commit anterior).
+**Arquivos:** `assets/js/film/{hero-studio-v2,pattern-field}.js`, `assets/js/work.js` (não pausa vídeo que o filme ainda usa), `index.html`, `STATUS.md`.
+**Próximo:** Felipe revisa a prévia (`?hero=v2`), claro e escuro, desktop e celular.
+
+---
+
 ### 2026-12-15 (noite) — Hero v2 refeito: "O gesto" (branch `feat/filme-v2`, atrás de `?hero=v2`)
 **Feedback do Felipe:** pattern quebrado/torto, câmera abrupta e sem motivo, cena do traço vermelho sem sentido (fita + cruz + linha branca), logo 3D em loop pobre, final poluído e tela preta antes de Trabalhos.
 - [x] **Pattern fiel:** campo de distância (SDF) do PLM_PATTERN01 original (`scripts/media/pattern-sdf.py` → `assets/patterns/pattern01-sdf.webp`, 216 KB, sem perdas; IoU 0,979 contra 0,907 do esqueleto). Relevo e normais saem do campo; clareiras afinam os traços até a linha de centro. SVG da 1ª pintura agora com os contornos reais (`pattern-svg.mjs`, ~10 KB gzip).

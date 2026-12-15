@@ -31,7 +31,6 @@ import { yieldToMain } from './engine.js';
 export const TIMELINE = {
   dissolve: [0.10, 0.11],      // [início, duração] — fora do círculo os traços secam
   morph: [0.13, 0.085],        // dentro, o campo vira o símbolo
-  red: [0.208, 0.042],         // o único vermelho: o tempo da escolha
   push: [0.09, 0.16],          // câmera se aproxima (zenital)
   grow: [0.255, 0.035],        // o traço ganha volume
   stand: [0.285, 0.115],       // o símbolo se ergue
@@ -41,7 +40,8 @@ export const TIMELINE = {
   screens: [0.60, 0.15],       // as telas sobem do piso (escalonadas)
   uiOut: 0.78,                 // legendas e barra saem
   arrange: [0.79, 0.07],     // as 16:9 se alinham; o resto desce
-  stageOut: [0.795, 0.085],    // o estúdio vira a cor da página
+  sink: [0.785, 0.04],         // o símbolo deita e recolhe; as verticais descem — tudo com o piso ainda opaco
+  stageOut: [0.802, 0.08],    // o estúdio vira a cor da página
   front: [0.79, 0.11],        // câmera frontal, teleobjetiva (rima com a abertura)
   fly: [0.88, 0.11],           // as telas pousam onde os cartões de Trabalhos vão estar
 };
@@ -206,27 +206,46 @@ export async function createHeroFilm(engine, { sound, onTick }) {
     s.showing = tex; s.mat.map = tex; s.mat.needsUpdate = true;
   };
 
+  // a tela 16:9 usa o MESMO <video> do cartão de Trabalhos: no corte, palco e página mostram o mesmo quadro
+  const cardVideo = (s) => {
+    if (s.cfg.card === undefined) return null;
+    const v = document.querySelectorAll('#trabalhos .work-row.r169')[0]?.querySelectorAll('.work-media video')[s.cfg.card];
+    if (!v || (v.getAttribute('src') && v.crossOrigin !== 'anonymous')) return null;   // já carregou sem CORS: segue com a capa
+    return v;
+  };
   function startVideo(s) {
     if (s.started || !s.cfg.file || lowData) return;
     s.started = true;
-    const v = document.createElement('video');
-    v.crossOrigin = 'anonymous'; v.muted = true; v.loop = true; v.playsInline = true; v.preload = 'auto';
-    v.setAttribute('muted', ''); v.setAttribute('playsinline', '');
-    v.src = `${CDN}${s.cfg.file}_preview.mp4${s.cfg.t ? `#t=${s.cfg.t}` : ''}`;
+    let v = cardVideo(s);
+    if (v) {
+      s.shared = true;
+      v.dataset.film = '1';
+      if (!v.getAttribute('src')) { v.crossOrigin = 'anonymous'; v.preload = 'auto'; if (v.dataset.poster) v.poster = v.dataset.poster; v.src = v.dataset.src; }
+    } else {
+      v = document.createElement('video');
+      v.crossOrigin = 'anonymous'; v.muted = true; v.loop = true; v.playsInline = true; v.preload = 'auto';
+      v.setAttribute('muted', ''); v.setAttribute('playsinline', '');
+      v.src = `${CDN}${s.cfg.file}_preview.mp4${s.cfg.t ? `#t=${s.cfg.t}` : ''}`;
+    }
     s.video = v;
-    v.addEventListener('loadeddata', () => {
+    const mk = () => {
+      if (v.vtex) return;
       const t = new THREE.VideoTexture(v);
       t.colorSpace = THREE.SRGBColorSpace;
       cover(t, v.videoWidth / v.videoHeight, s.aspect);
       v.vtex = t;
-    }, { once: true });
+    };
+    if (v.readyState >= 2) mk(); else v.addEventListener('loadeddata', mk, { once: true });
     v.addEventListener('error', () => { s.video = null; });
     if (!reduced) v.play().catch(() => {});
   }
-  const screenVideos = (play) => screens.forEach((s) => {
+  const screenVideos = (playOwn, playShared) => screens.forEach((s) => {
     if (!s.video || reduced) return;
+    const play = s.shared ? playShared : playOwn;
+    // o vídeo do cartão: enquanto o palco precisa dele, a página não o pausa; fora disso, a página manda
+    if (s.shared) { if (play) s.video.dataset.filmHold = '1'; else delete s.video.dataset.filmHold; }
     if (play && s.video.paused) s.video.play().catch(() => {});
-    else if (!play && !s.video.paused) s.video.pause();
+    else if (!play && !s.video.paused && !(s.shared && s.video.dataset.inView === '1')) s.video.pause();
   });
 
   /* ── poeira no feixe (só nível alto, só escuro) ── */
@@ -246,6 +265,7 @@ export async function createHeroFilm(engine, { sound, onTick }) {
   const cardEls = () => [...document.querySelectorAll('#trabalhos .work-row.r169')].slice(0, 1).flatMap((r) => [...r.querySelectorAll('.work-media')]);
   let cards = [];
   const pinEl = document.getElementById('hero-pin');
+  const secEl = document.getElementById('trabalhos');
 
   /* ── layout ── */
   const fitDist = (w, h, fovDeg) => {
@@ -325,7 +345,11 @@ export async function createHeroFilm(engine, { sound, onTick }) {
     readPageBg();
   };
   rig.onTheme(pal(), rig.light);
-  engine.onVisible = (v) => screenVideos(v && st.videosOn);
+  engine.onVisible = (v) => {
+    screenVideos(v && st.videosOn, v && st.sharedOn);
+    // filme fora da tela: Trabalhos volta ao estado normal (vale para saltos diretos pelo menu)
+    if (!v && secEl) { st.hm = st.hh = undefined; secEl.style.removeProperty('--hand-m'); secEl.style.removeProperty('--hand-h'); }
+  };
 
   const beat = () => { st.beatN++; st.clock = 0; st.kick = 1; };
 
@@ -339,7 +363,6 @@ export async function createHeroFilm(engine, { sound, onTick }) {
     const titleK = 1 - ease.move(seg(T, 0.012, 0.05));
     const dissP = ease.move(tl(T, 'dissolve'));
     const morphP = tl(T, 'morph');
-    const redK = Math.sin(clamp(tl(T, 'red'), 0, 1) * Math.PI) ** 0.7;
     const pushP = glide(tl(T, 'push'));
     const growP = ease.move(tl(T, 'grow'));
     const standP = tl(T, 'stand');
@@ -375,7 +398,7 @@ export async function createHeroFilm(engine, { sound, onTick }) {
       u.uMorph.value = morphP;
       u.uMorphR.value = S * lay.G * 0.75;
       u.uSymOnly.value = seg(T, TIMELINE.morph[0] + TIMELINE.morph[1] - 0.01, 0.012);
-      u.uRed.value = redK;
+      u.uRed.value = 0;
       u.uFade.value = 1 - seg(T, TIMELINE.grow[0] + 0.006, 0.022);
       // enquanto a legenda divide a tela com o pattern cheio, o contraste baixa (volta no fechamento)
       const dimK = seg(T, 0.02, 0.04) * (1 - seg(T, 0.17, 0.04)) * 0.42;
@@ -384,12 +407,15 @@ export async function createHeroFilm(engine, { sound, onTick }) {
 
     /* ── SC 03–04: o corpo ── */
     markGroup.scale.setScalar(lay.G);
-    const sinkP = ease.move(seg(T, TIMELINE.stageOut[0], 0.06));
-    markGroup.position.set(0, -sinkP * (H * lay.G + 0.2), lay.symZ);
+    // a volta é a ida ao contrário: o símbolo deita pela linha de base e o relevo recolhe para o piso
+    const [k0, k1] = TIMELINE.sink;
+    const layP = ease.move(seg(T, k0, k1 * 0.62));
+    const sinkP = ease.move(seg(T, k0 + k1 * 0.5, k1 * 0.5));
+    markGroup.position.set(0, 0, lay.symZ);
     body.visible = growP > 0.002 && sinkP < 1;
-    body.scale.set(K, K, K * Math.max(0.02, growP));
+    body.scale.set(K, K, K * Math.max(0.02, growP * (1 - sinkP)));
     // ergue pela linha de base: Travessia com um assentamento pequeno no fim (peso)
-    const sp = ease.move(clamp(standP / 0.92, 0, 1));
+    const sp = ease.move(clamp(standP / 0.92, 0, 1)) * (1 - layP);
     const settle = Math.sin(clamp((standP - 0.86) / 0.14, 0, 1) * Math.PI) * 0.025;
     // mola: o corpo segue o cursor com inércia (sem loop automático)
     const tgtY = (pointer.sx * 0.32 + (reduced ? 0 : 0)) * sp * (1 - stageOut);
@@ -424,17 +450,35 @@ export async function createHeroFilm(engine, { sound, onTick }) {
 
     /* ── SC 05–06: telas ── */
     const wantVideos = T > 0.55 && T < TIMELINE.fly[0];
-    if (wantVideos !== st.videosOn) { st.videosOn = wantVideos; if (wantVideos) screens.forEach(startVideo); screenVideos(wantVideos); }
+    const wantShared = T > 0.55;   // os vídeos dos cartões seguem até o pouso (e depois a página assume)
+    if (wantVideos !== st.videosOn || wantShared !== st.sharedOn) {
+      st.videosOn = wantVideos; st.sharedOn = wantShared;
+      if (wantShared) screens.forEach(startVideo);
+      screenVideos(wantVideos, wantShared);
+    }
     v2.set(pointer.sx, pointer.sy);
     ray.setFromCamera(v2, camera);
     const hits = pullP > 0.9 && arrangeP < 0.02 ? ray.intersectObjects(screenFaces, false) : [];
     const hovId = hits.length && pointer.on > 0.3 ? hits[0].object.userData.screen : null;
     st.hov = hovId ? SCREENS.find((c) => c.id === hovId).href : null;
     engine.stage.style.cursor = st.hov ? 'pointer' : '';
-    // o corte: os cartões chegam exatamente onde as telas estão (T = 1) e assumem no mesmo quadro
-    const handed = T >= 0.997;
-    if (handed !== st.cards) { st.cards = handed; document.documentElement.classList.toggle('hf-handed', handed); }
-    if (flyP > 0 && !cards.length) cards = cardEls();
+    // o corte, ligado à rolagem real (não à agulha com inércia): as telas esperam L0 px abaixo do lugar final;
+    // quando os cartões chegam, colam neles e sobem juntos; o cartão assume por dissolução nesse trecho.
+    // Tudo é função da posição: ida e volta dão o mesmo quadro, sem classe, sem salto.
+    if (!cards.length && T > 0.7) cards = cardEls();
+    const pr = pinEl.getBoundingClientRect();
+    const lift = pr.top + pr.height - innerHeight;            // px que faltam para o fim do filme
+    const L0 = innerHeight * 0.16;
+    const handM = 1 - clamp(lift / L0, 0, 1);
+    const handH = handM * handM;   // o título só aparece quando já anda junto com os cartões (nunca por cima das telas)
+    if (lift < innerHeight * 1.3 && secEl) {   // posição real: Trabalhos pode estar entrando na tela
+      const m = handM.toFixed(3), h = handH.toFixed(3);
+      if (m !== st.hm) { st.hm = m; secEl.style.setProperty('--hand-m', m); }
+      if (h !== st.hh) { st.hh = h; secEl.style.setProperty('--hand-h', h); }
+    } else if (st.hm !== undefined && secEl) {   // longe do corte, Trabalhos ainda está fora da tela: estado normal
+      st.hm = st.hh = undefined; secEl.style.removeProperty('--hand-m'); secEl.style.removeProperty('--hand-h');
+    }
+    const flyE = Math.max(flyP, 1 - clamp(lift / (L0 * 2.5), 0, 1));
     const sr = engine.stage.getBoundingClientRect();
     screenClip.constant = flyP > 0 ? 100 : 0.0005;
     const rowK = lay.mobile ? 'm' : 'd';
@@ -442,16 +486,16 @@ export async function createHeroFilm(engine, { sound, onTick }) {
       const [t0, dur] = TIMELINE.screens;
       const on = s.enabled ? ease.move(seg(T, t0 + idx * (dur - 0.05) / 4, 0.05)) : 0;
       const is169 = s.cfg.card !== undefined;
-      const down = is169 ? 0 : ease.move(seg(T, TIMELINE.arrange[0], 0.05));
+      const down = is169 ? 0 : ease.move(seg(T, TIMELINE.sink[0], TIMELINE.sink[1]));
       const vis = on * (1 - down);
       s.on = vis;
       const card = is169 ? cards[s.cfg.card] : null;
-      const fly = card ? flyP : 0;
-      s.g.visible = vis > 0.002 && !(card && handed);
+      const fly = card ? flyE : 0;
+      s.g.visible = vis > 0.002 && !(card && handM >= 1);
       s.ao.visible = s.spill.visible = s.g.visible && stageOut < 1;
       if (!s.g.visible) return;
       // a peça: vídeo ao vivo no palco; capa (= pôster do cartão) no pouso, para o corte casar
-      const tex = fly > 0 ? s.cover : (s.video?.vtex || s.cover);
+      const tex = fly > 0 && !s.shared ? s.cover : (s.video?.vtex || s.cover);
       if (tex) setMap(s, tex);
       s.hover += ((hovId === s.cfg.id ? 1 : 0) - s.hover) * (1 - Math.exp(-dt * 10));
       // posição no palco (com a fila da SC 06)
@@ -466,9 +510,8 @@ export async function createHeroFilm(engine, { sound, onTick }) {
       // pouso: a tela vai exatamente para o retângulo do cartão (mesma tela do navegador)
       if (fly > 0 && card) {
         const r = card.getBoundingClientRect();
-        const lift = pinEl.getBoundingClientRect().top + pinEl.offsetHeight - innerHeight;   // quanto o cartão ainda sobe até T = 1
         const nx = ((r.left + r.width / 2 - sr.left) / sr.width) * 2 - 1;
-        const ny = -(((r.top - lift + r.height / 2 - sr.top) / sr.height) * 2 - 1);
+        const ny = -(((r.top - Math.max(0, lift - L0) + r.height / 2 - sr.top) / sr.height) * 2 - 1);
         camera.getWorldDirection(fwd);
         v3.set(nx, ny, 0.5).unproject(camera).sub(camera.position).normalize();
         const D = 7;
