@@ -70,7 +70,7 @@ export function createProcessFilm(engine, { labelRoot, getLang, getU, onTick, on
     inkB: new THREE.MeshStandardMaterial({ color: 0xe7e3dc, roughness: 0.6, transparent: true, polygonOffset: true, polygonOffsetFactor: -3 }),
     line: new THREE.MeshStandardMaterial({ color: 0xe7e3dc, roughness: 0.7, transparent: true, opacity: 0.35, polygonOffset: true, polygonOffsetFactor: -2 }),
     fill: new THREE.MeshStandardMaterial({ color: 0xe7e3dc, roughness: 0.7, polygonOffset: true, polygonOffsetFactor: -3 }),
-    red: new THREE.MeshStandardMaterial({ color: RED, roughness: 0.6, transparent: true, polygonOffset: true, polygonOffsetFactor: -4 }),
+    red: new THREE.MeshStandardMaterial({ color: RED, emissive: RED, emissiveIntensity: 0.15, roughness: 0.6, transparent: true, polygonOffset: true, polygonOffsetFactor: -4, toneMapped: false }),   // a cor das decisões, sem dessaturar
     flat: new THREE.MeshStandardMaterial({ color: 0xe7e3dc, roughness: 0.6, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -4 }),
     dot: new THREE.MeshBasicMaterial({ color: 0x6b6762 }),
     screen: new THREE.MeshBasicMaterial({ color: 0xd9d5ce, toneMapped: false }),
@@ -131,6 +131,11 @@ export function createProcessFilm(engine, { labelRoot, getLang, getU, onTick, on
     return { pts, geo, mesh, lab };
   });
   const chosen = gestures[1];
+  // a escolha é desenhada: um traço vermelho percorre o gesto escolhido (trim path), nunca troca de cor de uma vez
+  const redGeo = ribbon(THREE, Array.from({ length: NP }, (_, i) => [chosen.pts[i * 2], chosen.pts[i * 2 + 1]]), 0.09, 0.009);
+  const redStroke = new THREE.Mesh(redGeo, mats.red);
+  redStroke.renderOrder = 3;
+  scene.add(redStroke);
   const axisPts = new Float32Array(NP * 2);
   for (let i = 0; i < NP; i++) { axisPts[i * 2] = lerp(AXIS.x0, AXIS.x1, i / (NP - 1)); axisPts[i * 2 + 1] = AXIS.z; }
   const morph = new Float32Array(NP * 2);
@@ -312,12 +317,20 @@ export function createProcessFilm(engine, { labelRoot, getLang, getU, onTick, on
     camera.position.copy(cp);
     camera.lookAt(cl);
     { const fd = cp.distanceTo(cl); scene.fog.near = Math.max(9, fd * 0.85); scene.fog.far = Math.max(24, fd * 2.2); }
+    // claro-escuro (mesma regra do hero): um foco por set, que acompanha o plano; o piso cai para o escuro em volta.
+    // Chave quente; o que clareava o piso de lado era o reflexo do ambiente, que também baixa.
     const az = -0.8 + pointer.sx * 0.7, el = 0.95 + pointer.sy * 0.18;
-    key.position.set(Math.sin(az) * Math.cos(el) * 12, Math.sin(el) * 12, Math.cos(az) * Math.cos(el) * 9);
-    key.target.position.set(0, 0, 0);
-    key.intensity = P.key * 0.95;
+    key.position.set(cl.x + Math.sin(az) * Math.cos(el) * 12, Math.sin(el) * 12, cl.z + Math.cos(az) * Math.cos(el) * 9);
+    key.target.position.set(cl.x, 0, cl.z);
+    const ang = [0.34, 0.36, 0.5, 0.4];
+    key.angle = lerp(ang[i], ang[Math.min(3, i + 1)], mv);
+    key.penumbra = 0.7;
+    key.intensity = P.key * 1.05;
+    key.color.setHex(rig.light ? 0xfff3e8 : 0xffe6cc);
     rim.intensity = P.rim * 0.6; rim.position.set(3, 5, -7);
-    hemi.intensity = rig.light ? 0.5 : 0.12;
+    hemi.intensity = rig.light ? 0.5 : 0.07;
+    rig.stageMat.color.setHex(P.cyc).multiplyScalar(rig.light ? 0.94 : 0.5);
+    rig.stageMat.envMapIntensity = rig.light ? 1 : 0.35;
 
     /* 01 */
     const p0 = clamp((u + 0.8) / 1.3, 0, 1);                   // etapa 1 vai de u -0,8 a 0,5
@@ -346,8 +359,10 @@ export function createProcessFilm(engine, { labelRoot, getLang, getU, onTick, on
       if (k !== 1) mats.ink.opacity = clamp(fade, 0, 1);
       g.lab.show = draw * (1 - pickK * 0.6) * (1 - bridge01);
     });
-    mats.inkB.color.setHex(P.ink).lerp(new THREE.Color(RED), pickK);
     mats.inkB.opacity = 1 - toRio;
+    mats.red.opacity = 1 - toRio;
+    redStroke.visible = pickK > 0.001 && toRio < 0.98;
+    if (redStroke.visible) reveal(redGeo, bridge01 > 0 ? 1 : pickK);
     if (bridge01 > 0) {
       for (let k = 0; k < NP; k++) {
         const q = ease.accent(seg(bridge01, (k / NP) * 0.3, 0.7));
@@ -357,8 +372,9 @@ export function createProcessFilm(engine, { labelRoot, getLang, getU, onTick, on
       // encolher até o Rio (ponte 2 → 3)
       if (toRio > 0) for (let k = 0; k < NP; k++) { morph[k * 2] = lerp(morph[k * 2], rio.x, toRio); morph[k * 2 + 1] = lerp(morph[k * 2 + 1], rio.z, toRio); }
       setRibbon(chosen.geo, morph, lerp(0.09, 0.05, bridge01), 0.008);
+      setRibbon(redGeo, morph, lerp(0.09, 0.05, bridge01) * 1.02, 0.009);
     } else if (chosen.geo.userData.dirty !== false) {
-      setRibbon(chosen.geo, chosen.pts, 0.09, 0.008); chosen.geo.userData.dirty = false;
+      setRibbon(chosen.geo, chosen.pts, 0.09, 0.008); setRibbon(redGeo, chosen.pts, 0.092, 0.009); chosen.geo.userData.dirty = false;
     }
     if (bridge01 > 0) chosen.geo.userData.dirty = true;
     labChosen.show = pickK * (1 - bridge01);

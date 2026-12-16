@@ -596,7 +596,7 @@ export async function createHeroFilm(engine, { sound, onTick }) {
     // de pé, o símbolo fica num foco recortado, com o piso caindo para o escuro em volta (o branco vira o ponto mais claro).
     // O recuo das Telas reabre um pouco a luz. Chave quente (tungstênio), contraluz fria: cor sem pôr cor.
     const pool = 1 - 0.55 * pullP;
-    key.angle = lerp(lerp(0.62, 0.4, dissP), lerp(0.3, 0.42, pullP), riseP);
+    key.angle = lerp(lerp(0.62, 0.4, dissP), lerp(lay.mobile ? 0.2 : 0.3, 0.42, pullP), riseP);
     key.penumbra = lerp(1, 0.72, Math.max(dissP, riseP) * pool);
     key.intensity = P.key * lerp(0.9, 1.08, riseP) * (1 - 0.7 * stageOut);
     key.color.setHex(0xfff3e8).lerp(_c1.setHex(0xffe1c2), (rig.light ? 0.4 : 1) * riseP * (1 - stageOut));
@@ -604,7 +604,7 @@ export async function createHeroFilm(engine, { sound, onTick }) {
     rim.intensity = P.rim * (0.25 + 0.75 * sp) * (1 - stageOut);
     // o piso escurece com a íris e fica escuro em volta do símbolo; um foco quente rebatido marca o lugar dele
     {
-      const deep = rig.light ? 0.86 : 0.42;
+      const deep = rig.light ? 0.86 : lay.mobile ? 0.3 : 0.42;   // no retrato o piso ocupa metade da tela
       const floorK = lerp(lerp(1, rig.light ? 0.9 : 0.55, dissP), lerp(deep, rig.light ? 0.95 : 0.72, pullP), riseP);
       stageMat.color.setHex(P.cyc).multiplyScalar(lerp(floorK, 1, stageOut));
       // o que clareia o piso de lado é o reflexo do ambiente (rasante), não a cor: ele também baixa no foco

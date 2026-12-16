@@ -42,9 +42,11 @@
 - [x] **Trim path:** `scripts/media/mark-centerline.py` extrai 5 traços de caneta do símbolo (esqueleto emendado pela continuação mais reta nas junções) → `assets/js/film/mark-centerline.js`. `assets/js/film/mark-trim.js` desenha um trecho vermelho (#e8452a, sem tone mapping) na face do símbolo: sai de um traço pela ponta e entra no seguinte, pontas redondas, nunca pinta o símbolo inteiro. Entra desenhando assim que a cena começa, anda por tempo (curva/passo/comprimento por temperamento) e com a rolagem; sai pela cauda no recuo das Telas. A luz da ponta acompanha.
 - [x] **Contraste:** Escolha como íris (o piso escurece enquanto o círculo fecha); no Compasso o piso cai para o escuro (cor ×0,42 e reflexo do ambiente ×0,3 — era o reflexo rasante que clareava o piso) com foco quente rebatido sob o símbolo; chave tungstênio, contraluz levemente fria; as telas rebatem no piso a cor média do próprio vídeo; legenda com sombra suave atrás (só quando há legenda).
 - [x] QA: axe 0 (8 cenários, inclusive sem WebGL e movimento reduzido), 0 erros em Chromium/WebKit; Firefox mantém o aviso de CORS de vídeo cancelado (igual na `main`). Rolagem p95 16,8 ms; 1ª tela 261 KB.
-- **Não feito (Passo 4, próxima sessão):** Processo com a mesma regra (vermelho só no que foi decidido, foco por set, piso mais escuro). No celular escuro o piso à frente ainda fica cinza com névoa.
-**Arquivos:** `index.html`, `assets/js/film/hero-studio-v2.js`, `assets/js/film/{mark-trim,mark-centerline}.js` (novos), `scripts/media/mark-centerline.py` (novo), `STATUS.md`.
-**Próximo:** Felipe revisa a prévia (claro/escuro, desktop/celular, os 3 temperamentos); depois Passo 4 (Processo).
+- [x] **Processo (mesma regra):** a direção escolhida fica vermelha desenhando (trim path sobre o gesto, que depois vira o eixo), sem trocar de cor de uma vez; vermelho das decisões sem tone mapping (selo, Rio, estreia); um foco de luz quente por etapa que acompanha o plano, piso a 50% e reflexo do ambiente a 35% no escuro.
+- [x] QA final: axe 0 (8 cenários), 0 erros em Chromium/WebKit/Firefox (1440 e 390), rolagem p95 16,8 ms, 1ª tela 267 KB.
+- **Pendente:** no celular escuro o piso do hero ainda fica acinzentado (brilho especular da chave no piso rasante; pede mexer no material do piso).
+**Arquivos:** `index.html`, `assets/js/film/{hero-studio-v2,process-story}.js`, `assets/js/film/{mark-trim,mark-centerline}.js` (novos), `scripts/media/mark-centerline.py` (novo), `STATUS.md`.
+**Próximo:** Felipe testa a prévia da branch (claro/escuro, desktop/celular, os 3 temperamentos) e aprova o merge na `main`.
 
 ---
 
