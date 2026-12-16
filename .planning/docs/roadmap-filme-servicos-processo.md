@@ -1,5 +1,5 @@
 # ROADMAP — Filme do hero, capas, Serviços e Processo (v2)
-**Criado:** 2026-12-15 · **Status:** Fases 0–8 executadas na branch `feat/filme-v2` (2026-12-15), atrás de `?hero=v2&svc=v2&proc=v2`. Aguardando revisão do Felipe na prévia da Vercel; nada foi para `main`.
+**Criado:** 2026-12-15 · **Status:** CONCLUÍDO. Fases 0–8 executadas e publicadas em `main` em 2026-12-16 (v2 é o padrão; v1 por `?hero=v1&svc=v1&proc=v1`). Pendentes: D5–D8 e copy da seção 11.
 **Escopo:** `index.html` (hero, Trabalhos, Serviços, Processo), `assets/js/hero-film.js`, `assets/js/process.js`, `assets/js/film/*`, `assets/js/motion.js`, `design-tokens.json`, capas na CDN, `api/upload-frame.js`.
 **Fora do escopo:** `shared/auth.js`, `shared/roles.js`, `vercel.json` (só se uma fase exigir, com aviso), `/bora` (só a leitura de `?servico=`, Fase 6).
 

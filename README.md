@@ -74,7 +74,7 @@ graph TD
 
 | Rota / Módulo | Stack Tecnológica | Responsabilidade / Funcionalidade | Arquivo de Entrada |
 | :--- | :--- | :--- | :--- |
-| **`/` (Home)** | HTML5, CSS Vanilla, JavaScript Nativo | Hero reel cinético, manifesto NÓS, marcas atendidas e portfólio | [`index.html`](./index.html) |
+| **`/` (Home)** | HTML5, CSS Vanilla, ES Modules, Three.js (vendorizado) | Filme 3D do hero guiado pela rolagem ("O gesto"), Trabalhos, Serviços, Processo, manifesto NÓS e marcas atendidas | [`index.html`](./index.html) |
 | **`/bora`** | HTML5, CSS Neumorphic, Web Audio API | Intake de escopo técnico, gerador de protocolo `BORA-26-XXXX`, saída dupla WhatsApp/E-mail | [`bora/index.html`](./bora/index.html) |
 | **`/portfolio` (`/v1`)** | HTML5, Canvas Espectrais, Grid Dinâmica | Catálogo completo de trabalhos e filmes com modal de alta resolução | [`legacy/V1/portfolio/index.html`](./legacy/V1/portfolio/index.html) |
 | **`/curriculum`** | HTML5 semântico, CSS Print-ready | Dossiê de carreira, histórico e capabilities de Felipe Conceição | [`Curriculum/index.html`](./Curriculum/index.html) |
@@ -107,6 +107,16 @@ O branding oficial é estritamente padronizado nos seguintes ativos vetoriais e 
 - **Paleta em Obsidiana:** `#08080a`, `#0e0e12`, `#131318`.
 - **Texturas Tácteis:** `assets/patterns/pattern01_web.jpg` em marca d'água a 4% de opacidade com `mix-blend-mode: screen`.
 - **Áudio Táctil Senoidal:** Web Audio API nativa com osciladores de 380Hz, 440Hz e 520Hz.
+
+---
+
+## 🎬 Filme v2 (hero · Serviços · Processo)
+
+O hero é um estúdio 3D (Three.js, sem framework) guiado pela rolagem: o pattern da marca (campo de distância do `PLM_PATTERN01`) vira o símbolo em relevo, a câmera o acompanha e as telas 16:9 pousam exatamente sobre os primeiros cartões de Trabalhos (mesmo `<video>`). Serviços tem uma moldura que muda de formato por serviço; Processo é um palco único com mapa do Brasil em pontos.
+- **Padrão desde 2026-12-16.** Versão anterior: `?hero=v1&svc=v1&proc=v1`. `?motion=full` ignora "Reduzir movimento".
+- Sem WebGL2, GPU por software ou `?q=off`: hero estático e Processo em lista editorial.
+- Código em `assets/js/film/`; geração do campo do pattern em `scripts/media/pattern-sdf.py` e `pattern-svg.mjs`.
+- QA: `scripts/qa/` (Playwright; roda sobre `dist/`).
 
 ---
 

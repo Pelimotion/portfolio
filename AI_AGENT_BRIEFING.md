@@ -1,6 +1,7 @@
 # AI AGENT BRIEFING — PELIMOTION
 **Carregado automaticamente via @import no CLAUDE.md de cada subprojeto.**
 **Versão:** 2.5 | **Última atualização:** 2026-09-15
+**Landing (2026-12-16):** filme v2 em produção; ver `STATUS.md` e `CLAUDE.md` (seção Filme v2).
 **Handoff Ativo (Gigantera):** Veja `gigantera/HANDOVER_NEXT_SESSION.md` para as 4 tarefas imediatas da próxima sessão.
 
 ---

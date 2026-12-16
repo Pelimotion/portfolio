@@ -5,10 +5,10 @@
 
 ## 📊 SNAPSHOT ATUAL
 
-**Data:** 2026-12-15
+**Data:** 2026-12-16
 **Projeto:** Pelimotion (Landing page + /bora + Admin + Ecossistema Global)
 **Status:** ✅ v2 (hero, Serviços, Processo) em produção como padrão desde 2026-12-16; v1 acessível por `?hero=v1&svc=v1&proc=v1`.
-**Próxima Ação:** Felipe revisa o hero "O gesto" na prévia (`?hero=v2`); depois revisa a prévia da Vercel (`?hero=v2&svc=v2&proc=v2&motion=full` e sem `motion=full`), responde D5–D8 e aprova a copy da seção 11 do roadmap; medir PageSpeed mobile na prévia; depois tornar v2 padrão.
+**Próxima Ação:** medir PageSpeed mobile em pelimotion.art; Felipe responde D5–D8 e aprova a copy da seção 11 do roadmap e as legendas do hero; depois remover a v1 (`hero-studio.js`, ramos v1 em `site.js`/`process.js`) se não for mais necessária.
 **Bloqueadores:** D5 (cidades), D6 (números do time), D7 (prazos), D8 (exemplo white label) — omitidos até a resposta.
 **Auth:** ✅ Unificado — Supabase Auth + `/shared/auth.js` + roles
 
@@ -28,16 +28,18 @@
 | CI / GitHub Actions | ✅ `.github/workflows/ci.yml` ativo validando build em push e PR | 2026-10-22 |
 | Painel admin (`/admin/`) | ✅ Auth Supabase + FFmpeg Bunny CDN + Código de produção limpo | 2026-10-22 |
 | Login unificado (`/login/`) | ✅ Funcional + Novo branding PLM_SIMBOLO | 2026-10-22 |
-| **Documentação Master** | ✅ `README.md`, `ARCHITECTURE.md`, `STANDARDS.md`, `STATUS.md`, `CLAUDE.md` atualizados | 2026-10-22 |
+| **Filme v2 (hero · Serviços · Processo)** | ✅ Padrão em produção; v1 via `?hero=v1&svc=v1&proc=v1` | 2026-12-16 |
+| **Documentação Master** | ✅ `README.md`, `ARCHITECTURE.md`, `STANDARDS.md`, `STATUS.md`, `CLAUDE.md` atualizados | 2026-12-16 |
 
 ---
 
 ## 📝 HISTÓRICO DE SESSÕES
 
-### 2026-12-16 — v2 publicado como padrão (merge na `main`)
+### 2026-12-16 — v2 publicado como padrão (merge na `main`) e documentação atualizada
 - [x] Felipe aprovou publicar: hero, Serviços e Processo v2 viram padrão (`?hero=v1`, `?svc=v1`, `?proc=v1` voltam à v1). D5–D8 seguem omitidos até a resposta.
 - [x] QA no padrão sem parâmetros: axe 0 (8 cenários); sem erros de console, exceto no Firefox no celular, que registra como "CORS" o cancelamento de um vídeo quando a rolagem pula (também acontece com a v1 e não afeta o site).
-**Arquivos:** `index.html`, `assets/js/flags.js`, `STATUS.md`.
+**Documentação:** `README.md`, `ARCHITECTURE.md`, `STANDARDS.md`, `CLAUDE.md`, roadmap e `AI_AGENT_BRIEFING.md` alinhados ao filme v2.
+**Arquivos:** `index.html`, `assets/js/flags.js`, docs, `STATUS.md`.
 
 ---
 

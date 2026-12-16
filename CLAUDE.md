@@ -15,7 +15,7 @@ Composto por subprojetos ativos coordenados sob um único domínio (`pelimotion.
 ## Subprojetos e Módulos Ativos
 | Rota / Pasta | Responsabilidade | Status | Documentação / Guia |
 |---|---|---|---|
-| `/` (raiz) | Landing page comercial, reel cinético e marcas atendidas | ESTÁVEL | `README.md` & `ARCHITECTURE.md` |
+| `/` (raiz) | Landing page comercial, filme 3D do hero (v2 "O gesto"), Trabalhos, Serviços, Processo e marcas atendidas | ESTÁVEL (v2 padrão desde 2026-12-16) | `README.md` & `ARCHITECTURE.md` |
 | `/bora` | Intake de briefing, Black Neumorphism e saída dupla (WhatsApp/Email) | PRODUÇÃO | `bora/index.html` & `README.md` |
 | `/portfolio` (`/v1`) | Catálogo de projetos e reprodução de alta fidelidade | ESTÁVEL | `legacy/V1/portfolio/` |
 | `/curriculum` | Dossiê de carreira executivo e capabilities de Felipe Conceição | ESTÁVEL | `Curriculum/index.html` |
@@ -37,6 +37,12 @@ Composto por subprojetos ativos coordenados sob um único domínio (`pelimotion.
 - **Deploy:** Vercel via push na branch `main`. Roteamento e headers configurados em `vercel.json` com payload restrito a ~17 MB.
 - **Autenticação & DB:** Supabase (PostgreSQL + RLS + Google OAuth / Email).
 - **Design Tokens:** `/design-tokens.json`.
+
+## Filme v2 (hero · Serviços · Processo)
+- Padrão em produção; a v1 volta com `?hero=v1`, `?svc=v1`, `?proc=v1`. `?motion=full` ignora "Reduzir movimento" (revisão).
+- Código: `assets/js/{flags,hero-film,services,process}.js` e `assets/js/film/*` (`hero-studio-v2.js` + `pattern-field.js` = hero; `process-story.js` = Processo). Three.js vendorizado em `assets/vendor/`.
+- Invariantes: máx. 2 contextos WebGL, H1 é o LCP, 1ª tela ≤ 260 KB, versão estática sem WebGL, movimento reduzido mantém o que o usuário comanda, temas claro/escuro, axe 0, sem erros de console.
+- QA: `npm run build` antes (o servidor de QA serve `dist/`); `PLM_QA_TOOLS=/Volumes/PLM_SSD_01/Cache/plm-qa node scripts/qa/check.mjs`. Plano completo: `.planning/docs/roadmap-filme-servicos-processo.md`.
 
 ## Convenções de Código
 - Commits: Conventional Commits (`feat:`, `fix:`, `perf:`, `docs:`, `refactor:`, `chore:`).

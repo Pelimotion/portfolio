@@ -109,6 +109,15 @@ chore:    tarefas de manutenção
 
 ---
 
+## 7b. Movimento & Filme v2
+
+- Curvas e durações vêm de `assets/js/motion.js` / `design-tokens.json` → `motion` (unidade 120 ms; curva Acento `cubic-bezier(0.88,0,0.12,1)`).
+- Toda animação precisa de versão para "Reduzir movimento": o que o usuário comanda (rolagem, cursor) continua; só saem respiro de câmera, poeira, grão e autoplay.
+- Novas versões visuais entram atrás de flag (`assets/js/flags.js`) e só viram padrão com prévia aprovada.
+- Antes de publicar: `npm run build`, axe 0 (claro/escuro), 0 erros de console, 1ª tela ≤ 260 KB, sem quadro vazio na rolagem (ida e volta).
+
+---
+
 ## 8. Roster Oficial de Marcas & Clientes
 Ao adicionar ou exibir clientes atendidos no portfólio, utilizar estritamente a grafia e capitalização oficial:
 - **Automotivo & Performance:** `BMW`, `Subaru`, `Hyundai`, `CAOA Tiggo`, `Motul`

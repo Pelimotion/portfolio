@@ -58,6 +58,18 @@ O módulo `/bora` (`pelimotion.art/bora`) atua como o ponto de intake qualificad
 
 ---
 
+## 2b. Filme v2 da Home (hero · Serviços · Processo)
+
+- **Flags** (`assets/js/flags.js` + classe no `<html>` posta no `<head>` antes da 1ª pintura): `hero/svc/proc` = `v2` (padrão) ou `v1`; `motion=full`.
+- **Hero** (`assets/js/film/hero-studio-v2.js`, motor em `engine.js`, piso em `pattern-field.js`): linha do tempo T (0..1) com inércia ligada à rolagem; campo de distância (SDF, HalfFloat, `assets/patterns/pattern01-sdf.webp`) gera relevo e normais; sem loops, tudo motivado por T.
+- **Passagem para Trabalhos:** função contínua da posição real da rolagem (ida = volta). As telas 3D usam o mesmo `<video>` dos cartões (`data-film`/`data-film-hold`; `work.js` não o pausa enquanto o filme o usa).
+- **Serviços** (`assets/js/services.js`) e **Processo** (`assets/js/film/process-story.js`, `brazil-dots.js`); `/bora?servico=` pré-marca o escopo.
+- **Orçamentos:** máx. 2 contextos WebGL; 1ª tela ≤ 260 KB; Three.js só baixa quando o filme inicia.
+- **API:** `api/upload-frame.js` e `api/bunny/scan.js` exigem sessão Supabase (admin/editor; scan só admin) via `api/_lib/auth.js`.
+- **QA:** `scripts/qa/` (zona morta, p95 de rolagem, peso, erros de console em Chromium/WebKit/Firefox) + axe.
+
+---
+
 ## 3. Módulo `/penumbra`: Web Bridge & Cockpit de Telemetria
 
 O subdiretório `/penumbra` fornece a interface web de monitoramento e controle para a engine áudio-reativa do estúdio (TouchDesigner + NDI Telemetry), permitindo controle em tempo real de:
