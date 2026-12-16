@@ -6,6 +6,7 @@ import { initReveals, initCounters, initSystemToggle, onFrame, prefersReducedMot
 import { initCursor } from './cursor.js';
 import { initHero } from './hero-film.js';
 import { initProcess } from './process.js';
+import { initServices } from './services.js';
 import { initWork } from './work.js';
 import { initSplits, initProximity, rollText } from './kinetic.js';
 
@@ -152,7 +153,7 @@ function afterLoadIdle(fn) {
 }
 
 function boot() {
-  [initSplits, initCursor, initNav, initMenu, initToggles, initSystemToggle, initWork, initRoster, initClock, initYear, initProcess,
+  [initSplits, initCursor, initNav, initMenu, initToggles, initSystemToggle, initWork, initRoster, initClock, initYear, initProcess, initServices,
     () => afterLoadIdle(initHero), () => initCounters(), () => initReveals(), initProximity].forEach(safe);
   document.documentElement.classList.add('js-ready');
 }

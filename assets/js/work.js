@@ -46,7 +46,7 @@ function initAmbient(videos) {
       target.dataset.inView = isIntersecting ? '1' : '';
       if (isIntersecting) {
         if (ambientAllowed() && !target.dataset.skimming) safePlay(target);
-      } else if (!target.paused) {
+      } else if (!target.paused && !target.dataset.filmHold) {   // o filme do hero ainda usa este vídeo
         target.pause();
       }
     });

@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="pt" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Lab — 5 aplicações · Pelimotion</title>
+<link rel="preload" href="/assets/fonts/instrument-serif-italic-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face { font-family: 'Space Grotesk'; font-weight: 300 700; src: url(/assets/fonts/space-grotesk-latin.woff2) format('woff2'); }
+@font-face { font-family: 'Instrument Serif'; font-weight: 400; src: url(/assets/fonts/instrument-serif-latin.woff2) format('woff2'); }
+@font-face { font-family: 'Instrument Serif'; font-style: italic; font-weight: 400; src: url(/assets/fonts/instrument-serif-italic-latin.woff2) format('woff2'); }
+body { margin: 0; background: #0a0a0a; color: #e7e3dc; font: 14px/1.5 'Space Grotesk', system-ui, sans-serif; padding: 24px; }
+h1 { font-weight: 400; font-size: 22px; margin: 0 0 6px; }
+p { color: rgba(231,227,220,.6); margin: 0 0 18px; max-width: 70ch; }
+.bar { display: flex; gap: 8px; align-items: center; margin-bottom: 22px; flex-wrap: wrap; }
+button { font: inherit; background: none; color: inherit; border: 1px solid rgba(231,227,220,.3); padding: 6px 12px; cursor: pointer; }
+button[aria-pressed="true"] { background: #e7e3dc; color: #0a0a0a; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 22px; align-items: start; }
+figure { margin: 0; }
+figure.wide { grid-column: 1 / -1; }
+canvas { width: 100%; height: auto; display: block; background: #111; }
+figcaption { margin-top: 8px; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: rgba(231,227,220,.6); }
+#beat { font-variant-numeric: tabular-nums; margin-left: 12px; color: rgba(231,227,220,.6); }
+</style>
+</head>
+<body>
+<h1>Uma marca, cinco usos, o mesmo compasso</h1>
+<p>Página de teste (Fase 4.1). Cada tela é desenhada ao vivo; todas leem o mesmo metrônomo. Troque o temperamento: as cinco mudam juntas. Mova o cursor sobre o painel LED.</p>
+<div class="bar" role="group" aria-label="Temperamento">
+  <button data-t="precisa" aria-pressed="true">Precisa</button>
+  <button data-t="fluida" aria-pressed="false">Fluida</button>
+  <button data-t="energica" aria-pressed="false">Enérgica</button>
+  <button id="lang" aria-pressed="false">EN</button>
+  <span id="beat">1 · 2 · 3 · 4</span>
+</div>
+<div class="grid">
+  <figure class="wide"><canvas data-app="led"></canvas><figcaption>21:9 · Palco · LED</figcaption></figure>
+  <figure><canvas data-app="tv"></canvas><figcaption>16:9 · Ident · assinatura</figcaption></figure>
+  <figure><canvas data-app="stories"></canvas><figcaption>9:16 · Social · tipografia</figcaption></figure>
+  <figure><canvas data-app="feed"></canvas><figcaption>1:1 · Motion kit</figcaption></figure>
+  <figure><canvas data-app="ui"></canvas><figcaption>UI · Interface</figcaption></figure>
+</div>
+<script type="module">
+import { APPS, drawApp } from '/assets/js/film/apps.js';
+import { TEMPS } from '/assets/js/film/hero-studio.js';
+const cvs = [...document.querySelectorAll('canvas[data-app]')].map((c) => {
+  const [w, h] = APPS[c.dataset.app].size;
+  c.width = w; c.height = h;
+  return { c, ctx: c.getContext('2d'), id: c.dataset.app };
+});
+const st = { temp: 'precisa', L: 'pt', px: 0, py: 0, clock: 0, beatN: 0 };
+document.querySelectorAll('[data-t]').forEach((b) => b.addEventListener('click', () => {
+  st.temp = b.dataset.t;
+  document.querySelectorAll('[data-t]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+}));
+document.getElementById('lang').addEventListener('click', (e) => { st.L = st.L === 'pt' ? 'en' : 'pt'; e.target.setAttribute('aria-pressed', String(st.L === 'en')); });
+addEventListener('pointermove', (e) => { st.px = e.clientX / innerWidth * 2 - 1; st.py = -(e.clientY / innerHeight * 2 - 1); });
+const beatEl = document.getElementById('beat');
+let last = performance.now(), t = 0;
+const params = new URLSearchParams(location.search);
+const fixed = params.has('bar') ? +params.get('bar') : null;     // ?bar=0.5 congela (capturas)
+await document.fonts.ready;
+function frame(now) {
+  const dt = Math.min(0.05, (now - last) / 1000); last = now; t += dt;
+  st.clock += dt / TEMPS[st.temp].period;
+  while (st.clock >= 1) { st.clock -= 1; st.beatN++; }
+  let beat = st.beatN % 4, ph = st.clock;
+  if (fixed !== null) { beat = Math.floor(fixed * 4) % 4; ph = (fixed * 4) % 1; }
+  const s = { beat, ph, bar: (beat + ph) / 4, temp: st.temp, px: st.px, py: st.py, L: st.L };
+  for (const v of cvs) drawApp(v.id, v.ctx, v.c.width, v.c.height, s, t);
+  beatEl.textContent = [1, 2, 3, 4].map((n) => (n === beat + 1 ? `[${n}]` : n)).join(' · ');
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>

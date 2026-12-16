@@ -36,13 +36,14 @@ export const TEMPS = {
 };
 
 const CDN = 'https://pelimotion-portfolio.b-cdn.net/';
-/* telas: tamanho do conteúdo (mundo), posição [x, z, giro] por layout (d = desktop, m = retrato), mídia real do portfólio */
+/* telas: tamanho do conteúdo (mundo), posição [x, z, giro] por layout (d = desktop, m = retrato), mídia real do portfólio
+   (t = segundo da capa _cover-v1: o vídeo começa no mesmo quadro, sem pulo) */
 const SCREENS = [
-  { id: 'tv', w: 3.2, h: 1.8, href: '/portfolio/suzano', file: 'Suzano/SUZANO_LETRAS_QUE_TRANSFORMAM_ALTA2', feed: { fov: 30, o: [0.28, 0.1, 1.7], l: [0, -0.02, 0] }, d: [0.9, -2.6, -0.04], m: [-0.35, -2.7, 0.06] },
-  { id: 'stories', w: 1.12, h: 2.0, href: '/portfolio/funky-room', file: 'Funky%20Room/FUNKY%20ROOM%203%20-%20OVERVIEW', feed: { fov: 36, o: [-0.5, -0.1, 0.62], l: [-0.22, 0.02, 0] }, d: [4.0, -1.5, -0.3], m: [1.65, -1.6, -0.35] },
-  { id: 'feed', w: 1.3, h: 1.3, href: '/portfolio/isla', file: 'lsla/MANIFESTO/ISLA%20-%20AFTERMOVIE%20FINAL', feed: { fov: 34, o: [0.62, 0.95, 0.85], l: [0.02, -0.12, 0] }, d: [-1.75, -1.0, 0.3], m: null },
+  { id: 'tv', w: 3.2, h: 1.8, href: '/portfolio/suzano', file: 'Suzano/SUZANO_LETRAS_QUE_TRANSFORMAM_ALTA2', t: 56.5, feed: { fov: 30, o: [0.28, 0.1, 1.7], l: [0, -0.02, 0] }, d: [0.9, -2.6, -0.04], m: [-0.35, -2.7, 0.06] },
+  { id: 'stories', w: 1.12, h: 2.0, href: '/portfolio/funky-room', file: 'Funky%20Room/FUNKY%20ROOM%203%20-%20OVERVIEW', t: 16.4, feed: { fov: 36, o: [-0.5, -0.1, 0.62], l: [-0.22, 0.02, 0] }, d: [4.0, -1.5, -0.3], m: [1.65, -1.6, -0.35] },
+  { id: 'feed', w: 1.3, h: 1.3, href: '/portfolio/isla-playa', file: 'lsla/MANIFESTO/ISLA%20-%20AFTERMOVIE%20FINAL', t: 38.6, feed: { fov: 34, o: [0.62, 0.95, 0.85], l: [0.02, -0.12, 0] }, d: [-1.75, -1.0, 0.3], m: null },
   { id: 'ui', w: 0.74, h: 0.74, href: '/bora', file: null, d: [5.35, -0.3, -0.5], m: null },
-  { id: 'led', w: 8.4, h: 3.15, href: '/portfolio/bmw', file: 'BMW/BMW_MY%20APP', feed: { fov: 15, o: [0.7, -0.13, 4.8], l: [0.04, 0.02, 0] }, d: [1.5, -6.4, 0], m: null },
+  { id: 'led', w: 8.4, h: 3.15, href: '/portfolio/bmw', file: 'BMW/BMW_MY%20APP', t: 101.0, feed: { fov: 15, o: [0.7, -0.13, 4.8], l: [0.04, 0.02, 0] }, d: [1.5, -6.4, 0], m: null },
 ];
 
 const conn = navigator.connection;
@@ -145,7 +146,7 @@ export function createHeroFilm(engine, { sound, onTick, tags = {} }) {
       x.fillStyle = '#e7e3dc'; x.fill(new Path2D(MARK_D));
       const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; mat.map = t; mat.color.setHex(0xffffff);
     } else if (cfg.file) {
-      loader.load(`${CDN}${cfg.file}.jpg`, (t) => {
+      loader.load(`${CDN}${cfg.file}_cover-v1-720.jpg`, (t) => {
         t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4;
         cover(t, t.image.width / t.image.height, s.aspect);
         if (!s.video?.vtex) { mat.map = t; mat.needsUpdate = true; }
@@ -227,7 +228,7 @@ export function createHeroFilm(engine, { sound, onTick, tags = {} }) {
     const v = document.createElement('video');
     v.crossOrigin = 'anonymous'; v.muted = true; v.loop = true; v.playsInline = true; v.preload = 'auto';
     v.setAttribute('muted', ''); v.setAttribute('playsinline', '');
-    v.src = `${CDN}${s.cfg.file}_preview.mp4`;
+    v.src = `${CDN}${s.cfg.file}_preview.mp4${s.cfg.t ? `#t=${s.cfg.t}` : ''}`;   // começa no quadro da capa
     s.video = v;
     v.addEventListener('loadeddata', () => {
       const t = new THREE.VideoTexture(v);

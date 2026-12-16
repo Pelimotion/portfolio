@@ -5,8 +5,11 @@
  * a home mostra o hero estático e nada do filme é baixado.
  */
 import { ease, seg, prefersReducedMotion, lang } from './motion.js';
+import { flag } from './flags.js';
 
 const root = document.documentElement;
+// ?hero=v2 → "O traço" (assets/js/film/hero-studio-v2.js). A classe hero-v2 já foi posta no <head>.
+const VERSION = flag('hero') === 'v2' ? '2' : '1';
 const pad = (n) => String(n).padStart(2, '0');
 const SHOT_NAMES = [
   { pt: 'Abertura', en: 'Opening' }, { pt: 'Posição', en: 'Position' }, { pt: 'Ideia', en: 'Idea' },
@@ -23,15 +26,21 @@ export async function initHero() {
   if (reduced) root.classList.add('reduced-motion');
 
   const [{ detectTier, createEngine }, studio, { createSound }] = await Promise.all([
-    import('./film/engine.js'), import('./film/hero-studio.js'), import('./film/sound.js'),
+    import('./film/engine.js'), VERSION === '2' ? import('./film/hero-studio-v2.js') : import('./film/hero-studio.js'), import('./film/sound.js'),
   ]).catch((err) => { console.error('[hero] módulos do filme falharam', err); return []; });
   const tier = studio ? detectTier() : 0;
   if (!tier) { root.classList.add('no-film'); return; }
   const { createHeroFilm, HERO_SHOTS, FILM_SECONDS, FINALE } = studio;
+  const NAMES = studio.SHOT_NAMES || SHOT_NAMES;
+  const UI_OUT = studio.UI_OUT ?? 2;              // v2: legendas e barra saem durante a cascata
+  const EXIT = studio.TIMELINE?.exit;
+  const V2 = VERSION === '2';
+  const { STAGE_OUT, SNAPS } = studio;
 
   const title = document.getElementById('hf-title');
-  const subs = [...stage.querySelectorAll('.hf-sub-item')];
-  const chs = [...stage.querySelectorAll('.hf-ch')];
+  const mine = (el) => !el.dataset.v || el.dataset.v === VERSION;
+  const subs = [...stage.querySelectorAll('.hf-sub-item')].filter(mine);
+  const chs = [...stage.querySelectorAll('.hf-ch')].filter(mine);
   const hudSc = document.getElementById('hf-sc');
   const hudTc = document.getElementById('hf-tc');
   const hudTemp = document.getElementById('hf-temp');
@@ -61,7 +70,7 @@ export async function initHero() {
   const setShotUi = (shot) => {
     lastShot = shot;
     const L = lang();
-    hudSc.textContent = `SC ${pad(shot + 1)} · ${SHOT_NAMES[shot][L]}`;
+    hudSc.textContent = `SC ${pad(shot + 1)} · ${NAMES[shot][L]}`;
     chs.forEach((c) => { if (+c.dataset.shot === shot) c.setAttribute('aria-current', 'step'); else c.removeAttribute('aria-current'); });
   };
   document.addEventListener('plm:lang', () => { if (lastShot >= 0) setShotUi(lastShot); });
@@ -70,9 +79,16 @@ export async function initHero() {
     const out = ease.move(seg(T, 0.012, 0.05));
     stage.style.setProperty('--out', out.toFixed(4));
     title.classList.toggle('is-gone', out > 0.98);
-    stage.style.setProperty('--fade', ease.move(seg(T, FINALE, 0.05)).toFixed(4));
+    if (V2) {
+      // v2: legendas e barra saem antes do corte; o estúdio vira a página e os cartões de Trabalhos assumem
+      stage.style.setProperty('--fade', ease.move(seg(T, UI_OUT - 0.03, 0.03)).toFixed(4));
+      stage.style.setProperty('--exit', ease.move(seg(T, UI_OUT - 0.02, 0.03)).toFixed(4));
+      stage.style.setProperty('--stage-out', ease.move(seg(T, STAGE_OUT[0], STAGE_OUT[1])).toFixed(4));
+    } else {
+      stage.style.setProperty('--fade', ease.move(seg(T, EXIT ? EXIT[0] : FINALE, 0.05)).toFixed(4));
+    }
     // depois do corte final a legenda vira o cartão de encerramento (fica até a passagem para os Trabalhos)
-    const sub = T < 0.04 ? -1 : T >= FINALE ? subs.length - 1 : shot;
+    const sub = T < 0.04 || T >= UI_OUT ? -1 : T >= FINALE ? subs.length - 1 : shot;
     if (sub !== lastSub) { lastSub = sub; subs.forEach((s, k) => s.classList.toggle('is-on', k === sub)); }
     if (shot !== lastShot) setShotUi(shot);
     hudTc.textContent = timecode(T);
@@ -92,7 +108,7 @@ export async function initHero() {
   let engine, hero;
   try {
     engine = await createEngine({ canvas, stage, pin, tier });
-    hero = createHeroFilm(engine, { sound, onTick: ui, tags });
+    hero = await createHeroFilm(engine, { sound, onTick: ui, tags });
   } catch (err) {
     console.error('[hero] filme indisponível, mantendo hero estático', err);
     root.classList.add('no-film');
@@ -123,6 +139,28 @@ export async function initHero() {
   });
   const snd = document.getElementById('hf-snd');
   snd?.addEventListener('click', () => snd.setAttribute('aria-pressed', String(sound.toggle())));
+
+  /* v2: pontos de repouso — quando a rolagem para a poucos passos de um quadro de leitura, assenta nele.
+     Só perto (±2,2% do filme), nunca no topo, nunca durante um toque; ?snap=0 desliga (testes). */
+  if (V2 && SNAPS?.length && new URLSearchParams(location.search).get('snap') !== '0') {
+    let timer = 0, touching = false, settling = false;
+    addEventListener('touchstart', () => { touching = true; }, { passive: true });
+    addEventListener('touchend', () => { touching = false; arm(); }, { passive: true });
+    const settle = () => {
+      if (touching || settling) return;
+      const range = pin.offsetHeight - window.innerHeight;
+      const T = (window.scrollY - filmTop()) / range;
+      if (T < 0.03 || T > 0.8) return;
+      let best = null;
+      for (const s of SNAPS) if (Math.abs(s - T) < 0.022 && (best === null || Math.abs(s - T) < Math.abs(best - T))) best = s;
+      if (best === null || Math.abs(best - T) * range < 6) return;
+      settling = true;
+      window.scrollTo({ top: filmTop() + best * range, behavior: reduced ? 'auto' : 'smooth' });
+      setTimeout(() => { settling = false; }, 700);
+    };
+    function arm() { clearTimeout(timer); timer = setTimeout(settle, 180); }
+    addEventListener('scroll', () => { if (!settling) arm(); }, { passive: true });
+  }
 
   await engine.start();
   root.classList.add('film-ready');
