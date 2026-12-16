@@ -1,7 +1,7 @@
 /**
  * Filme do hero v2 — "O gesto".  (?hero=v2 até a aprovação; v1 segue em hero-studio.js)
  * O pattern é o conjunto de todos os gestos da marca; o símbolo é o gesto escolhido entre eles.
- * Uma ideia só, do começo ao fim; o vermelho aparece uma única vez, no tempo da escolha.
+ * Uma ideia só, do começo ao fim; o vermelho é o gesto: só aparece desenhando (trim path), nunca piscando.
  *
  *   SC 01  Impressão   o pattern fiel ao original, em relevo, parado. Quem se mexe é a luz rasante (cursor).
  *                      Câmera zenital, teleobjetiva: a marca como superfície impressa.
@@ -11,8 +11,10 @@
  *   SC 03  Relevo      o traço ganha volume e o símbolo se ergue pela linha de base. A câmera é consequência:
  *                      acompanha a subida, desce em arco até 3/4 baixo e abre a lente (22° → 34°): o plano
  *                      gráfico vira espaço.
- *   SC 04  Compasso    sem loop: a cada tempo uma luz percorre o traço do símbolo (o gesto sendo tocado); o corpo
- *                      responde ao cursor com mola. O temperamento muda a velocidade e a curva da luz.
+ *   SC 04  Compasso    o gesto tocado: um trecho vermelho percorre os traços de caneta do símbolo em sequência
+ *                      (sai de um, entra no seguinte; nunca pinta o símbolo inteiro), com uma luz na ponta. Entra
+ *                      desenhando assim que a cena começa e anda com o tempo e com a rolagem. O corpo responde ao
+ *                      cursor com mola. O temperamento muda a velocidade, a curva e o comprimento do trecho.
  *   SC 05  Telas       a câmera recua e as peças reais sobem do piso, uma por vez, atrás do símbolo.
  *   SC 06  Corte       o estúdio vira a cor da página, o símbolo volta para dentro do piso, as três telas 16:9 se
  *                      alinham e pousam exatamente nos três primeiros cartões de Trabalhos (corte casado).
@@ -21,21 +23,22 @@
  * Todos os tempos vivem em TIMELINE (fonte única: hero-film.js lê daqui).
  */
 import { ease, seg, clamp, lerp } from '../motion.js';
-import { sampleOutline, MARK_DEPTH } from './targets.js';
+import { MARK_DEPTH } from './targets.js';
 import { MARK } from '../mark.js';
 import { S, H, K, RED, markGeometry, buildStudio, floorBlob } from './studio.js';
 import { createPatternField, markSdf } from './pattern-field.js';
+import { createMarkTrim } from './mark-trim.js';
 import { yieldToMain } from './engine.js';
 
 /** fonte única dos tempos do filme (T = agulha da rolagem, 0..1) */
 export const TIMELINE = {
   dissolve: [0.10, 0.11],      // [início, duração] — fora do círculo os traços secam
   morph: [0.13, 0.085],        // dentro, o campo vira o símbolo
-  push: [0.09, 0.16],          // câmera se aproxima (zenital)
-  grow: [0.255, 0.035],        // o traço ganha volume
-  stand: [0.285, 0.115],       // o símbolo se ergue
-  rise: [0.272, 0.16],         // a câmera acompanha a subida
-  rhythm: [0.42, 0.04],        // a luz começa a percorrer o traço
+  push: [0.09, 0.145],         // câmera se aproxima (zenital)
+  grow: [0.232, 0.03],         // o traço ganha volume
+  stand: [0.255, 0.085],       // o símbolo se ergue
+  rise: [0.245, 0.11],         // a câmera acompanha a subida
+  rhythm: [0.318, 0.03],       // o gesto começa a ser tocado (trim path), ainda no fim da subida
   pull: [0.565, 0.11],         // recuo que revela
   screens: [0.60, 0.15],       // as telas sobem do piso (escalonadas)
   uiOut: 0.78,                 // legendas e barra saem
@@ -47,9 +50,9 @@ export const TIMELINE = {
 };
 export const HERO_SHOTS = [
   { id: 'impressao', start: 0, end: 0.12 },
-  { id: 'escolha', start: 0.12, end: 0.26 },
-  { id: 'relevo', start: 0.26, end: 0.44 },
-  { id: 'compasso', start: 0.44, end: 0.58 },
+  { id: 'escolha', start: 0.12, end: 0.235 },
+  { id: 'relevo', start: 0.235, end: 0.325 },
+  { id: 'compasso', start: 0.325, end: 0.58 },
   { id: 'telas', start: 0.58, end: 0.79 },
   { id: 'corte', start: 0.79, end: 1.0 },
 ];
@@ -58,17 +61,20 @@ export const SHOT_NAMES = [
   { pt: 'Compasso', en: 'Beat' }, { pt: 'Telas', en: 'Screens' }, { pt: 'Trabalhos', en: 'Work' },
 ];
 /** pontos de repouso da rolagem (encaixe suave por proximidade): cada cena tem um quadro que se lê parado */
-export const SNAPS = [0.065, 0.236, 0.432, 0.51, 0.752];
+export const SNAPS = [0.065, 0.222, 0.365, 0.47, 0.752];
 export const FILM_SECONDS = 48;
 export const FINALE = 2;                 // sem cartão de encerramento: o site assume
 export const UI_OUT = TIMELINE.uiOut;
 export const STAGE_OUT = TIMELINE.stageOut;
 
+/** period = s por tempo; step = quanto do gesto o trecho anda por tempo; len = comprimento do trecho (fração do gesto) */
 export const TEMPS = {
-  precisa: { period: 1.0 },
-  fluida: { period: 1.9 },
-  energica: { period: 0.5 },
+  precisa: { period: 1.0, step: 0.2, len: 0.14 },
+  fluida: { period: 1.9, step: 0.32, len: 0.26 },
+  energica: { period: 0.5, step: 0.11, len: 0.085 },
 };
+/** quanto do gesto a rolagem percorre ao longo do Compasso (rolar rápido = o traço corre junto) */
+const TRIM_SCROLL = 1.6;
 
 /** enquadramento zenital (o SVG da primeira pintura usa a mesma conta) */
 export const ZENITH = { fov: 22, vhLandscape: 5, vhPortrait: 7, pattern: 13 };
@@ -156,20 +162,15 @@ export async function createHeroFilm(engine, { sound, onTick }) {
   const pivot = new THREE.Group(); pivot.add(body);
   const markGroup = new THREE.Group(); markGroup.add(pivot);
   const markAO = floorBlob(THREE, { opacity: 0 });
-  scene.add(markGroup, markAO);
+  const pool3 = floorBlob(THREE, { additive: true, color: 0xffd9b8, opacity: 0 });   // foco quente rebatido (só escuro)
+  scene.add(markGroup, markAO, pool3);
   const thick = (MARK_DEPTH * MARK.w + 14) * K;            // espessura do volume (m, antes da escala G)
 
-  // a luz que percorre o traço (filha do pivô: acompanha o símbolo de pé)
-  const outline = sampleOutline(720);
-  const glint = new THREE.PointLight(0xfff1e2, 0, 1.4, 2);
+  // o gesto tocado: trim path vermelho sobre a face + uma luz na ponta (filhos do pivô: acompanham o símbolo de pé)
+  const trim = createMarkTrim(THREE, { S, H, color: RED, clip: floorClip });
+  pivot.add(trim.mesh);
+  const glint = new THREE.PointLight(0xff8a66, 0, 1.4, 2);
   pivot.add(glint);
-  const glintAt = (u, out) => {
-    const n = outline.length / 2;
-    const f = ((u % 1) + 1) % 1 * n;
-    const i = Math.floor(f) % n, j = (i + 1) % n, a = f - Math.floor(f);
-    out.set(lerp(outline[i * 2], outline[j * 2], a) * S, lerp(outline[i * 2 + 1], outline[j * 2 + 1], a) * S + H / 2, thick + 0.16);
-    return out;
-  };
 
   await yieldToMain();
   /* ── SC 05–06: as telas (trabalhos reais) ── */
@@ -201,6 +202,24 @@ export async function createHeroFilm(engine, { sound, onTick }) {
     return s;
   });
   const screenFaces = screens.map((s) => s.face);
+  // a cor de cada peça rebate no piso: média do quadro atual (4×4 px), uma tela a cada 1/4 s
+  const avgCv = document.createElement('canvas'); avgCv.width = avgCv.height = 4;
+  const avgCx = avgCv.getContext('2d', { willReadFrequently: true });
+  const _hsl = { h: 0, s: 0, l: 0 };
+  let avgNext = 0, avgI = 0;
+  function sampleAvg(s) {
+    const src = s.video && s.video.readyState >= 2 ? s.video : s.cover?.image;
+    if (!src || s.avgOff) return;
+    try {
+      avgCx.drawImage(src, 0, 0, 4, 4);
+      const d = avgCx.getImageData(0, 0, 4, 4).data;
+      let r = 0, g = 0, b = 0;
+      for (let i = 0; i < 64; i += 4) { r += d[i]; g += d[i + 1]; b += d[i + 2]; }
+      s.avg.setRGB(r / 4080, g / 4080, b / 4080, THREE.SRGBColorSpace).getHSL(_hsl);
+      s.avg.setHSL(_hsl.h, Math.min(1, _hsl.s * 1.25), clamp(_hsl.l, 0.35, 0.6));
+    } catch { s.avgOff = true; }   // sem CORS: fica no branco quente
+  }
+  screens.forEach((s) => { s.avg = new THREE.Color(0xfff0e2); });
   const setMap = (s, tex) => {
     if (s.showing === tex) return;
     s.showing = tex; s.mat.map = tex; s.mat.needsUpdate = true;
@@ -330,7 +349,7 @@ export async function createHeroFilm(engine, { sound, onTick }) {
   if (document.fonts?.ready) document.fonts.ready.then(measureClear);
 
   /* ── estado ── */
-  const st = { temp: 'precisa', clock: 0, beatN: 0, kick: 0, shot: -1, hov: null, videosOn: false, shift: NaN, fov: 0, rotY: 0, velY: 0, rotX: 0, velX: 0, cards: false };
+  const st = { temp: 'precisa', clock: 0, beatN: 0, trimN: 0, trimOn: false, kick: 0, shot: -1, hov: null, videosOn: false, shift: NaN, fov: 0, rotY: 0, velY: 0, rotX: 0, velX: 0, cards: false };
   const cp = new THREE.Vector3(), cl = new THREE.Vector3(), fp = new THREE.Vector3(), gp = new THREE.Vector3();
   const q1 = new THREE.Quaternion(), e1 = new THREE.Euler(), v3 = new THREE.Vector3(), fwd = new THREE.Vector3();
   const ray = new THREE.Raycaster();
@@ -341,6 +360,7 @@ export async function createHeroFilm(engine, { sound, onTick }) {
     bodyMat.roughness = rig.light ? 0.3 : 0.34;
     bodyMat.clearcoat = rig.light ? 0.8 : 0.6;
     field.mat.color.setHex(p.ink);
+    trim.mat.emissiveIntensity = rig.light ? 0.3 : 0.06;   // no laqueado preto a cor precisa de mais luz própria
     screens.forEach((s) => s.slabMat.color.setHex(rig.light ? 0x1a1a19 : 0x0e0e0e));
     readPageBg();
   };
@@ -351,7 +371,7 @@ export async function createHeroFilm(engine, { sound, onTick }) {
     if (!v && secEl) { st.hm = st.hh = undefined; secEl.style.removeProperty('--hand-m'); secEl.style.removeProperty('--hand-h'); }
   };
 
-  const beat = () => { st.beatN++; st.clock = 0; st.kick = 1; };
+  const beat = () => { st.beatN++; st.trimN++; st.clock = 0; st.kick = 1; };
 
   engine.update = ({ time, dt, T, vel, pointer }) => {
     const tp = TEMPS[st.temp];
@@ -432,19 +452,28 @@ export async function createHeroFilm(engine, { sound, onTick }) {
       markAO.scale.set(Ws * 1.08, lerp(Hs, 0.55, sp) * 1.15, 1);
       markAO.material.opacity = (rig.light ? 0.32 : 0.6) * growP * (1 - sinkP) * (1 - stageOut);
     }
-    // a luz percorre o traço: 1/8 do contorno por tempo, com a curva do temperamento
+    // o gesto tocado: o trecho anda um passo por tempo (curva do temperamento) e também com a rolagem.
+    // Entra desenhando a partir do começo do gesto assim que a cena começa (sem esperar o metrônomo);
+    // na saída (recuo das Telas) a cauda alcança a ponta e o trecho some desenhando.
     {
-      let u;
-      if (reduced) u = clamp((T - TIMELINE.rhythm[0]) / (TIMELINE.pull[0] + TIMELINE.pull[1] - TIMELINE.rhythm[0]), 0, 1) * 2;
-      else {
+      const r0 = TIMELINE.rhythm[0];
+      if (T >= r0 && !st.trimOn) { st.trimOn = true; st.trimN = 0; st.clock = 0; st.kick = 1; }
+      else if (T < r0 - 0.004 && st.trimOn) st.trimOn = false;
+      const Lt = trim.total;
+      let head = Math.max(0, T - r0) / (TIMELINE.pull[0] - r0) * TRIM_SCROLL * Lt;
+      if (!reduced && st.trimOn) {
         const ph = clamp(st.clock, 0, 1);
         const f = st.temp === 'fluida' ? ph : st.temp === 'energica' ? ease.enter(clamp(ph / 0.3, 0, 1)) : ease.accent(clamp(ph / 0.7, 0, 1));
-        u = (st.beatN + f) / 8;
+        head += (st.trimN + f) * tp.step * Lt;
       }
-      glintAt(u, gp);
-      glint.position.copy(gp);
-      glint.distance = 1.6;
-      glint.intensity = rhythm * (1 - pullP * 0.6) * (1 - stageOut) * (rig.light ? 1.6 : 2.6) * (0.85 + 0.3 * st.kick) * sp;
+      const outK = 1 - ease.move(seg(T, TIMELINE.pull[0], TIMELINE.pull[1] * 0.45));
+      const len = st.trimOn ? Math.min(head, tp.len * Lt) * outK * (1 - stageOut) : 0;
+      trim.set(head, body.visible && sp > 0.4 ? len : 0);
+      trim.mesh.position.z = thick * Math.max(0.02, growP * (1 - sinkP)) + 0.004;
+      trim.pointAt(head, gp);
+      glint.position.set(gp.x, gp.y, thick + 0.16);
+      glint.distance = 1.8;
+      glint.intensity = (trim.mesh.visible ? 1 : 0) * Math.min(1, len / (0.05 * Lt)) * (1 - stageOut) * (rig.light ? 1.6 : 1.2) * (0.85 + 0.3 * st.kick) * sp;
       glint.visible = glint.intensity > 0.01;
     }
 
@@ -482,6 +511,11 @@ export async function createHeroFilm(engine, { sound, onTick }) {
     const sr = engine.stage.getBoundingClientRect();
     screenClip.constant = flyP > 0 ? 100 : 0.0005;
     const rowK = lay.mobile ? 'm' : 'd';
+    if (time > avgNext) {
+      avgNext = time + 0.25;
+      const vs = screens.filter((s) => s.g.visible && s.mat.map);
+      if (vs.length) sampleAvg(vs[avgI++ % vs.length]);
+    }
     screens.forEach((s, idx) => {
       const [t0, dur] = TIMELINE.screens;
       const on = s.enabled ? ease.move(seg(T, t0 + idx * (dur - 0.05) / 4, 0.05)) : 0;
@@ -535,7 +569,8 @@ export async function createHeroFilm(engine, { sound, onTick }) {
       s.spill.position.set(bx + Math.sin(yaw) * 1.05, 0.004, bz + Math.cos(yaw) * 1.05);
       s.spill.rotation.z = yaw;
       s.spill.scale.set(s.cfg.w * 1.6, 1.9, 1);
-      s.spill.material.opacity = rig.light || !s.mat.map ? 0 : 0.08 * vis * (1 - stageOut);
+      s.spill.material.color.lerp(s.avg, 1 - Math.exp(-dt * 3));
+      s.spill.material.opacity = !s.mat.map ? 0 : (rig.light ? 0.05 : 0.2) * vis * (1 - stageOut) * (1 - fly);
       if (s.video && reduced && s.video.duration && fly === 0) {
         const target = clamp((T - 0.6) / 0.2, 0, 1) * s.video.duration * 0.95;
         if (Math.abs(s.video.currentTime - target) > 0.05) s.video.currentTime = target;
@@ -557,10 +592,31 @@ export async function createHeroFilm(engine, { sound, onTick }) {
     const lx = lerp(0, 0.8, pullP) * (1 - frontP);
     key.position.set(lx + Math.sin(az) * Math.cos(el) * Rr, Math.sin(el) * Rr, Math.cos(az) * Math.cos(el) * Rr * 0.75);
     key.target.position.set(lx, 0, -0.5);
-    key.angle = lerp(0.62, 0.42, riseP);
-    key.intensity = P.key * lerp(0.9, 1, riseP) * (1 - 0.7 * stageOut);
+    // claro-escuro: na Escolha a luz se fecha como uma íris sobre o que foi escolhido (o resto do piso escurece);
+    // de pé, o símbolo fica num foco recortado, com o piso caindo para o escuro em volta (o branco vira o ponto mais claro).
+    // O recuo das Telas reabre um pouco a luz. Chave quente (tungstênio), contraluz fria: cor sem pôr cor.
+    const pool = 1 - 0.55 * pullP;
+    key.angle = lerp(lerp(0.62, 0.4, dissP), lerp(0.3, 0.42, pullP), riseP);
+    key.penumbra = lerp(1, 0.72, Math.max(dissP, riseP) * pool);
+    key.intensity = P.key * lerp(0.9, 1.08, riseP) * (1 - 0.7 * stageOut);
+    key.color.setHex(0xfff3e8).lerp(_c1.setHex(0xffe1c2), (rig.light ? 0.4 : 1) * riseP * (1 - stageOut));
+    rim.color.setHex(0xdfe6ff).lerp(_c1.setHex(0xcfdcff), 0.5 * riseP * (1 - stageOut));
     rim.intensity = P.rim * (0.25 + 0.75 * sp) * (1 - stageOut);
-    hemi.intensity = lerp(P.hemi * (rig.light ? 1.5 : 3.2), P.hemi, riseP) * (1 - 0.5 * stageOut);
+    // o piso escurece com a íris e fica escuro em volta do símbolo; um foco quente rebatido marca o lugar dele
+    {
+      const deep = rig.light ? 0.86 : 0.42;
+      const floorK = lerp(lerp(1, rig.light ? 0.9 : 0.55, dissP), lerp(deep, rig.light ? 0.95 : 0.72, pullP), riseP);
+      stageMat.color.setHex(P.cyc).multiplyScalar(lerp(floorK, 1, stageOut));
+      // o que clareia o piso de lado é o reflexo do ambiente (rasante), não a cor: ele também baixa no foco
+      stageMat.envMapIntensity = rig.light ? 1 : lerp(1, lerp(0.3, 0.7, pullP), riseP * (1 - stageOut));
+      const Ws = S * lay.G;
+      pool3.visible = !rig.light && stageOut < 1 && dissP > 0;
+      pool3.position.set(0, 0.002, lay.symZ * lerp(0, 0.35, riseP));
+      pool3.scale.set(Ws * lerp(1.5, 1.9, riseP), Ws * lerp(1.0, 0.95, riseP), 1);
+      pool3.material.opacity = 0.07 * dissP * (1 - 0.6 * pullP) * (1 - stageOut);
+    }
+    const hemiOpen = P.hemi * (rig.light ? 1.5 : 3.2), hemiIris = P.hemi * (rig.light ? 1.1 : 0.7);
+    hemi.intensity = lerp(lerp(hemiOpen, hemiIris, dissP), P.hemi * lerp(rig.light ? 0.9 : 0.55, 1, pullP), riseP) * (1 - 0.5 * stageOut);
     engine.floorAt(pointer.sx, pointer.sy, fp);
     torch.position.set(fp.x * 0.85, 6.5, fp.z + 2.2);
     torch.target.position.copy(fp);
@@ -593,7 +649,7 @@ export async function createHeroFilm(engine, { sound, onTick }) {
     dist = lerp(dist, lay.dPull, pullP);
     dist = lerp(dist, lay.dFront, frontP);
     // compasso: a câmera chega 4% mais perto, guiada pela rolagem (vida sem loop)
-    dist *= 1 - 0.04 * seg(T, 0.44, 0.13) * (1 - pullP);
+    dist *= 1 - 0.04 * seg(T, 0.33, 0.235) * (1 - pullP);
     cl.set(0, lerp(0, Hs * 0.48, riseP), lerp(0, lay.symZ * 0.6, riseP));
     cl.lerp(v3.set(0, lay.mobile ? 1.4 : 0.95, lay.mobile ? -2.4 : -1.3), pullP);
     cl.lerp(v3.set(0, lay.mobile ? 1.9 : 0.95, lay.mobile ? -3.7 : -2.2), frontP);

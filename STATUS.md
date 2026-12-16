@@ -35,6 +35,19 @@
 
 ## 📝 HISTÓRICO DE SESSÕES
 
+### 2026-12-16 (tarde) — Hero: 1ª pintura, trim path vermelho no Compasso e contraste (branch `feat/hero-contraste`, sem merge)
+**Feedback do Felipe:** faixa preta antes de carregar; a luz do Compasso demorava muito (várias voltas da roda); pediu trim path de uma cor com alto contraste tomando a logo em sequência; tudo cinza/branco, pouco contraste.
+- [x] **1ª pintura:** a máscara do SVG apagava também o fundo do pattern e mostrava o preto da página. Agora o fundo é o tom do piso (`--pf-bg` no palco) e a máscara recorta só os traços; o pattern sob a barra de capítulos fica a 40%.
+- [x] **Compasso mais cedo:** Escolha/Relevo encurtados; o gesto começa em T 0,318 (antes 0,42, ≈ 1,7 tela em vez de 2,3). Pontos de repouso: 0,065 · 0,222 · 0,365 · 0,47 · 0,752.
+- [x] **Trim path:** `scripts/media/mark-centerline.py` extrai 5 traços de caneta do símbolo (esqueleto emendado pela continuação mais reta nas junções) → `assets/js/film/mark-centerline.js`. `assets/js/film/mark-trim.js` desenha um trecho vermelho (#e8452a, sem tone mapping) na face do símbolo: sai de um traço pela ponta e entra no seguinte, pontas redondas, nunca pinta o símbolo inteiro. Entra desenhando assim que a cena começa, anda por tempo (curva/passo/comprimento por temperamento) e com a rolagem; sai pela cauda no recuo das Telas. A luz da ponta acompanha.
+- [x] **Contraste:** Escolha como íris (o piso escurece enquanto o círculo fecha); no Compasso o piso cai para o escuro (cor ×0,42 e reflexo do ambiente ×0,3 — era o reflexo rasante que clareava o piso) com foco quente rebatido sob o símbolo; chave tungstênio, contraluz levemente fria; as telas rebatem no piso a cor média do próprio vídeo; legenda com sombra suave atrás (só quando há legenda).
+- [x] QA: axe 0 (8 cenários, inclusive sem WebGL e movimento reduzido), 0 erros em Chromium/WebKit; Firefox mantém o aviso de CORS de vídeo cancelado (igual na `main`). Rolagem p95 16,8 ms; 1ª tela 261 KB.
+- **Não feito (Passo 4, próxima sessão):** Processo com a mesma regra (vermelho só no que foi decidido, foco por set, piso mais escuro). No celular escuro o piso à frente ainda fica cinza com névoa.
+**Arquivos:** `index.html`, `assets/js/film/hero-studio-v2.js`, `assets/js/film/{mark-trim,mark-centerline}.js` (novos), `scripts/media/mark-centerline.py` (novo), `STATUS.md`.
+**Próximo:** Felipe revisa a prévia (claro/escuro, desktop/celular, os 3 temperamentos); depois Passo 4 (Processo).
+
+---
+
 ### 2026-12-16 — v2 publicado como padrão (merge na `main`) e documentação atualizada
 - [x] Felipe aprovou publicar: hero, Serviços e Processo v2 viram padrão (`?hero=v1`, `?svc=v1`, `?proc=v1` voltam à v1). D5–D8 seguem omitidos até a resposta.
 - [x] QA no padrão sem parâmetros: axe 0 (8 cenários); sem erros de console, exceto no Firefox no celular, que registra como "CORS" o cancelamento de um vídeo quando a rolagem pula (também acontece com a v1 e não afeta o site).
