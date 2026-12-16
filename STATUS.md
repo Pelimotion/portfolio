@@ -7,7 +7,7 @@
 
 **Data:** 2026-12-15
 **Projeto:** Pelimotion (Landing page + /bora + Admin + Ecossistema Global)
-**Status:** 🧪 Roadmap v2 (filme do hero, capas, Serviços, Processo) executado na branch `feat/filme-v2`, atrás de `?hero=v2&svc=v2&proc=v2`. Produção (`main`) intacta, exceto o que já estava publicado.
+**Status:** ✅ v2 (hero, Serviços, Processo) em produção como padrão desde 2026-12-16; v1 acessível por `?hero=v1&svc=v1&proc=v1`.
 **Próxima Ação:** Felipe revisa o hero "O gesto" na prévia (`?hero=v2`); depois revisa a prévia da Vercel (`?hero=v2&svc=v2&proc=v2&motion=full` e sem `motion=full`), responde D5–D8 e aprova a copy da seção 11 do roadmap; medir PageSpeed mobile na prévia; depois tornar v2 padrão.
 **Bloqueadores:** D5 (cidades), D6 (números do time), D7 (prazos), D8 (exemplo white label) — omitidos até a resposta.
 **Auth:** ✅ Unificado — Supabase Auth + `/shared/auth.js` + roles
@@ -33,6 +33,13 @@
 ---
 
 ## 📝 HISTÓRICO DE SESSÕES
+
+### 2026-12-16 — v2 publicado como padrão (merge na `main`)
+- [x] Felipe aprovou publicar: hero, Serviços e Processo v2 viram padrão (`?hero=v1`, `?svc=v1`, `?proc=v1` voltam à v1). D5–D8 seguem omitidos até a resposta.
+- [x] QA no padrão sem parâmetros: axe 0 (8 cenários); sem erros de console, exceto no Firefox no celular, que registra como "CORS" o cancelamento de um vídeo quando a rolagem pula (também acontece com a v1 e não afeta o site).
+**Arquivos:** `index.html`, `assets/js/flags.js`, `STATUS.md`.
+
+---
 
 ### 2026-12-15 (noite, rev. 2) — Hero v2: rugas, vermelho e passagem para Trabalhos (branch `feat/filme-v2`)
 **Feedback do Felipe:** "rugas" no relevo do símbolo; vermelho entrando/saindo de repente; passagem hero ⇄ Trabalhos estranha (barra preta, saltos, lacunas).

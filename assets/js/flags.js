@@ -15,7 +15,7 @@ const ALLOWED = {
   proc: ['v1', 'v2'],
 };
 
-export const DEFAULTS = { motion: null, hero: 'v1', svc: 'v1', proc: 'v1' };
+export const DEFAULTS = { motion: null, hero: 'v2', svc: 'v2', proc: 'v2' };
 
 export function flag(name) {
   const v = params.get(name);
