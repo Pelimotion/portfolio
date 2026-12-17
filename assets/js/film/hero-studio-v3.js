@@ -273,8 +273,8 @@ export async function createHeroFilm(engine, { sound, onTick }) {
       if (c.want && !c.video) makeVideo(c);
       const v = c.video;
       if (!v) continue;
-      if (reduced) {
-        // movimento reduzido: o vídeo não toca sozinho, anda com a rolagem
+      if (engine.paused) {
+        // "Pausar movimento": o vídeo não toca sozinho, anda com a rolagem (D1: o reduzido toca no lugar)
         if (!v.paused) v.pause();
         if (c.want && v.duration && !v.seeking) {
           const target = ((T * 97) % 1) * v.duration * 0.98;
@@ -571,11 +571,11 @@ export async function createHeroFilm(engine, { sound, onTick }) {
     U['uMode' + which].value = sl.mode; U['u' + which].value = texOf(c); U['uAr' + which].value = c.ar;
   };
 
-  engine.update = ({ time, dt, T, vel, pointer }) => {
+  engine.update = ({ time: life, clock: time, dt, T, vel, pointer }) => {
     st.time = time; st.frame++;
-    U.uTime.value = time;
-    U.uGrainT.value = reduced ? 0 : time * 7;
-    if (!reduced) U.uPatOff.value.set(time * 1.2, time * 0.45);
+    U.uTime.value = life;
+    U.uGrainT.value = reduced ? 0 : life * 7;
+    U.uPatOff.value.set(life * 1.2, life * 0.45);
 
     /* abertura e Leitura */
     const out = ease.move(seg(T, 0.012, 0.05));
@@ -618,7 +618,7 @@ export async function createHeroFilm(engine, { sound, onTick }) {
     if (T > 0.5) renderExposure(st.Pd);
     const si = Math.min(4, Math.floor(st.Pd)), lf = Math.min(1, st.Pd - si);
     const [px, py] = strokeAt(MARK_STROKES[si], lf);
-    const jx = reduced ? 0 : Math.sin(time * 13.1) * 0.0012 + Math.sin(time * 7.3) * 0.0009, jy = reduced ? 0 : Math.cos(time * 11.7) * 0.0012;
+    const jx = reduced ? 0 : Math.sin(life * 13.1) * 0.0012 + Math.sin(life * 7.3) * 0.0009, jy = reduced ? 0 : Math.cos(life * 11.7) * 0.0012;
     U.uPen.value.set(mk.x + (px + jx) * mk.w, mk.y + (py + jy) * mk.w);
     U.uPenOn.value = ease.move(seg(T, 0.562, 0.016)) * (1 - ease.move(seg(T, 0.692, 0.016))) * (st.Pd < 4.995 ? 1 : 0);
     U.uFlood.value = ease.move(seg(T, ...TIMELINE.flood));
@@ -641,7 +641,7 @@ export async function createHeroFilm(engine, { sound, onTick }) {
     if (T > 0.69 && stageOut < 0.999) {
       const s = seg(T, ...TIMELINE.camera), e = inOut(s);
       cam3.position.copy(camPos.getPoint(e)); cam3.lookAt(camTgt.getPoint(e));
-      const live = reduced ? 0 : 1;
+      const live = 1;   // D1: o cursor é comando do usuário, continua no modo reduzido
       cam3.position.x += pointer.sx * 0.35 * live; cam3.position.y += pointer.sy * 0.12 * live;
       floorU.uCam.value.copy(cam3.position);
       SCREENS.forEach((sc, i) => {

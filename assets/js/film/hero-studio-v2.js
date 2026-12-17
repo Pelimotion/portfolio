@@ -279,10 +279,11 @@ export async function createHeroFilm(engine, { sound, onTick }) {
     };
     if (v.readyState >= 2) mk(); else v.addEventListener('loadeddata', mk, { once: true });
     v.addEventListener('error', () => { s.video = null; });
-    if (!reduced) v.play().catch(() => {});
+    if (!engine.paused) v.play().catch(() => {});
   }
   const screenVideos = (playOwn, playShared) => screens.forEach((s) => {
-    if (!s.video || reduced) return;
+    if (!s.video) return;
+    if (engine.paused) { if (!s.video.paused && !(s.shared && s.video.dataset.inView === '1')) s.video.pause(); return; }
     const play = s.shared ? playShared : playOwn;
     // o vídeo do cartão: enquanto o palco precisa dele, a página não o pausa; fora disso, a página manda
     if (s.shared) { if (play) s.video.dataset.filmHold = '1'; else delete s.video.dataset.filmHold; }
@@ -607,7 +608,7 @@ export async function createHeroFilm(engine, { sound, onTick }) {
       s.spill.scale.set(s.cfg.w * 1.6, 1.9, 1);
       s.spill.material.color.lerp(s.avg, 1 - Math.exp(-dt * 3));
       s.spill.material.opacity = !s.mat.map ? 0 : (rig.light ? 0.05 : 0.2) * vis * (1 - stageOut) * (1 - fly);
-      if (s.video && reduced && s.video.duration && fly === 0) {
+      if (s.video && engine.paused && s.video.duration && fly === 0) {   // pausado: o trecho anda com a rolagem
         const target = clamp((T - 0.6) / 0.2, 0, 1) * s.video.duration * 0.95;
         if (Math.abs(s.video.currentTime - target) > 0.05) s.video.currentTime = target;
       }

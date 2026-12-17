@@ -31,6 +31,23 @@ export const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: re
 // ?motion=full (revisão) ignora a preferência do sistema, no JS e no CSS.
 export const prefersReducedMotion = () => !forceFullMotion && reducedMotionQuery.matches;
 
+/* Política de movimento (D1, 2026-12-17). "Reduzir movimento" tira o que causa enjoo (câmera viajando,
+   paralaxe, tremor, zoom automático); vídeos curtos e animações no lugar continuam, e o que o usuário
+   comanda (rolagem, cursor) também. Quem quer a tela quieta usa "Pausar movimento" (WCAG 2.2.2), que
+   vale para a página toda e fica guardado. */
+const PAUSE_KEY = 'plm-motion-paused';
+let pausedState = false;
+try { pausedState = localStorage.getItem(PAUSE_KEY) === '1'; } catch { /* sem storage */ }
+if (pausedState) document.documentElement.classList.add('motion-paused');
+export const motionPaused = () => pausedState;
+export function setMotionPaused(on) {
+  pausedState = !!on;
+  try { if (pausedState) localStorage.setItem(PAUSE_KEY, '1'); else localStorage.removeItem(PAUSE_KEY); } catch { /* sem storage */ }
+  document.documentElement.classList.toggle('motion-paused', pausedState);
+  document.dispatchEvent(new CustomEvent('plm:motion', { detail: { paused: pausedState } }));
+  return pausedState;
+}
+
 if (forceFullMotion) {
   document.documentElement.classList.add('motion-full');
   for (const sheet of document.styleSheets) {

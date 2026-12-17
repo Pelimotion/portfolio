@@ -22,7 +22,7 @@ const TYPES = {
 };
 
 /** servidor estático mínimo (dist/ por padrão) com gzip desligado; devolve { url, close } */
-export function serve(dir = path.join(ROOT, 'dist'), port = 0) {
+export function serve(dir = process.env.PLM_QA_DIST || path.join(ROOT, 'dist'), port = 0) {
   const server = http.createServer((rq, rs) => {
     let p = decodeURIComponent(new URL(rq.url, 'http://x').pathname);
     let f = path.join(dir, p);

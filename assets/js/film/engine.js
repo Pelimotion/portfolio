@@ -4,7 +4,7 @@
  * de softboxes neutro para os reflexos. A rolagem é a agulha da linha do tempo (com inércia) e o
  * cursor é luz e câmera. Sem pós-produção pesada: a imagem vem da luz, não de efeito.
  */
-import { onFrame, clamp, prefersReducedMotion } from '../motion.js';
+import { onFrame, clamp, prefersReducedMotion, motionPaused } from '../motion.js';
 
 const THREE_URL = '/assets/vendor/three.module.min.js';
 
@@ -184,7 +184,8 @@ export async function createEngine({ canvas, stage, pin, tier, fov = 30, backgro
   let running = false;
   let inView = true;
   let off = null;
-  let time = 0;
+  let time = 0;    // relógio da vida (para com "Pausar movimento")
+  let clock = 0;   // relógio real (transições que a rolagem pediu terminam mesmo pausado)
   const io = new IntersectionObserver(([e]) => { inView = e.isIntersecting; api.onVisible?.(inView); tick(); }, { rootMargin: '10% 0px' });
   io.observe(pin);
   const ro = new ResizeObserver(resize);
@@ -201,7 +202,8 @@ export async function createEngine({ canvas, stage, pin, tier, fov = 30, backgro
     if (calm && pending < 30) return;
     dtMs = pending; pending = 0;
     const dt = Math.min(dtMs, 50) / 1000;
-    time += dt;
+    clock += dt;
+    if (!motionPaused()) time += dt;
     const prevT = scrub.T;
     scrub.T += (scrub.p - scrub.T) * (1 - Math.exp(-dt * 4.2));   // inércia da agulha
     if (Math.abs(scrub.p - scrub.T) < 1e-5) scrub.T = scrub.p;
@@ -217,7 +219,7 @@ export async function createEngine({ canvas, stage, pin, tier, fov = 30, backgro
     const tgtOn = fine ? pointer.onT : 0;
     pointer.on += (tgtOn - pointer.on) * (1 - Math.exp(-dt * 2.5));
 
-    api.update?.({ time, dt, T: scrub.T, vel: scrub.vel, pointer, view });
+    api.update?.({ time, clock, dt, T: scrub.T, vel: scrub.vel, pointer, view, paused: motionPaused() });
     renderer.render(scene, camera);
     pointer.clicks.length = 0;
     if (!calm) adapt(dtMs);
@@ -232,6 +234,7 @@ export async function createEngine({ canvas, stage, pin, tier, fov = 30, backgro
   const api = {
     THREE, renderer, scene, camera, pointer, scrub, view, tier,
     reduced: prefersReducedMotion(),
+    get paused() { return motionPaused(); },
     stage, floorAt, setBackground, setShift, project,
     get dpr() { return dpr; },
     update: null, onResize: null, onVisible: null,

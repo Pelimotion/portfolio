@@ -4,15 +4,16 @@
  * Regras de vídeo:
  *  - nenhum vídeo baixa antes de chegar perto da tela (data-src + preload="none")
  *  - só toca o que está visível; sai da tela → pausa
- *  - Save-Data / 2G / movimento reduzido → só poster (toca no hover)
+ *  - Save-Data / 2G / "Pausar movimento" → só poster (toca no hover). "Reduzir movimento" do sistema não
+ *    pausa: os trechos tocam no lugar, sem deslocar a página (política D1 em motion.js)
  *  - versão HQ só ao abrir o player (intenção explícita)
  */
-import { prefersReducedMotion, finePointer, lang, onFrame } from './motion.js';
+import { prefersReducedMotion, motionPaused, finePointer, lang, onFrame } from './motion.js';
 import { setCursorLabel, clearCursorLabel } from './cursor.js';
 
 const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
 const lowData = !!(conn && (conn.saveData || /(^|-)2g$/.test(conn.effectiveType || '')));
-const ambientAllowed = () => !lowData && !prefersReducedMotion();
+const ambientAllowed = () => !lowData && !motionPaused();
 
 const fmt = (s) => {
   if (!Number.isFinite(s)) return '00:00';
@@ -233,6 +234,11 @@ export function initWork() {
   const cards = [...document.querySelectorAll('.work-card')];
   if (finePointer()) cards.forEach(initSkim);
   initPlayer(cards);
+  // "Pausar movimento": para os trechos; ao retomar, só os visíveis voltam (o filme do hero cuida dos dele)
+  document.addEventListener('plm:motion', ({ detail }) => videos.forEach((v) => {
+    if (v.dataset.filmHold) return;
+    if (detail.paused) { if (!v.paused) v.pause(); } else if (v.dataset.inView && ambientAllowed()) safePlay(v);
+  }));
 
   // case feature: the 4 formats start together (same "downbeat")
   const caseGrid = document.querySelector('.case-formats');
