@@ -8,7 +8,7 @@
 **Data:** 2026-12-17
 **Projeto:** Pelimotion (Landing page + /bora + Admin + Ecossistema Global)
 **Status:** ✅ v2 (hero, Serviços, Processo) em produção como padrão desde 2026-12-16; v1 acessível por `?hero=v1&svc=v1&proc=v1`.
-**Próxima Ação:** Felipe revisa o hero v3 "Sobre a imagem" na prévia da branch `feat/hero-v3` (`?hero=v3`) e decide se substitui a v2; medir PageSpeed mobile em pelimotion.art; Felipe responde D5–D8 e aprova a copy da seção 11 do roadmap e as legendas do hero; depois remover a v1 (`hero-studio.js`, ramos v1 em `site.js`/`process.js`) se não for mais necessária.
+**Próxima Ação:** executar `.planning/docs/roadmap-hero-v4.md` (hero v4 "Uma linha, todas as telas"), começando por F0 (medição "nunca parado" + política de movimento reduzido) e F1 (curadoria + atlas de vídeo), até o animatic gravado (portão G1 com o Felipe). A v3 foi recusada; segue só atrás de `?hero=v3`.
 **Bloqueadores:** D5 (cidades), D6 (números do time), D7 (prazos), D8 (exemplo white label) — omitidos até a resposta.
 **Auth:** ✅ Unificado — Supabase Auth + `/shared/auth.js` + roles
 
@@ -29,12 +29,23 @@
 | Painel admin (`/admin/`) | ✅ Auth Supabase + FFmpeg Bunny CDN + Código de produção limpo | 2026-10-22 |
 | Login unificado (`/login/`) | ✅ Funcional + Novo branding PLM_SIMBOLO | 2026-10-22 |
 | **Filme v2 (hero · Serviços · Processo)** | ✅ Padrão em produção; v1 via `?hero=v1&svc=v1&proc=v1` | 2026-12-16 |
-| **Hero v3 "Sobre a imagem"** | 🧪 Prévia na branch `feat/hero-v3`, só com `?hero=v3` | 2026-12-17 |
+| **Hero v3 "Sobre a imagem"** | ❌ Recusado pelo Felipe (óbvio, pouco vivo); fica atrás de `?hero=v3` até a v4 | 2026-12-17 |
+| **Hero v4 "Uma linha, todas as telas"** | 📋 Roadmap pronto (`.planning/docs/roadmap-hero-v4.md`) | 2026-12-17 |
 | **Documentação Master** | ✅ `README.md`, `ARCHITECTURE.md`, `STANDARDS.md`, `STATUS.md`, `CLAUDE.md` atualizados | 2026-12-16 |
 
 ---
 
 ## 📝 HISTÓRICO DE SESSÕES
+
+### 2026-12-17 (noite) — Estudo visual + roadmap do hero v4 (nenhum código alterado)
+**Feedback do Felipe sobre a v3:** óbvio, simples e meio brega (ex.: o PLM como rastro de fogo); precisa estar sempre animado (vídeos curtos e não prints, elementos animados sem rolar, perspectiva, reação ao mouse, interatividade criativa); linguagem de motion: divisão de tela, máscaras, elementos correndo, trim paths, traços 2D e 3D; autêntico, coeso e estratégico comercialmente. Pediu um grande estudo visual e um roadmap com testes e rodadas de autocrítica, para executar na próxima sessão.
+- [x] **Diagnóstico:** com "Reduzir movimento" (ligado no Mac do Felipe) a v3 pausava os vídeos, tirava a deriva e desligava o mouse na Sala — sem rolar, a tela ficava parada ("print"). A política nova (D1) está no roadmap.
+- [x] **Estudo visual:** 14 sites capturados ao vivo (Lando Norris/OFF+BRAND, Studio Dumbar, Koto, Locomotive, Messenger, Lusion, Igloo, Active Theory, Buck, Ordinary Folk, 14islands etc.) com medição de movimento sem input e com cursor. pelimotion.art em produção: 5% parado; referências: 12–97%. Painéis em `/Volumes/PLM_SSD_01/Cache/plm-estudo-visual/2026-12-17/` (fora do Git).
+- [x] **Roadmap:** `.planning/docs/roadmap-hero-v4.md` — conceito "Uma linha, todas as telas" (a linha da marca divide a tela em células com trabalhos reais → faixas correndo com texto no caminho e 2D↔3D → formatos reais com o gesto da marca reenquadrado em cada um → sistema em profundidade → Trabalhos). Arquitetura com atlas de vídeo (2 decodificadores), 8 fases com portões G1 (animatic gravado) e G2 (prévia), rubrica de autocrítica de 10 critérios, antipadrões já rejeitados, metas numéricas (inclui o novo QA `alive.mjs` "nunca parado") e decisões D1–D7.
+**Arquivos:** `.planning/docs/roadmap-hero-v4.md` (novo), `STATUS.md`.
+**Próximo:** F0 + F1 e o animatic (F2) do roadmap; o Felipe decide D1–D7 no portão G1.
+
+---
 
 ### 2026-12-17 — Hero v3 "Sobre a imagem" implementado atrás de `?hero=v3` (branch `feat/hero-v3`, sem merge)
 **Feedback do Felipe:** o conceito "Exposição" perdeu a pegada de motion (traços, desenhos, paths, luz, 3D); pediu muito material do portfólio, mas com intervenção e animação, boa experiência comercial e um link de teste.
