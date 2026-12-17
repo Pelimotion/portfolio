@@ -4,14 +4,14 @@
  * temperamento, som, "pular filme"), do idioma e do tema. Sem WebGL2 (ou com GPU por software)
  * a home mostra o hero estático e nada do filme é baixado.
  */
-import { ease, seg, prefersReducedMotion, lang } from './motion.js';
+import { ease, seg, prefersReducedMotion, motionPaused, setMotionPaused, lang } from './motion.js';
 import { flag } from './flags.js';
 
 const root = document.documentElement;
-// v2 = "O gesto" (hero-studio-v2.js) · v3 = "Sobre a imagem" (hero-studio-v3.js, ?hero=v3).
-// As classes hero-v2 (e hero-v3) já foram postas no <head>; o v3 herda a camada HTML do v2.
+// v2 = "O gesto" (hero-studio-v2.js) · v3 = "Sobre a imagem" (?hero=v3) · v4 = "Uma linha, todas as telas" (?hero=v4).
+// As classes hero-v2 (e hero-v3/v4) já foram postas no <head>; v3 e v4 herdam a camada HTML do v2.
 const HV = flag('hero');
-const VERSION = HV === 'v3' ? '3' : HV === 'v2' ? '2' : '1';
+const VERSION = { v4: '4', v3: '3', v2: '2' }[HV] || '1';
 const pad = (n) => String(n).padStart(2, '0');
 const SHOT_NAMES = [
   { pt: 'Abertura', en: 'Opening' }, { pt: 'Posição', en: 'Position' }, { pt: 'Ideia', en: 'Idea' },
@@ -36,7 +36,7 @@ export async function initHero() {
   if (reduced) root.classList.add('reduced-motion');
 
   const [{ detectTier, createEngine }, studio, { createSound }] = await Promise.all([
-    import('./film/engine.js'), VERSION === '3' ? import('./film/hero-studio-v3.js') : VERSION === '2' ? import('./film/hero-studio-v2.js') : import('./film/hero-studio.js'), import('./film/sound.js'),
+    import('./film/engine.js'), VERSION === '4' ? import('./film/hero-studio-v4.js') : VERSION === '3' ? import('./film/hero-studio-v3.js') : VERSION === '2' ? import('./film/hero-studio-v2.js') : import('./film/hero-studio.js'), import('./film/sound.js'),
   ]).catch((err) => { console.error('[hero] módulos do filme falharam', err); return [{}, null, {}]; }); // sem os módulos: studio fica vazio e o hero cai para o estático
   const tier = studio ? detectTier() : 0;
   if (!tier) { root.classList.add('no-film'); return; }
@@ -149,6 +149,11 @@ export async function initHero() {
   });
   const snd = document.getElementById('hf-snd');
   snd?.addEventListener('click', () => snd.setAttribute('aria-pressed', String(sound.toggle())));
+  /* "Pausar movimento" (WCAG 2.2.2): para vídeos, deriva e loops na página toda; a rolagem e o cursor continuam */
+  const pauseBtn = document.getElementById('hf-pause');
+  const syncPause = () => pauseBtn?.setAttribute('aria-pressed', String(motionPaused()));
+  syncPause();
+  pauseBtn?.addEventListener('click', () => { setMotionPaused(!motionPaused()); syncPause(); hero.setPaused?.(motionPaused()); });
 
   /* v2: pontos de repouso — quando a rolagem para a poucos passos de um quadro de leitura, assenta nele.
      Só perto (±2,2% do filme), nunca no topo, nunca durante um toque; ?snap=0 desliga (testes). */
