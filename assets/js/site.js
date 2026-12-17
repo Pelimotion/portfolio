@@ -146,10 +146,14 @@ const safe = (fn) => {
   try { fn(); } catch (err) { console.error('[pelimotion] init failed:', fn.name || 'step', err); }
 };
 
-/** o filme (Three.js, ~800 KB) começa depois do load, em ociosidade: o texto do hero pinta e responde antes */
+/** o filme (Three.js, ~800 KB) começa depois do load, em ociosidade: o texto do hero pinta e responde antes.
+ *  Com load lento (imagens da CDN, extensões do navegador) não espera mais que 2,4 s: a abertura desenhada
+ *  segura a tela enquanto isso, mas não deve virar espera. */
 function afterLoadIdle(fn) {
-  const go = () => (window.requestIdleCallback || ((f) => setTimeout(f, 1)))(() => fn(), { timeout: 1200 });
-  if (document.readyState === 'complete') go(); else window.addEventListener('load', go, { once: true });
+  let done = false;
+  const go = () => { if (done) return; done = true; (window.requestIdleCallback || ((f) => setTimeout(f, 1)))(() => fn(), { timeout: 1200 }); };
+  if (document.readyState === 'complete') go();
+  else { window.addEventListener('load', go, { once: true }); setTimeout(go, 2400); }
 }
 
 function boot() {

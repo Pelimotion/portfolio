@@ -120,6 +120,10 @@ export async function createPatternField(engine, { size = 13, cx = 0, cz = 0, co
     uRects: { value: rects }, uRectK: { value: new Float32Array(MAX_RECTS) }, uRectN: { value: 0 }, uMargin: { value: 0.32 },
     uC: { value: new THREE.Vector2(0, 0) }, uDiss: { value: 99 }, uDissBand: { value: 1.6 },
     uMorph: { value: 0 }, uMorphR: { value: 3.2 }, uSymOnly: { value: 0 }, uRed: { value: 0 }, uRedC: { value: new THREE.Color(red) }, uFade: { value: 1 },
+    // abertura: fora da frente de tinta (raio uInkR a partir de uC) o traço é só a linha de centro (erosão uInkE, m)
+    uInkR: { value: 99 }, uInkE: { value: 0 },
+    // abertura: o desenho do SVG (.hf-lines) rasterizado no mesmo retângulo do pattern; uLineK = força (0 = sem)
+    uLines: { value: null }, uLineK: { value: 0 },
   };
 
   const mat = new THREE.MeshStandardMaterial({ color, roughness: 0.5, metalness: 0, transparent: true, polygonOffset: true, polygonOffsetFactor: -2 });
@@ -137,6 +141,8 @@ export async function createPatternField(engine, { size = 13, cx = 0, cz = 0, co
         uniform vec4 uRects[${MAX_RECTS}]; uniform float uRectK[${MAX_RECTS}]; uniform int uRectN; uniform float uMargin;
         uniform vec2 uC; uniform float uDiss; uniform float uDissBand;
         uniform float uMorph; uniform float uMorphR; uniform float uSymOnly; uniform float uRed; uniform vec3 uRedC; uniform float uFade;
+        uniform float uInkR; uniform float uInkE; uniform sampler2D uLines; uniform float uLineK;
+        float gK = 1.0;
         float sdBox(vec2 p, vec4 r) { vec2 c = (r.xy + r.zw) * 0.5, e = (r.zw - r.xy) * 0.5; vec2 q = abs(p - c) - e; return length(max(q, 0.0)) + min(max(q.x, q.y), 0.0); }
         float hash21(vec2 p) { p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
         float vnoise(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);
@@ -154,8 +160,12 @@ export async function createPatternField(engine, { size = 13, cx = 0, cz = 0, co
           // dissolver: fora do raio, a espessura cai a zero (borda irregular, como tinta secando)
           float r = length(w - uC) + (vnoise(w * 1.7) - 0.5) * uDissBand * 0.5;
           k *= 1.0 - smoothstep(uDiss - uDissBand, uDiss, r);
+          gK = k;
           float hP = uHalf * k;
           float dPt = dP + uHalf * 1.45 * (1.0 - k);
+          // tinta: a frente sai do lugar do símbolo com borda irregular (papel absorvendo); fora dela, traço fino
+          float ri = length(w - uC) + (vnoise(w * 1.3 + 3.0) - 0.5) * 0.9;
+          dPt += uInkE * smoothstep(uInkR - 1.3, uInkR, ri);
           vec2 uvS = (w - uSymR.xy) / uSymR.zw;
           float dS = min(texture2D(uSym, uvS).r * uSymK, 0.15);
           if (uvS.x < 0.0 || uvS.y < 0.0 || uvS.x > 1.0 || uvS.y > 1.0) dS = 0.15;
@@ -174,8 +184,14 @@ export async function createPatternField(engine, { size = 13, cx = 0, cz = 0, co
       .replace('#include <color_fragment>', `#include <color_fragment>
         vec3 F = field(vWp.xz);
         float aa = max(fwidth(F.x), 1e-4);
-        float cov = 1.0 - smoothstep(-aa, aa, F.x);
-        if (cov <= 0.001 || F.y < 1e-4) discard;
+        float cov = (1.0 - smoothstep(-aa, aa, F.x)) * step(1e-4, F.y);
+        // abertura: o traço fino do desenho (mesmos paths do SVG), some nas clareiras como o traço do campo
+        if (uLineK > 0.0) {
+          vec2 uvL = (vWp.xz - uPatR.xy) / uPatR.zw;
+          float ln = texture2D(uLines, uvL).r * uLineK * smoothstep(0.78, 0.97, gK) * (1.0 - F.z);
+          cov = max(cov, ln);
+        }
+        if (cov <= 0.001) discard;
         diffuseColor.rgb = mix(diffuseColor.rgb, uRedC, uRed * smoothstep(0.4, 0.9, F.z));
         diffuseColor.a *= cov * uFade;`)
       .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
@@ -197,6 +213,8 @@ export async function createPatternField(engine, { size = 13, cx = 0, cz = 0, co
 
   return {
     mesh, mat, u, half, size, depth,
+    /** erosão que apaga o traço inteiro (abertura: à frente da tinta só existe o desenho fino) */
+    thin: PATTERN_SDF.half * 2.4 * pxW,
     /** clareiras: lista de { x0, z0, x1, z1, k } (m; k = força 0..1) */
     setRects(list) {
       const n = Math.min(MAX_RECTS, list.length);

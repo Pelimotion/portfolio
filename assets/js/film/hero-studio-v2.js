@@ -81,6 +81,25 @@ export const ZENITH = { fov: 22, vhLandscape: 5, vhPortrait: 7, pattern: 13 };
 const DEG = Math.PI / 180;
 const zenH = (vh) => vh / (2 * Math.tan((ZENITH.fov * DEG) / 2));
 /** curva suave da câmera (sem disparo): smootherstep */
+/** o desenho da abertura (paths do SVG .hf-lines, unidades = cm do piso) rasterizado para o shader do piso */
+function linesTexture(THREE, size, depth) {
+  const svg = document.querySelector('.hf-lines');
+  if (!svg) return null;
+  const W = 1600, Hh = Math.round((W * depth) / size);
+  const cv = document.createElement('canvas'); cv.width = W; cv.height = Hh;
+  const x = cv.getContext('2d');
+  if (!x || typeof Path2D === 'undefined') return null;
+  const k = W / (size * 100);
+  x.fillStyle = '#000'; x.fillRect(0, 0, W, Hh);
+  x.setTransform(k, 0, 0, k, W / 2, Hh / 2);
+  x.strokeStyle = '#fff'; x.lineCap = 'round'; x.lineJoin = 'round';
+  x.lineWidth = parseFloat(getComputedStyle(svg).strokeWidth) || 2.3;
+  svg.querySelectorAll('path').forEach((p) => x.stroke(new Path2D(p.getAttribute('d'))));
+  const t = new THREE.CanvasTexture(cv);
+  t.flipY = false; t.generateMipmaps = false; t.minFilter = t.magFilter = THREE.LinearFilter;
+  return t;
+}
+const INK_S = 2.4;            // abertura: segundos da tinta (o desenho em SVG vem antes, enquanto carrega)
 const glide = (t) => { t = clamp(t, 0, 1); return t * t * t * (t * (t * 6 - 15) + 10); };
 
 const CDN = 'https://pelimotion-portfolio.b-cdn.net/';
@@ -145,6 +164,10 @@ export async function createHeroFilm(engine, { sound, onTick }) {
   const sr0 = symRect();
   const field = await createPatternField(engine, { size: ZENITH.pattern, color: pal().ink, red: RED, symbol: { ...sr0, sdf } });
   scene.add(field.mesh);
+  // abertura: o desenho do SVG (.hf-lines) vira uma textura no mesmo retângulo do pattern — o filme assume o
+  // traço fino idêntico ao da página, e a tinta cresce a partir dele
+  const lines = linesTexture(THREE, ZENITH.pattern, field.depth);
+  if (lines) { field.u.uLines.value = lines; field.u.uLineK.value = 1; }
   field.mat.userData.tex = field.u.uPat.value;
   field.u.uPat.value.flipY = false;
   field.u.uPat.value.needsUpdate = true;
@@ -349,7 +372,7 @@ export async function createHeroFilm(engine, { sound, onTick }) {
   if (document.fonts?.ready) document.fonts.ready.then(measureClear);
 
   /* ── estado ── */
-  const st = { temp: 'precisa', clock: 0, beatN: 0, trimN: 0, trimOn: false, kick: 0, shot: -1, hov: null, videosOn: false, shift: NaN, fov: 0, rotY: 0, velY: 0, rotX: 0, velX: 0, cards: false };
+  const st = { ink: 0, inkOn: false, temp: 'precisa', clock: 0, beatN: 0, trimN: 0, trimOn: false, kick: 0, shot: -1, hov: null, videosOn: false, shift: NaN, fov: 0, rotY: 0, velY: 0, rotX: 0, velX: 0, cards: false };
   const cp = new THREE.Vector3(), cl = new THREE.Vector3(), fp = new THREE.Vector3(), gp = new THREE.Vector3();
   const q1 = new THREE.Quaternion(), e1 = new THREE.Euler(), v3 = new THREE.Vector3(), fwd = new THREE.Vector3();
   const ray = new THREE.Raycaster();
@@ -404,6 +427,12 @@ export async function createHeroFilm(engine, { sound, onTick }) {
     }
     st.kick *= Math.exp(-dt * 6);
 
+    /* ── abertura: o desenho (SVG) já está no piso em traço fino; a tinta sai do lugar do símbolo e engrossa
+       o traço até o pattern, o relevo sobe e a luz rasante entra. Por tempo (≈ 2,4 s); a rolagem apressa. ── */
+    if (st.inkOn && st.ink < 1) st.ink = Math.min(1, st.ink + (dt / INK_S) * (T > 0.004 ? 3 : 1));
+    const inkP = ease.move(st.ink);
+    const inkL = ease.enter(clamp(st.ink * 1.25 - 0.1, 0, 1));          // a luz chega um pouco depois da tinta
+
     /* ── SC 01–02: o campo ── */
     const fieldOn = growP < 1;
     field.mesh.visible = fieldOn;
@@ -413,7 +442,14 @@ export async function createHeroFilm(engine, { sound, onTick }) {
       const u = field.u;
       // o raio fecha da borda do pattern até envolver o símbolo
       const R0 = S * lay.G * 0.62;
-      u.uDiss.value = lerp(6.2, R0, dissP);
+      u.uDiss.value = lerp(30, lerp(6.2, R0, dissP), inkP);           // no traço fino a borda não seca
+      // a frente desacelera para fora (tinta no papel): rápida perto do símbolo, longa nas bordas
+      // no retrato o quadro é estreito: frente mais curta e sem a arrancada (senão cruza a tela num instante)
+      const inkF = lay.mobile ? ease.move(st.ink) : 1 - (1 - st.ink) * (1 - st.ink);
+      u.uInkR.value = st.ink >= 1 ? 99 : lerp(-1.2, lay.mobile ? 5 : 8, inkF);
+      if (st.ink >= 1 && u.uLines.value) { u.uLineK.value = 0; u.uLines.value.dispose(); u.uLines.value = null; }
+      u.uInkE.value = field.thin;
+      u.uRelief.value = 0.42 * lerp(0.12, 1, inkP);
       u.uDissBand.value = lerp(2.4, 0.9, dissP);
       u.uMorph.value = morphP;
       u.uMorphR.value = S * lay.G * 0.75;
@@ -586,7 +622,7 @@ export async function createHeroFilm(engine, { sound, onTick }) {
 
     /* ── luz ── */
     // abertura: luz rasante que segue o cursor (revela o relevo); depois, refletor de estúdio
-    const az = -0.95 + pointer.sx * 0.95 * (0.5 + 0.5 * riseP);
+    const az = -0.95 - 0.9 * (1 - inkL) + pointer.sx * 0.95 * (0.5 + 0.5 * riseP);   // abertura: a luz vem de lado e se assenta
     const el = lerp(0.42 + pointer.sy * 0.12, 0.8 + pointer.sy * 0.2, riseP);
     const Rr = 12;
     const lx = lerp(0, 0.8, pullP) * (1 - frontP);
@@ -671,6 +707,8 @@ export async function createHeroFilm(engine, { sound, onTick }) {
 
   return {
     setTemp(t) { if (TEMPS[t]) { st.temp = t; st.velY += 0.9; } },
+    /** abertura: o filme assume o desenho do SVG e espalha a tinta (chamar depois que o canvas aparece) */
+    ink() { st.inkOn = true; },
     beat() { beat(); },
   };
 }

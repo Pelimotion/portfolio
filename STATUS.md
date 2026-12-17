@@ -5,7 +5,7 @@
 
 ## 📊 SNAPSHOT ATUAL
 
-**Data:** 2026-12-16
+**Data:** 2026-12-17
 **Projeto:** Pelimotion (Landing page + /bora + Admin + Ecossistema Global)
 **Status:** ✅ v2 (hero, Serviços, Processo) em produção como padrão desde 2026-12-16; v1 acessível por `?hero=v1&svc=v1&proc=v1`.
 **Próxima Ação:** medir PageSpeed mobile em pelimotion.art; Felipe responde D5–D8 e aprova a copy da seção 11 do roadmap e as legendas do hero; depois remover a v1 (`hero-studio.js`, ramos v1 em `site.js`/`process.js`) se não for mais necessária.
@@ -34,6 +34,19 @@
 ---
 
 ## 📝 HISTÓRICO DE SESSÕES
+
+### 2026-12-17 — Abertura do hero: "o desenho" mascara o carregamento (branch `feat/hero-contraste`, sem merge)
+**Feedback do Felipe (Vivaldi):** nos primeiros segundos o hero ainda tinha aspecto estranho; pediu uma abertura de impacto que mascare o carregamento, com narrativa.
+**Diagnóstico:** a 1ª pintura era uma cópia chapada do pattern (faixa cortada por máscara horizontal, textos por cima dos traços) e trocava de uma vez pelo relevo do WebGL, que tem forma, luz e clareiras diferentes. E o filme só começava depois do `load` (imagens da CDN, extensões) — no Vivaldi isso pode levar vários segundos.
+- [x] **O desenho (SVG, 1ª pintura, sem esperar JS):** o pattern da marca se desenha em traço fino (trim path) a partir do lugar onde o símbolo vai nascer, em 8 anéis (≈ 1,8 s). `scripts/media/pattern-lines.mjs` gera o SVG das linhas de centro (`pattern-data.js`), ~7 KB gzip (o SVG preenchido antigo tinha ~10 KB; `pattern-svg.mjs` removido).
+- [x] **Clareiras na abertura:** script inline mede os blocos de texto (mesma lista do WebGL) e gera a máscara do desenho — nenhum traço passa atrás do título, HUD ou barra.
+- [x] **Passagem sem salto:** o WebGL desenha o mesmo traço fino (os paths do SVG viram textura no piso) e só aparece quando o desenho termina; depois **a tinta** sai do lugar do símbolo e engrossa os traços até o pattern (borda irregular, desacelera para fora), o relevo sobe e a luz rasante se assenta (≈ 2,4 s; a rolagem apressa). Fundo e cor do traço calibrados contra o 1º quadro WebGL (claro e escuro).
+- [x] Filme não espera mais que 2,4 s pelo `load`. HUD já começa em "SC 01 · Impressão".
+- [x] Sem WebGL / `?q=off` / sem JS: o traço engrossa até a espessura do pattern (hero estático). "Reduzir movimento": o desenho continua (traço parado no lugar, sem deslocamento).
+**Arquivos:** `index.html`, `assets/js/{hero-film,site}.js`, `assets/js/film/{hero-studio-v2,pattern-field}.js`, `scripts/media/pattern-lines.mjs` (novo), `scripts/media/pattern-svg.mjs` (removido), `README.md`, `STATUS.md`.
+**Próximo:** Felipe testa a prévia no Vivaldi (claro/escuro, desktop/celular) e aprova o merge na `main`.
+
+---
 
 ### 2026-12-16 (tarde) — Hero: 1ª pintura, trim path vermelho no Compasso e contraste (branch `feat/hero-contraste`, sem merge)
 **Feedback do Felipe:** faixa preta antes de carregar; a luz do Compasso demorava muito (várias voltas da roda); pediu trim path de uma cor com alto contraste tomando a logo em sequência; tudo cinza/branco, pouco contraste.

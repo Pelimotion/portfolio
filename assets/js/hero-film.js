@@ -16,6 +16,14 @@ const SHOT_NAMES = [
   { pt: 'Ritmo', en: 'Rhythm' }, { pt: 'Presença', en: 'Presence' },
 ];
 
+/** fim do desenho da abertura (animações CSS do SVG .hf-lines); nunca espera mais que 2,6 s */
+function lineDrawing(stage) {
+  const svg = stage.querySelector('.hf-lines');
+  const anims = svg?.getAnimations ? svg.getAnimations({ subtree: true }) : [];
+  if (!anims.length) return Promise.resolve();
+  return Promise.race([Promise.all(anims.map((a) => a.finished.catch(() => {}))), new Promise((r) => setTimeout(r, 2600))]);
+}
+
 export async function initHero() {
   const pin = document.getElementById('hero-pin');
   const stage = document.getElementById('top');
@@ -163,6 +171,9 @@ export async function initHero() {
   }
 
   await engine.start();
+  // v2: o filme entra quando o desenho da abertura termina (o SVG em traço fino), no mesmo traço; aí a tinta se espalha
+  if (V2) await lineDrawing(stage);
   root.classList.add('film-ready');
+  if (V2) setTimeout(() => hero.ink?.(), 240);
   window.__plmFilm = engine;   // inspeção e testes
 }
