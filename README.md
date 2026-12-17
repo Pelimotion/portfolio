@@ -115,9 +115,10 @@ O branding oficial é estritamente padronizado nos seguintes ativos vetoriais e 
 O hero é um estúdio 3D (Three.js, sem framework) guiado pela rolagem: o pattern da marca (campo de distância do `PLM_PATTERN01`) vira o símbolo em relevo, a câmera o acompanha e as telas 16:9 pousam exatamente sobre os primeiros cartões de Trabalhos (mesmo `<video>`). Serviços tem uma moldura que muda de formato por serviço; Processo é um palco único com mapa do Brasil em pontos.
 - **Padrão desde 2026-12-16.** Versão anterior: `?hero=v1&svc=v1&proc=v1`. `?motion=full` ignora "Reduzir movimento".
 - **Em teste:** `?hero=v3` ("Sobre a imagem", `assets/js/film/hero-studio-v3.js`): o traço da marca intervém sobre trechos reais do portfólio (Leitura → Corte → Luz → Sala). Trechos na CDN em `Site/hero-v3/`, gerados por `scripts/media/hero-v3-clips.mjs`.
+- **Em teste:** `?hero=v4` ("Uma linha, todas as telas", `assets/js/film/hero-studio-v4.js`): a linha da marca divide a tela em células com trabalhos reais → pistas no compasso → formatos reais com o gesto do símbolo → o símbolo em tubo entre as telas. Atlas de vídeo na CDN em `Site/hero-v4/` (`scripts/media/hero-v4-atlas.mjs`). Botão "Pausar movimento"; com "Reduzir movimento" o filme continua vivo no lugar (só sai o movimento vestibular).
 - Sem WebGL2, GPU por software ou `?q=off`: hero estático e Processo em lista editorial.
 - Código em `assets/js/film/`; geração do campo do pattern em `scripts/media/pattern-sdf.py`; desenho da abertura (SVG das linhas de centro) em `scripts/media/pattern-lines.mjs`.
-- QA: `scripts/qa/` (Playwright; roda sobre `dist/`).
+- QA: `scripts/qa/` (Playwright; roda sobre `dist/`): `check.mjs`, `axe.mjs`, `alive.mjs` ("nunca parado").
 
 ---
 

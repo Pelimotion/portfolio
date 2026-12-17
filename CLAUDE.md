@@ -39,10 +39,10 @@ Composto por subprojetos ativos coordenados sob um único domínio (`pelimotion.
 - **Design Tokens:** `/design-tokens.json`.
 
 ## Filme v2 (hero · Serviços · Processo)
-- Padrão em produção; a v1 volta com `?hero=v1`, `?svc=v1`, `?proc=v1`. `?motion=full` ignora "Reduzir movimento" (revisão). Hero v3 em teste com `?hero=v3` (`hero-studio-v3.js`).
+- Padrão em produção; a v1 volta com `?hero=v1`, `?svc=v1`, `?proc=v1`. `?motion=full` ignora "Reduzir movimento" (revisão). Hero v3 (recusado) atrás de `?hero=v3`; hero v4 em revisão com `?hero=v4` (`hero-studio-v4.js`, branch `feat/hero-v4`). Reduzir movimento mantém o filme vivo no lugar; "Pausar movimento" para tudo.
 - Código: `assets/js/{flags,hero-film,services,process}.js` e `assets/js/film/*` (`hero-studio-v2.js` + `pattern-field.js` = hero; `process-story.js` = Processo). Three.js vendorizado em `assets/vendor/`.
 - Invariantes: máx. 2 contextos WebGL, H1 é o LCP, 1ª tela ≤ 260 KB, versão estática sem WebGL, movimento reduzido mantém o que o usuário comanda, temas claro/escuro, axe 0, sem erros de console.
-- QA: `npm run build` antes (o servidor de QA serve `dist/`); `PLM_QA_TOOLS=/Volumes/PLM_SSD_01/Cache/plm-qa node scripts/qa/check.mjs`. Plano completo: `.planning/docs/roadmap-filme-servicos-processo.md`.
+- QA: `npm run build` antes (o servidor de QA serve `dist/`); `PLM_QA_TOOLS=/Volumes/PLM_SSD_01/Cache/plm-qa node scripts/qa/check.mjs` (+ `axe.mjs`, `alive.mjs`). Plano completo: `.planning/docs/roadmap-filme-servicos-processo.md`.
 
 ## Convenções de Código
 - Commits: Conventional Commits (`feat:`, `fix:`, `perf:`, `docs:`, `refactor:`, `chore:`).

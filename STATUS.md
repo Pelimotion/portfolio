@@ -7,8 +7,8 @@
 
 **Data:** 2026-12-17
 **Projeto:** Pelimotion (Landing page + /bora + Admin + Ecossistema Global)
-**Status:** ✅ v2 (hero, Serviços, Processo) em produção como padrão desde 2026-12-16; v1 acessível por `?hero=v1&svc=v1&proc=v1`.
-**Próxima Ação:** executar `.planning/docs/roadmap-hero-v4.md` (hero v4 "Uma linha, todas as telas"), começando por F0 (medição "nunca parado" + política de movimento reduzido) e F1 (curadoria + atlas de vídeo), até o animatic gravado (portão G1 com o Felipe). A v3 foi recusada; segue só atrás de `?hero=v3`.
+**Status:** ✅ v2 (hero, Serviços, Processo) em produção como padrão desde 2026-12-16; v1 acessível por `?hero=v1&svc=v1&proc=v1`. Hero v4 pronto para revisão atrás de `?hero=v4` (branch `feat/hero-v4`, sem merge).
+**Próxima Ação:** Felipe revisa a prévia `?hero=v4` e o animatic (`/Volumes/PLM_SSD_01/Cache/plm-hero-v4/animatic/`) — portão G2; se aprovar: merge, v4 vira padrão, v2 fica em `?hero=v2` e a v3 sai do código (D7).
 **Bloqueadores:** D5 (cidades), D6 (números do time), D7 (prazos), D8 (exemplo white label) — omitidos até a resposta.
 **Auth:** ✅ Unificado — Supabase Auth + `/shared/auth.js` + roles
 
@@ -30,12 +30,40 @@
 | Login unificado (`/login/`) | ✅ Funcional + Novo branding PLM_SIMBOLO | 2026-10-22 |
 | **Filme v2 (hero · Serviços · Processo)** | ✅ Padrão em produção; v1 via `?hero=v1&svc=v1&proc=v1` | 2026-12-16 |
 | **Hero v3 "Sobre a imagem"** | ❌ Recusado pelo Felipe (óbvio, pouco vivo); fica atrás de `?hero=v3` até a v4 | 2026-12-17 |
-| **Hero v4 "Uma linha, todas as telas"** | 📋 Roadmap pronto (`.planning/docs/roadmap-hero-v4.md`) | 2026-12-17 |
+| **Hero v4 "Uma linha, todas as telas"** | 🧪 Implementado atrás de `?hero=v4` (branch `feat/hero-v4`), aguardando o Felipe (G2) | 2026-12-17 |
 | **Documentação Master** | ✅ `README.md`, `ARCHITECTURE.md`, `STANDARDS.md`, `STATUS.md`, `CLAUDE.md` atualizados | 2026-12-16 |
 
 ---
 
 ## 📝 HISTÓRICO DE SESSÕES
+
+### 2026-12-17 (madrugada → manhã) — Hero v4 "Uma linha, todas as telas" executado (branch `feat/hero-v4`, sem merge)
+**Pedido do Felipe:** rodar o roadmap do hero v4 tomando todas as decisões e autorizações necessárias. Os portões G1/G2 e as decisões D1–D7 foram tomados por mim; **merge na `main` e a troca do padrão ficam para o Felipe.**
+**F0 — linha de base e política de movimento:**
+- [x] `scripts/qa/alive.mjs` (% de pixels que mudam sem input e com cursor, por T) e `scripts/qa/axe.mjs` (8 cenários × pontos do filme).
+- [x] Linha de base (antes de qualquer mudança, Chromium 1440, escuro): v2 mediana **3,6%** parado/vivo (cursor 6,2%), 24 de 25 pontos abaixo de 12%; com movimento reduzido, **0%**. v3: 7,3% (cursor 8,6%), reduzido 0,1%.
+- [x] **D1 — Movimento reduzido:** mantém loops no lugar, vídeos e o cursor; tira só o vestibular (deriva de câmera, paralaxe automática, tremor, zoom). Para quem precisa de tudo parado: botão **"Pausar movimento"** no palco (guarda no navegador; WCAG 2.2.2). Vale para v2, v3, v4 e os cartões de Trabalhos.
+**F1 — curadoria e atlas:** 12 peças de 12 clientes (folha de contato com análise de movimento por trecho); 2 vídeos-mosaico de 4 s em loop (A: seis 16:9; B: quatro verticais + LED 21:9 + 1:1), 1920 e 1280, 0,66–1,7 MB cada, em `Site/hero-v4/` na CDN (`scripts/media/hero-v4-atlas.mjs`). 2 decodificadores no lugar de 12. Achado: Rio Carnaval é 9:16 (o JSON diz 16:9) e o LED do BC Mapping é 2,2:1.
+**F2–F4 — o filme (`assets/js/film/hero-studio-v4.js`):**
+- [x] **SC00 A linha:** o título como sempre (H1 = LCP); a cabeça de leitura entra e divide a tela: à esquerda o pattern, à direita uma peça real (EQI) com timecode e ponto REC.
+- [x] **SC01 Divide:** a linha se ramifica em 8 células orgânicas (borda com a curva do pattern) com EQI, BMW, Playa, Suzano, Colcci, UniBrasil, Beleza na Web e Firedogs; o compasso rebalanceia os pesos (segura-move-segura); o quadro de cada peça acompanha a região real da célula.
+- [x] **SC02 Ritmo:** as células viram pistas de montagem que correm no temperamento (Precisa 96 bpm segura-move-segura · Fluida contínua · Enérgica "em dois" a 12 qps); clientes e serviços escritos na própria linha; o cursor empurra as pistas e abre a pista em que está.
+- [x] **SC03 Formatos:** as pistas se recortam em formatos reais (16:9, 9:16, 1:1, 4:5, LED 21:9) com área segura e rótulo; o gesto do símbolo se desenha em todos ao mesmo tempo, reenquadrado em cada um; hover ajusta o enquadramento.
+- [x] **SC04 Sistema:** os formatos sobem do plano para o espaço (posição casada com o 2D) em volta do símbolo em tubo mate que se desenha traço a traço; telas iluminam o piso; CTAs "Iniciar um projeto →" e "Ver trabalhos ↓"; passagem para Trabalhos igual à v2.
+- [x] Créditos "Em cena · cliente · peça →" para o case no `/portfolio`; clique na peça abre o case. 460vh (celular 420vh).
+**Decisões:** D2 = divisão orgânica (o pattern é a assinatura; a reta lia como template). D3 = vermelho só no ponto REC da cabeça de leitura. D4 = tubo mate. D5 = legendas "Toda marca tem um traço." / "Ele define o lugar dela." / "E o compasso." / "Uma ideia. Todos os formatos." / "Um sistema de movimento." D6 = curadoria acima. D7 = remover a v3 quando a v4 for aprovada (não feito; depende do merge).
+**QA (F5–F6):**
+- `alive.mjs` v4 (passo 0,04): mediana **43%** escuro, **42%** reduzido, **44%** claro, **45%** celular 390 (era 3,6% / 0%). Abaixo de 12% só T 0,96, que já é a seção Trabalhos; no celular T 0,60 (5,6%) e 0,68 (8,4%) — os formatos ficam pequenos no retrato.
+- "Pausar movimento": a tela para (0,0% de mudança) e volta.
+- axe **0** (v4, 8 cenários × 4 pontos; v2 e v3 × 3 pontos). Erros de console **0** em Chromium/WebKit/Firefox × 1440/390 (v4 e v3); v2 padrão só o aviso de CORS do Firefox já conhecido (igual à `main`). Rolagem p95 **16,7 ms**. `q=mid` sem erros; `q=off` mostra o hero estático (pattern + 3 pôsteres).
+- **1ª tela: 301 KB** brutos no servidor de QA (v3: 290; `main` ~278) — o HTML cresceu 8 KB de marcação/CSS da v4, que todas as versões carregam; **comprimido, +1,6 KB**. Fica acima da regra bruta (main + 6 KB); a saída seria carregar o CSS da v4 só com `?hero=v4`/padrão.
+**Autocrítica (rubrica, 1–5):** Não óbvio 4 · Autêntico 4 · Coeso 4 · Ofício 4 · Vida 5 · Interatividade 4 · Prova comercial 4 · Gosto 4 · Ritmo 4 · Técnica 3 (peso bruto da 1ª tela) → **média 4,0**, nenhum ≤ 2 → passa.
+**Corrigido nas rodadas:** cunhas pretas na SC02 (NaN no sombreado do tubo), peça esticada no começo das células, estado apagado escuro demais na SC03, símbolo e telas sobrepostos na SC04, contas brancas nas pontas do tubo (agora afinam como caneta), formatos sob a legenda no celular, círculos e cunhas na passagem pistas → formatos.
+**Animatic:** `/Volumes/PLM_SSD_01/Cache/plm-hero-v4/animatic/` (desktop escuro, celular, desktop claro com movimento reduzido; fora do Git).
+**Arquivos:** `assets/js/film/hero-studio-v4.js` (novo), `scripts/media/hero-v4-atlas.mjs` (novo), `scripts/qa/{alive,axe}.mjs` (novos), `assets/js/{motion,work,flags,hero-film}.js`, `assets/js/film/{engine,hero-studio-v2,hero-studio-v3}.js`, `scripts/qa/lib.mjs`, `index.html`, `README.md`, `CLAUDE.md`, `STATUS.md`.
+**Próximo:** Felipe revisa `?hero=v4` (claro/escuro, desktop/celular, os 3 temperamentos, "Pausar movimento") e o animatic; ajustes finos (formatos maiores no retrato, peso da 1ª tela); depois merge e v4 padrão.
+
+---
 
 ### 2026-12-17 (noite) — Estudo visual + roadmap do hero v4 (nenhum código alterado)
 **Feedback do Felipe sobre a v3:** óbvio, simples e meio brega (ex.: o PLM como rastro de fogo); precisa estar sempre animado (vídeos curtos e não prints, elementos animados sem rolar, perspectiva, reação ao mouse, interatividade criativa); linguagem de motion: divisão de tela, máscaras, elementos correndo, trim paths, traços 2D e 3D; autêntico, coeso e estratégico comercialmente. Pediu um grande estudo visual e um roadmap com testes e rodadas de autocrítica, para executar na próxima sessão.
