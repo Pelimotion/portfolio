@@ -8,7 +8,7 @@
 **Data:** 2026-12-17
 **Projeto:** Pelimotion (Landing page + /bora + Admin + Ecossistema Global)
 **Status:** ✅ v2 (hero, Serviços, Processo) em produção como padrão desde 2026-12-16; v1 acessível por `?hero=v1&svc=v1&proc=v1`.
-**Próxima Ação:** medir PageSpeed mobile em pelimotion.art; Felipe responde D5–D8 e aprova a copy da seção 11 do roadmap e as legendas do hero; depois remover a v1 (`hero-studio.js`, ramos v1 em `site.js`/`process.js`) se não for mais necessária.
+**Próxima Ação:** Felipe revisa o hero v3 "Sobre a imagem" na prévia da branch `feat/hero-v3` (`?hero=v3`) e decide se substitui a v2; medir PageSpeed mobile em pelimotion.art; Felipe responde D5–D8 e aprova a copy da seção 11 do roadmap e as legendas do hero; depois remover a v1 (`hero-studio.js`, ramos v1 em `site.js`/`process.js`) se não for mais necessária.
 **Bloqueadores:** D5 (cidades), D6 (números do time), D7 (prazos), D8 (exemplo white label) — omitidos até a resposta.
 **Auth:** ✅ Unificado — Supabase Auth + `/shared/auth.js` + roles
 
@@ -29,11 +29,41 @@
 | Painel admin (`/admin/`) | ✅ Auth Supabase + FFmpeg Bunny CDN + Código de produção limpo | 2026-10-22 |
 | Login unificado (`/login/`) | ✅ Funcional + Novo branding PLM_SIMBOLO | 2026-10-22 |
 | **Filme v2 (hero · Serviços · Processo)** | ✅ Padrão em produção; v1 via `?hero=v1&svc=v1&proc=v1` | 2026-12-16 |
+| **Hero v3 "Sobre a imagem"** | 🧪 Prévia na branch `feat/hero-v3`, só com `?hero=v3` | 2026-12-17 |
 | **Documentação Master** | ✅ `README.md`, `ARCHITECTURE.md`, `STANDARDS.md`, `STATUS.md`, `CLAUDE.md` atualizados | 2026-12-16 |
 
 ---
 
 ## 📝 HISTÓRICO DE SESSÕES
+
+### 2026-12-17 — Hero v3 "Sobre a imagem" implementado atrás de `?hero=v3` (branch `feat/hero-v3`, sem merge)
+**Feedback do Felipe:** o conceito "Exposição" perdeu a pegada de motion (traços, desenhos, paths, luz, 3D); pediu muito material do portfólio, mas com intervenção e animação, boa experiência comercial e um link de teste.
+**Conceito:** o traço da marca (pattern) intervém sobre as peças reais e muda de função a cada cena. Vermelho só como artefato (halation da luz e a faixa de infravermelho que passa pela floresta da Suzano e volta ao verde).
+- [x] **SC01 Traço:** a mesma abertura "o desenho" (SVG), e o WebGL assume no mesmo traço fino.
+- [x] **SC02 Leitura:** o quadro vira uma lente que comprime o pattern numa retícula de gravura; a espessura do traço é a luz da imagem (Playa, surfista); depois a peça revela em cor.
+- [x] **SC03 Corte:** 6 cortes entre peças (Colcci/AMC, Suzano Rock in Rio, Firedogs, Wolfgarten, Suzano Centro de Inovação em infravermelho). A rolagem decide quando cortar e o tempo toca o corte inteiro; o novo plano cresce pelos traços do pattern com borda de luz. Os temperamentos mudam o corte: Precisa = frente reta, Fluida = de um ponto, Enérgica = de três pontos.
+- [x] **SC04 Luz:** light painting do símbolo sobre os 5 traços de caneta; o rastro revela o fogo do Firedogs, com halation quente.
+- [x] **SC05 Sala:** o símbolo 3D (clearcoat) entre 4 telas (21:9, 16:9, 9:16, 1:1) que iluminam o piso com a cor média do vídeo, reflexo espelhado no piso (nível alto) e mapa de ambiente da própria sala. Fecho: "Um gesto. Todas as telas." + "Iniciar um projeto →" e "Ver trabalhos ↓"; o palco vira a cor da página e os cartões de Trabalhos entram (mesma passagem da v2).
+- [x] **Comercial:** H1 e CTAs na 1ª tela como antes; crédito "Em cena · cliente · peça →" ligado ao case no `/portfolio` (playa, colcci, suzano, firedogs, wolfgarten); "Pular filme"; filme mais curto: 520vh (celular 480vh; a v2 tem 640/540).
+- [x] **Mídia:** 8 trechos de 2,2–3,6 s em loop (720p, H.264, sem áudio, 390 KB–1 MB) + pôsteres na CDN em `Site/hero-v3/`, gerados dos masters da CDN por `scripts/media/hero-v3-clips.mjs`. Só os vídeos da cena atual e da seguinte carregam; Save-Data/2G = só pôsteres; movimento reduzido = vídeo parado e conduzido pela rolagem.
+- [x] **Tema claro:** do 1º corte até a Sala a tela é filme ou sala escura também no claro, então a interface do palco passa para tinta clara (classe `is-dark`).
+- [x] **Correções que valem também para a v2 em produção:** (1) sem WebGL / `?q=off`, o hero estático ainda ocupava 640vh de rolagem vazia (as alturas por versão venciam `.no-film .hf`); (2) se os módulos do filme não carregassem, `hero-film.js` lançava um erro e não caía para o estático.
+- [x] **QA:** axe 0 (8 cenários × 4 pontos do filme: claro/escuro, movimento reduzido, 390, `q=off`); 0 erros de console em Chromium/WebKit (1440 e 390, filme inteiro) e na v2 padrão; Firefox só o aviso de CORS do vídeo cancelado (o mesmo da `main`); zona morta ok; rolagem p95 16,7 ms; html-validate sem problemas novos; falha dos módulos → estático sem erro. **1ª tela:** 290 KB medidos sem compressão no servidor de QA, igual à v2 desta branch (a `main` já mede ~278 KB nessa régua); a v3 soma 6 KB brutos (~1,3 KB gzip) de CSS/marcação e o JS da v3 só baixa quando o filme começa.
+**Copy a confirmar:** legendas ("Toda marca tem um traço próprio." / "O traço da marca lê a imagem." / "E corta no compasso dela." / "Desenha com luz." / "Um gesto. Todas as telas.") e os nomes das peças nos créditos.
+**Arquivos:** `assets/js/film/hero-studio-v3.js` (novo), `scripts/media/hero-v3-clips.mjs` (novo), `assets/js/{flags,hero-film}.js`, `index.html`, `README.md`, `CLAUDE.md`, `STATUS.md`.
+**Próximo:** Felipe testa a prévia (`?hero=v3`; claro/escuro, desktop/celular, os 3 temperamentos) e decide v3 × v2; se aprovar, ajustes finos de ritmo, então v3 vira padrão e a v2 fica em `?hero=v2`.
+
+---
+
+### 2026-12-17 (madrugada) — Novo conceito do hero "Exposição" (só proposta, nenhum código alterado)
+**Feedback do Felipe:** não gostou do trim path vermelho; a animação se resolve em pouca rolagem e o filme ainda pede rolagem demais; quer os vídeos de entregas durante todo o filme, em formas diferentes; vermelho só como detalhe, por efeito (Change to Color, viragem) ou artefato, nunca o centro nem o critério da curadoria.
+- [x] Pesquisa: Kuleshov e métodos de montagem de Eisenstein, La Jetée, The Clock, Sugimoto (Theaters), McCall (luz sólida), tingimento/viragem no cinema mudo, viragem de cópia (selênio/cobre), halation, Change to Color, Crouwel/Martens, Awwwards 2024–25.
+- [x] Quadros de teste com quadros reais do acervo (sem WebGL): tratamentos, Copião, Formatos, Sala, Projeção, fotograma final. Pattern como janela para o vídeo testado e descartado (a obra vira textura).
+- [x] Proposta em artefato privado "Hero Exposição — conceito" (claude.ai): Latente (abertura atual) → Copião → Corte (temperamento = montagem métrica/rítmica/tonal) → Formatos → Sala → Exposição (fotograma do símbolo) → Trabalhos. ~420vh (hoje 640). Vermelho só em 3 artefatos: lápis de cera, Change to Color, halation.
+**Decisões pendentes (Felipe):** direção (Exposição × Projeção), tomada escolhida (sugestão: AMC Têxtil), Change to Color sim/não, símbolo 3D no fotograma sim/não, frases dos capítulos.
+**Próximo:** após aprovação, branch nova atrás de `?hero=v3`, em 5 fases (curadoria/dados → material de tela e piso → Copião/Corte/Formatos → Sala/Exposição/passagem → ritmo, celular, peso da 1ª tela, QA, prévia).
+
+---
 
 ### 2026-12-17 — Abertura do hero: "o desenho" mascara o carregamento (branch `feat/hero-contraste`, sem merge)
 **Feedback do Felipe (Vivaldi):** nos primeiros segundos o hero ainda tinha aspecto estranho; pediu uma abertura de impacto que mascare o carregamento, com narrativa.

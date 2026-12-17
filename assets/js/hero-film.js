@@ -8,8 +8,10 @@ import { ease, seg, prefersReducedMotion, lang } from './motion.js';
 import { flag } from './flags.js';
 
 const root = document.documentElement;
-// ?hero=v2 → "O traço" (assets/js/film/hero-studio-v2.js). A classe hero-v2 já foi posta no <head>.
-const VERSION = flag('hero') === 'v2' ? '2' : '1';
+// v2 = "O gesto" (hero-studio-v2.js) · v3 = "Sobre a imagem" (hero-studio-v3.js, ?hero=v3).
+// As classes hero-v2 (e hero-v3) já foram postas no <head>; o v3 herda a camada HTML do v2.
+const HV = flag('hero');
+const VERSION = HV === 'v3' ? '3' : HV === 'v2' ? '2' : '1';
 const pad = (n) => String(n).padStart(2, '0');
 const SHOT_NAMES = [
   { pt: 'Abertura', en: 'Opening' }, { pt: 'Posição', en: 'Position' }, { pt: 'Ideia', en: 'Idea' },
@@ -34,15 +36,15 @@ export async function initHero() {
   if (reduced) root.classList.add('reduced-motion');
 
   const [{ detectTier, createEngine }, studio, { createSound }] = await Promise.all([
-    import('./film/engine.js'), VERSION === '2' ? import('./film/hero-studio-v2.js') : import('./film/hero-studio.js'), import('./film/sound.js'),
-  ]).catch((err) => { console.error('[hero] módulos do filme falharam', err); return []; });
+    import('./film/engine.js'), VERSION === '3' ? import('./film/hero-studio-v3.js') : VERSION === '2' ? import('./film/hero-studio-v2.js') : import('./film/hero-studio.js'), import('./film/sound.js'),
+  ]).catch((err) => { console.error('[hero] módulos do filme falharam', err); return [{}, null, {}]; }); // sem os módulos: studio fica vazio e o hero cai para o estático
   const tier = studio ? detectTier() : 0;
   if (!tier) { root.classList.add('no-film'); return; }
   const { createHeroFilm, HERO_SHOTS, FILM_SECONDS, FINALE } = studio;
   const NAMES = studio.SHOT_NAMES || SHOT_NAMES;
   const UI_OUT = studio.UI_OUT ?? 2;              // v2: legendas e barra saem durante a cascata
   const EXIT = studio.TIMELINE?.exit;
-  const V2 = VERSION === '2';
+  const V2 = VERSION !== '1';   // v2 e v3 dividem a camada HTML (saída, encaixe, abertura em traço)
   const { STAGE_OUT, SNAPS } = studio;
 
   const title = document.getElementById('hf-title');

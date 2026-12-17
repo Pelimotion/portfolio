@@ -196,7 +196,7 @@
 }
 </script>
 
-<script>document.documentElement.classList.add('js');['hero','svc','proc'].forEach(function(k){if(!new RegExp('[?&]'+k+'=v1(&|$)').test(location.search))document.documentElement.classList.add(k+'-v2');});</script>
+<script>document.documentElement.classList.add('js');['hero','svc','proc'].forEach(function(k){if(!new RegExp('[?&]'+k+'=v1(&|$)').test(location.search))document.documentElement.classList.add(k+'-v2');});if(/[?&]hero=v3(&|$)/.test(location.search))document.documentElement.classList.add('hero-v3');</script>
 <script src="/theme.js?v=38fe2e793d"></script>
 
 <link rel="preconnect" href="https://pelimotion-portfolio.b-cdn.net" crossorigin>
@@ -212,11 +212,11 @@
 @font-face { font-family: 'Instrument Serif'; font-style: italic; font-weight: 400; font-display: swap; src: url(/assets/fonts/instrument-serif-italic-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
 </style>
 <!-- assets:start (gerado por scripts/stamp-assets.mjs — não editar à mão) -->
-<script type="importmap">{"imports":{"/assets/js/cursor.js":"/assets/js/cursor.js?v=dd24afb961","/assets/js/film/apps.js":"/assets/js/film/apps.js?v=9b11406728","/assets/js/film/brazil-dots.js":"/assets/js/film/brazil-dots.js?v=bd1b76b5b2","/assets/js/film/engine.js":"/assets/js/film/engine.js?v=86ef36a282","/assets/js/film/hero-studio-v2.js":"/assets/js/film/hero-studio-v2.js?v=525ad429c6","/assets/js/film/hero-studio.js":"/assets/js/film/hero-studio.js?v=e65fc3b332","/assets/js/film/mark-centerline.js":"/assets/js/film/mark-centerline.js?v=13d563e268","/assets/js/film/mark-trim.js":"/assets/js/film/mark-trim.js?v=8ea47693da","/assets/js/film/pattern-data.js":"/assets/js/film/pattern-data.js?v=9973bf61cd","/assets/js/film/pattern-field.js":"/assets/js/film/pattern-field.js?v=7a3200a972","/assets/js/film/pattern-floor.js":"/assets/js/film/pattern-floor.js?v=f9c40eb8c7","/assets/js/film/pattern-meta.js":"/assets/js/film/pattern-meta.js?v=7c071ec814","/assets/js/film/process-sets.js":"/assets/js/film/process-sets.js?v=be63d609d3","/assets/js/film/process-story.js":"/assets/js/film/process-story.js?v=c50a71de6f","/assets/js/film/sound.js":"/assets/js/film/sound.js?v=d2b3cdd376","/assets/js/film/studio.js":"/assets/js/film/studio.js?v=fb2fb45779","/assets/js/film/targets.js":"/assets/js/film/targets.js?v=f2407b29de","/assets/js/flags.js":"/assets/js/flags.js?v=f85354ad34","/assets/js/hero-film.js":"/assets/js/hero-film.js?v=54e0b30f2c","/assets/js/i18n.js":"/assets/js/i18n.js?v=f9f0bfdce4","/assets/js/kinetic.js":"/assets/js/kinetic.js?v=298d462ad0","/assets/js/mark.js":"/assets/js/mark.js?v=47d67c3b34","/assets/js/motion.js":"/assets/js/motion.js?v=ac4e8fb857","/assets/js/process.js":"/assets/js/process.js?v=181c7dc5b0","/assets/js/services.js":"/assets/js/services.js?v=8c3d605c17","/assets/js/work.js":"/assets/js/work.js?v=0ea1ec50fd","/assets/vendor/three.core.js":"/assets/vendor/three.core.js?v=d59abc40c9","/assets/vendor/three.module.min.js":"/assets/vendor/three.module.min.js?v=5c5d191272"}}</script>
-<link rel="modulepreload" href="/assets/js/flags.js?v=f85354ad34">
+<script type="importmap">{"imports":{"/assets/js/cursor.js":"/assets/js/cursor.js?v=dd24afb961","/assets/js/film/apps.js":"/assets/js/film/apps.js?v=9b11406728","/assets/js/film/brazil-dots.js":"/assets/js/film/brazil-dots.js?v=bd1b76b5b2","/assets/js/film/engine.js":"/assets/js/film/engine.js?v=86ef36a282","/assets/js/film/hero-studio-v2.js":"/assets/js/film/hero-studio-v2.js?v=525ad429c6","/assets/js/film/hero-studio-v3.js":"/assets/js/film/hero-studio-v3.js?v=661d20157b","/assets/js/film/hero-studio.js":"/assets/js/film/hero-studio.js?v=e65fc3b332","/assets/js/film/mark-centerline.js":"/assets/js/film/mark-centerline.js?v=13d563e268","/assets/js/film/mark-trim.js":"/assets/js/film/mark-trim.js?v=8ea47693da","/assets/js/film/pattern-data.js":"/assets/js/film/pattern-data.js?v=9973bf61cd","/assets/js/film/pattern-field.js":"/assets/js/film/pattern-field.js?v=7a3200a972","/assets/js/film/pattern-floor.js":"/assets/js/film/pattern-floor.js?v=f9c40eb8c7","/assets/js/film/pattern-meta.js":"/assets/js/film/pattern-meta.js?v=7c071ec814","/assets/js/film/process-sets.js":"/assets/js/film/process-sets.js?v=be63d609d3","/assets/js/film/process-story.js":"/assets/js/film/process-story.js?v=c50a71de6f","/assets/js/film/sound.js":"/assets/js/film/sound.js?v=d2b3cdd376","/assets/js/film/studio.js":"/assets/js/film/studio.js?v=fb2fb45779","/assets/js/film/targets.js":"/assets/js/film/targets.js?v=f2407b29de","/assets/js/flags.js":"/assets/js/flags.js?v=c0434ea1f8","/assets/js/hero-film.js":"/assets/js/hero-film.js?v=2f77b4c85c","/assets/js/i18n.js":"/assets/js/i18n.js?v=f9f0bfdce4","/assets/js/kinetic.js":"/assets/js/kinetic.js?v=298d462ad0","/assets/js/mark.js":"/assets/js/mark.js?v=47d67c3b34","/assets/js/motion.js":"/assets/js/motion.js?v=ac4e8fb857","/assets/js/process.js":"/assets/js/process.js?v=181c7dc5b0","/assets/js/services.js":"/assets/js/services.js?v=8c3d605c17","/assets/js/work.js":"/assets/js/work.js?v=0ea1ec50fd","/assets/vendor/three.core.js":"/assets/vendor/three.core.js?v=d59abc40c9","/assets/vendor/three.module.min.js":"/assets/vendor/three.module.min.js?v=5c5d191272"}}</script>
+<link rel="modulepreload" href="/assets/js/flags.js?v=c0434ea1f8">
 <link rel="modulepreload" href="/assets/js/motion.js?v=ac4e8fb857">
 <link rel="modulepreload" href="/assets/js/cursor.js?v=dd24afb961">
-<link rel="modulepreload" href="/assets/js/hero-film.js?v=54e0b30f2c">
+<link rel="modulepreload" href="/assets/js/hero-film.js?v=2f77b4c85c">
 <link rel="modulepreload" href="/assets/js/process.js?v=181c7dc5b0">
 <link rel="modulepreload" href="/assets/js/mark.js?v=47d67c3b34">
 <link rel="modulepreload" href="/assets/js/services.js?v=8c3d605c17">
@@ -468,6 +468,22 @@ html.hero-v2 .hf-stage canvas { opacity: 0; transition: opacity 400ms linear; }
 html.hero-v2.film-ready .hf-stage canvas { opacity: 1; }
 .hf-exit { position: absolute; inset: 0; z-index: 3; pointer-events: none; background: var(--bg); opacity: var(--exit-bg, 0); }
 html.hero-v2 .hf-bar, html.hero-v2 .hf-sub, html.hero-v2 .hf-tags { opacity: calc(1 - var(--exit, 0)); }
+/* hero v3 ("Sobre a imagem", ?hero=v3): herda a camada do v2; cenas, legendas e crédito próprios */
+html.hero-v3 [data-v="2"] { display: none !important; }
+html:not(.hero-v3) [data-v="3"] { display: none !important; }
+html.hero-v3 .hf { height: 520vh; }
+/* v3: do 1º corte à Sala a tela é filme ou sala escura, também no tema claro — a interface do palco passa para tinta clara */
+html[data-theme="light"].hero-v3 .hf-stage.is-dark { --fgf: #f0ede8; --fgf2: rgba(240,237,232,.72); --fgf3: rgba(240,237,232,.58); --linef: rgba(240,237,232,.28); --bg: #0b0b0b; }
+html[data-theme="light"].hero-v3 .hf-stage.is-dark .hf-sub::before { background: radial-gradient(closest-side, rgba(8,8,8,.62), rgba(8,8,8,.3) 55%, transparent); }
+html[data-theme="light"].hero-v3 .hf-stage.is-dark .hf-vig { background: radial-gradient(120% 90% at 50% 45%, transparent 55%, rgba(0,0,0,.55)); }
+.hf-credit { position: absolute; z-index: 5; right: var(--m); bottom: calc(100px + 6vh); margin: 0; opacity: 0; visibility: hidden; transform: translateY(6px); transition: opacity var(--t-base) var(--e-exit), transform var(--t-base) var(--e-exit), visibility 0s linear var(--t-base); }
+.hf-credit.is-on { opacity: calc(1 - var(--exit, 0)); visibility: visible; transform: none; transition: opacity var(--t-scene) var(--e-enter), transform var(--t-scene) var(--e-enter), visibility 0s; }
+.hf-credit a { display: inline-flex; align-items: baseline; gap: 10px; min-height: 44px; padding: 12px 0; font-size: 13px; color: var(--fgf); text-shadow: 0 1px 14px rgba(0,0,0,.65); }
+html[data-theme="light"] .hf-stage:not(.is-dark) .hf-credit a { text-shadow: 0 1px 14px rgba(222,218,211,.8); }
+.hf-credit .l { font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--fgf3); }
+.hf-credit .c { font-weight: 500; }
+.hf-credit .w { color: var(--fgf2); transition: color var(--t-base) var(--e-enter); }
+.hf-credit a:hover .w, .hf-credit a:focus-visible .w { color: var(--fgf); }
 @media (max-aspect-ratio: 9/10) {
   .hf-lines { height: 94%; }
   html:not(.js) .hf-lines { -webkit-mask: linear-gradient(transparent 0 5%, #000 8.5% 27%, transparent 30% 100%); mask: linear-gradient(transparent 0 5%, #000 8.5% 27%, transparent 30% 100%); }
@@ -478,7 +494,8 @@ html.hero-v2 .hf-bar, html.hero-v2 .hf-sub, html.hero-v2 .hf-tags { opacity: cal
 }
 
 /* sem WebGL2 / GPU por software: hero estático, sem rolagem longa */
-.no-film .hf { height: auto; }
+/* !important: as alturas do filme por versão (html.hero-v2 .hf …) não podem valer sem o filme */
+.no-film .hf { height: auto !important; }
 .no-film .hf-stage { position: relative; height: auto; min-height: 100svh; display: grid; align-items: end; padding: calc(var(--nav-h) + 40px) var(--m) 56px; background: radial-gradient(80% 60% at 72% 38%, #211d19, #0b0b0b 70%); }
 html[data-theme="light"].no-film .hf-stage { background: radial-gradient(80% 60% at 72% 38%, #ece9e3, #d9d5ce 70%); }
 .no-film .hf-title { position: relative; inset: auto; opacity: 1; transform: none; filter: none; bottom: auto; }
@@ -888,6 +905,8 @@ html.js .work-card.is-in:hover .work-media video { transform: scale(1.025); tran
   .pr-step { min-height: 64svh; padding: 36px 0; }
   .hf { height: 520vh; }
   html.hero-v2 .hf { height: 540vh; }
+  html.hero-v3 .hf { height: 480vh; }
+  .hf-credit { right: auto; left: var(--m); bottom: auto; top: calc(var(--nav-h, 64px) + 46px); }
   html.hero-v2 .hf-rail { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .hf-rail { grid-template-columns: repeat(4, 1fr); width: 100%; }
   .hf-bar { flex-direction: column-reverse; align-items: stretch; gap: 14px; }
@@ -1022,6 +1041,8 @@ html.js .hero [data-split].is-split .wi { transform: none; transition: none; }
 
   <p class="vh hf-desc" data-v="1" data-pt="Filme em cinco cenas, guiado pela rolagem: abertura, posição (estratégia), ideia (criação), ritmo (direção de arte) e presença (sistema, em todos os formatos)." data-en="A film in five scenes, driven by scroll: opening, position (strategy), idea (creation), rhythm (art direction) and presence (system, in every format).">Filme em cinco cenas, guiado pela rolagem: abertura, posição (estratégia), ideia (criação), ritmo (direção de arte) e presença (sistema, em todos os formatos).</p>
   <p class="vh hf-desc" data-v="2" data-pt="Filme em seis cenas, guiado pela rolagem: o pattern da marca impresso em relevo no piso; os traços se fundem num só, o símbolo (estratégia); o símbolo se ergue do piso (criação); um traço vermelho percorre o símbolo no compasso escolhido (direção de arte); trabalhos reais sobem atrás dele (sistema); e as telas pousam nos cartões da seção Trabalhos." data-en="A six-scene film driven by scroll: the brand pattern printed in relief on the floor; the strokes merge into one, the symbol (strategy); the symbol rises from the floor (creation); a red stroke runs through the symbol to the chosen beat (art direction); real work rises behind it (system); and the screens land on the cards of the Work section.">Filme em seis cenas, guiado pela rolagem: o pattern da marca impresso em relevo no piso; os traços se fundem num só, o símbolo (estratégia); o símbolo se ergue do piso (criação); um traço vermelho percorre o símbolo no compasso escolhido (direção de arte); trabalhos reais sobem atrás dele (sistema); e as telas pousam nos cartões da seção Trabalhos.</p>
+  <p class="vh hf-desc" data-v="3" data-pt="Filme em cinco cenas, guiado pela rolagem, feito com trabalhos reais do estúdio: o pattern da marca em traço fino; o traço vira lente e grava uma peça da Playa antes de ela aparecer em cor (estratégia); cortes no compasso escolhido entre peças de Colcci, Suzano, Firedogs e Wolfgarten (montagem); uma luz desenha o símbolo (direção de arte); e o símbolo em 3D numa sala iluminada pelas telas (sistema)." data-en="A five-scene film driven by scroll, made with the studio’s real work: the brand pattern in a thin line; the line becomes a lens and engraves a Playa piece before it appears in colour (strategy); cuts on the chosen beat between pieces for Colcci, Suzano, Firedogs and Wolfgarten (editing); a light draws the symbol (art direction); and the 3D symbol in a room lit by its screens (system).">Filme em cinco cenas, guiado pela rolagem, feito com trabalhos reais do estúdio: o pattern da marca em traço fino; o traço vira lente e grava uma peça da Playa antes de ela aparecer em cor (estratégia); cortes no compasso escolhido entre peças de Colcci, Suzano, Firedogs e Wolfgarten (montagem); uma luz desenha o símbolo (direção de arte); e o símbolo em 3D numa sala iluminada pelas telas (sistema).</p>
+  <p class="hf-credit" id="hf-credit" data-v="3"><a href="/portfolio"><span class="l" data-pt="Em cena" data-en="On screen">Em cena</span><span class="c"></span><span class="w"></span><span aria-hidden="true">→</span></a></p>
   <div class="hf-sub" id="hf-sub">
     <div class="hf-sub-item" data-v="1" data-shot="0"><span class="label" data-pt="Abertura" data-en="Opening">Abertura</span><p data-pt="Toda marca começa num palco vazio." data-en="Every brand starts on an empty stage.">Toda marca começa num palco vazio.</p></div>
     <div class="hf-sub-item" data-v="1" data-shot="1"><span class="label" data-pt="01 — Posição · Estratégia" data-en="01 — Position · Strategy">01 — Posição · Estratégia</span><p data-pt="Antes de se mover, ela precisa de um lugar que só ela ocupa." data-en="Before it moves, it needs a place only it can occupy.">Antes de se mover, ela precisa de um lugar que só ela ocupa.</p></div>
@@ -1035,6 +1056,12 @@ html.js .hero [data-split].is-split .wi { transform: none; transition: none; }
     <div class="hf-sub-item" data-v="2" data-shot="2"><span class="label" data-pt="02 — Relevo · Criação" data-en="02 — Relief · Creation">02 — Relevo · Criação</span><p data-pt="A ideia sai do papel e ganha corpo." data-en="The idea leaves the page and takes shape.">A ideia sai do papel e ganha corpo.</p></div>
     <div class="hf-sub-item" data-v="2" data-shot="3"><span class="label" data-pt="03 — Compasso · Direção de arte" data-en="03 — Beat · Art direction">03 — Compasso · Direção de arte</span><p data-pt="Ritmo é o tom de voz da marca." data-en="Rhythm is the brand’s tone of voice.">Ritmo é o tom de voz da marca.</p></div>
     <div class="hf-sub-item" data-v="2" data-shot="4"><span class="label" data-pt="04 — Telas · Sistema" data-en="04 — Screens · System">04 — Telas · Sistema</span><p data-pt="Um gesto. Todas as telas." data-en="One gesture. Every screen.">Um gesto. Todas as telas.</p></div>
+
+    <div class="hf-sub-item" data-v="3" data-shot="0"><span class="label" data-pt="Abertura · O traço" data-en="Opening · The line">Abertura · O traço</span><p data-pt="Toda marca tem um traço próprio." data-en="Every brand has a line of its own.">Toda marca tem um traço próprio.</p></div>
+    <div class="hf-sub-item" data-v="3" data-shot="1"><span class="label" data-pt="01 — Leitura · Estratégia" data-en="01 — Reading · Strategy">01 — Leitura · Estratégia</span><p data-pt="O traço da marca lê a imagem." data-en="The brand’s line reads the image.">O traço da marca lê a imagem.</p></div>
+    <div class="hf-sub-item" data-v="3" data-shot="2"><span class="label" data-pt="02 — Corte · Montagem" data-en="02 — Cut · Editing">02 — Corte · Montagem</span><p data-pt="E corta no compasso dela." data-en="And cuts to its own beat.">E corta no compasso dela.</p></div>
+    <div class="hf-sub-item" data-v="3" data-shot="3"><span class="label" data-pt="03 — Luz · Direção de arte" data-en="03 — Light · Art direction">03 — Luz · Direção de arte</span><p data-pt="Desenha com luz." data-en="It draws with light.">Desenha com luz.</p></div>
+    <div class="hf-sub-item" data-v="3" data-shot="4"><span class="label" data-pt="04 — Sala · Sistema" data-en="04 — Room · System">04 — Sala · Sistema</span><p data-pt="Um gesto. Todas as telas." data-en="One gesture. Every screen.">Um gesto. Todas as telas.</p><a href="/bora" data-pt="Iniciar um projeto →" data-en="Start a project →">Iniciar um projeto →</a><a href="#trabalhos" data-pt="Ver trabalhos ↓" data-en="See work ↓">Ver trabalhos ↓</a></div>
   </div>
 
   <div class="hf-tags" aria-hidden="true">
@@ -1055,6 +1082,10 @@ html.js .hero [data-split].is-split .wi { transform: none; transition: none; }
       <button type="button" class="hf-ch" data-v="2" data-shot="2"><i></i><span class="n">02</span><span class="t" data-pt="Relevo" data-en="Relief">Relevo</span></button>
       <button type="button" class="hf-ch" data-v="2" data-shot="3"><i></i><span class="n">03</span><span class="t" data-pt="Compasso" data-en="Beat">Compasso</span></button>
       <button type="button" class="hf-ch" data-v="2" data-shot="4"><i></i><span class="n">04</span><span class="t" data-pt="Telas" data-en="Screens">Telas</span></button>
+      <button type="button" class="hf-ch" data-v="3" data-shot="1"><i></i><span class="n">01</span><span class="t" data-pt="Leitura" data-en="Reading">Leitura</span></button>
+      <button type="button" class="hf-ch" data-v="3" data-shot="2"><i></i><span class="n">02</span><span class="t" data-pt="Corte" data-en="Cut">Corte</span></button>
+      <button type="button" class="hf-ch" data-v="3" data-shot="3"><i></i><span class="n">03</span><span class="t" data-pt="Luz" data-en="Light">Luz</span></button>
+      <button type="button" class="hf-ch" data-v="3" data-shot="4"><i></i><span class="n">04</span><span class="t" data-pt="Sala" data-en="Room">Sala</span></button>
     </nav>
     <div class="hf-ctrl" id="hf-ctrl">
       <span class="label" id="hf-temp-l" data-pt="Temperamento" data-en="Temperament">Temperamento</span>
